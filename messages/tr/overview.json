@@ -26,21 +26,13 @@
       "issues": {
         "title": "Sorunlar",
         "description": "Ortak mimariyi tablo görünümü, satır seçimi, tümünü seçme ve demo amaçlı toplu durum işlemleriyle genişleten bir sorun takip örneği.",
-        "tags": [
-          "Satır seçimi",
-          "Toplu işlemler",
-          "Hata yönetimi"
-        ],
+        "tags": ["Satır seçimi", "Toplu işlemler", "Hata yönetimi"],
         "linkLabel": "Sorunları aç"
       },
       "deployments": {
         "title": "Dağıtımlar",
         "description": "Ortam, branch, durum ve tarih aralığı filtrelerinin yanı sıra dağıtıma özgü durum ve göreli zaman gösterimleri sunan bir deployment geçmişi.",
-        "tags": [
-          "Tarih aralığı",
-          "Durum filtreleri",
-          "Özel biçimlendirme"
-        ],
+        "tags": ["Tarih aralığı", "Durum filtreleri", "Özel biçimlendirme"],
         "linkLabel": "Dağıtımları aç"
       },
       "packages": {
