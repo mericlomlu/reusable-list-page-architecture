@@ -144,4 +144,4 @@ These are explicit scope decisions, not gaps to apologize for:
 
 ## Author
 
-Built by [Meriç Lomlu](https://github.com/mericlomlu).
+Built by [Meriç Lomlu](https://www.mericlomlu.com) ([GitHub](https://github.com/mericlomlu)).
