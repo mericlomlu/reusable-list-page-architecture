@@ -1,6 +1,9 @@
 export const SITE_NAME = "Reusable List Page Architecture";
 export const SITE_DESCRIPTION =
   "An interactive showcase of reusable list page patterns built with Next.js and TypeScript.";
+export const AUTHOR_NAME = "Meriç Lomlu";
+export const AUTHOR_URL = "https://www.mericlomlu.com";
+export const AUTHOR_PERSON_ID = `${AUTHOR_URL}/#person`;
 
 /** Route-relative path to the shared, generated Open Graph/Twitter image. */
 export const SOCIAL_IMAGE_PATH = "/opengraph-image";

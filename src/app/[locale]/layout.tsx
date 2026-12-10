@@ -11,7 +11,7 @@ import { AppSidebar } from "@/components/layout/app-sidebar";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { routing } from "@/i18n/routing";
 import { ibmPlexMono, manrope } from "@/lib/fonts";
-import { SITE_NAME } from "@/lib/site-config";
+import { AUTHOR_NAME, AUTHOR_URL, SITE_NAME } from "@/lib/site-config";
 import { absoluteUrl, SITE_URL } from "@/lib/site-url";
 import "../globals.css";
 
@@ -42,8 +42,8 @@ export async function generateMetadata(
     },
     description,
     applicationName: SITE_NAME,
-    authors: [{ name: "Meriç Lomlu", url: "https://github.com/mericlomlu" }],
-    creator: "Meriç Lomlu",
+    authors: [{ name: AUTHOR_NAME, url: AUTHOR_URL }],
+    creator: AUTHOR_NAME,
     keywords: [
       "Next.js",
       "React",
