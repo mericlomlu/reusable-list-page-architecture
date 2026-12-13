@@ -1,0 +1,46 @@
+{
+  "site": {
+    "description": "Next.js ve TypeScript ile geliştirilmiş, yeniden kullanılabilir liste sayfası yapılarını gösteren interaktif bir proje.",
+    "socialImageAlt": "Reusable List Page Architecture — tek bir liste sayfası sistemi, dört farklı kullanım alanı. Next.js, React, TypeScript ve Tailwind CSS ile geliştirildi."
+  },
+  "componentsPage": {
+    "title": "Bileşenler",
+    "description": "Çalışma alanındaki UI bileşenleri; kategori, framework ve duruma göre aranabilir ve filtrelenebilir.",
+    "eyebrow": "01 / Örnekler"
+  },
+  "issuesPage": {
+    "title": "Sorunlar",
+    "description": "Çalışma alanındaki işleri takip edin ve önceliklendirin. Birden fazla sorunun durumunu aynı anda değiştirmek için satırları seçin.",
+    "eyebrow": "02 / Örnekler"
+  },
+  "deploymentsPage": {
+    "title": "Dağıtımlar",
+    "description": "Farklı ortamlardaki build'leri inceleyin; durum bilgileri yalnızca renkle değil, simge ve etiketlerle de gösterilir.",
+    "eyebrow": "03 / Örnekler"
+  },
+  "packagesPage": {
+    "title": "Paketler",
+    "description": "Çalışma alanında kullanılan bağımlılıkları ve güncelleme durumlarını tek yerde takip edin.",
+    "eyebrow": "04 / Örnekler"
+  },
+  "architecturePage": {
+    "title": "Mimari",
+    "description": "URL tabanlı durum yönetimi, server-side sonuçlar, odaklanmış client kontrolleri ve sayfaya özgü mantığı bir araya getiren liste sayfası mimarisi.",
+    "eyebrow": "Referans"
+  },
+  "templatesPage": {
+    "title": "Şablonlar",
+    "description": "Basit bir listeden tüm durumları yöneten bir sayfaya kadar dört farklı kompozisyon katmanı. Projedeki her örnek, bunların bir kısmını veya tamamını kullanır.",
+    "eyebrow": "Referans / Şablonlar"
+  },
+  "buildingBlocksPage": {
+    "title": "Yapı Taşları",
+    "description": "src/features/list-page/ içindeki yeniden kullanılabilir yapı taşlarını, ne yaptıklarını ve hangi örneklerde kullanıldıklarını inceleyin.",
+    "eyebrow": "Referans / Yapı Taşları"
+  },
+  "ogImage": {
+    "headline": "Tek bir liste sayfası sistemi. Dört farklı kullanım alanı.",
+    "copyLink": "Bağlantıyı kopyala",
+    "tagline": "URL, tek doğruluk kaynağıdır."
+  }
+}
