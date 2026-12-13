@@ -1,0 +1,58 @@
+{
+  "activeFilters": {
+    "removeFilter": "Remove {label} filter",
+    "clearAll": "Clear all"
+  },
+  "multiSelectFilter": {
+    "allLabel": "All",
+    "selectedCount": "{count} selected",
+    "ariaLabelApplied": "{label} filter, {value}",
+    "ariaLabelEmpty": "{label} filter, no filter applied"
+  },
+  "singleSelectFilter": {
+    "allLabel": "All"
+  },
+  "filterGroup": {
+    "trigger": "Filters",
+    "triggerWithCount": "Filters · {count}",
+    "title": "Filters",
+    "close": "Close filters",
+    "done": "Show results",
+    "sortHeading": "Sort"
+  },
+  "sortMenu": {
+    "sortPrefix": "Sort:"
+  },
+  "viewSwitcher": {
+    "ariaLabel": "View",
+    "listView": "List view",
+    "gridView": "Grid view"
+  },
+  "queryStrip": {
+    "label": "Current URL:",
+    "empty": "No parameters: the default view",
+    "copy": "Copy link",
+    "copyShort": "Copy",
+    "copied": "Copied",
+    "copiedAnnouncement": "Link copied",
+    "copyFailed": "Couldn't copy"
+  },
+  "pagination": {
+    "noItems": "No {itemLabel} to show",
+    "showingRange": "Showing {rangeStart}–{rangeEnd} of {total} {itemLabel}",
+    "ariaLabel": "Pagination",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "page": "Page {page}"
+  },
+  "selectionToolbar": {
+    "ariaLabel": "Bulk actions",
+    "selectedCount": "{count} selected",
+    "pendingLabel": "Updating…",
+    "selectAllOnPage": "Select all {count} {itemLabel} on this page",
+    "cancel": "Clear"
+  },
+  "searchField": {
+    "clear": "Clear search"
+  }
+}

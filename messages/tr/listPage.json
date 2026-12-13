@@ -1,0 +1,58 @@
+{
+  "activeFilters": {
+    "removeFilter": "{label} filtresini kaldır",
+    "clearAll": "Tümünü temizle"
+  },
+  "multiSelectFilter": {
+    "allLabel": "Tümü",
+    "selectedCount": "{count} seçildi",
+    "ariaLabelApplied": "{label} filtresi: {value}",
+    "ariaLabelEmpty": "{label} filtresi: seçim yok"
+  },
+  "singleSelectFilter": {
+    "allLabel": "Tümü"
+  },
+  "filterGroup": {
+    "trigger": "Filtreler",
+    "triggerWithCount": "Filtreler · {count}",
+    "title": "Filtreler",
+    "close": "Filtreleri kapat",
+    "done": "Sonuçları göster",
+    "sortHeading": "Sıralama"
+  },
+  "sortMenu": {
+    "sortPrefix": "Sırala:"
+  },
+  "viewSwitcher": {
+    "ariaLabel": "Görünüm",
+    "listView": "Liste görünümü",
+    "gridView": "Izgara görünümü"
+  },
+  "queryStrip": {
+    "label": "Geçerli URL:",
+    "empty": "Parametre yok: varsayılan görünüm",
+    "copy": "Bağlantıyı kopyala",
+    "copyShort": "Kopyala",
+    "copied": "Kopyalandı",
+    "copiedAnnouncement": "Bağlantı kopyalandı",
+    "copyFailed": "Kopyalanamadı"
+  },
+  "pagination": {
+    "noItems": "Gösterilecek {itemLabel} yok",
+    "showingRange": "{total} {itemLabel} içinden {rangeStart}–{rangeEnd} arası gösteriliyor",
+    "ariaLabel": "Sayfalama",
+    "previousPage": "Önceki sayfa",
+    "nextPage": "Sonraki sayfa",
+    "page": "Sayfa {page}"
+  },
+  "selectionToolbar": {
+    "ariaLabel": "Toplu işlemler",
+    "selectedCount": "{count} seçildi",
+    "pendingLabel": "Güncelleniyor…",
+    "selectAllOnPage": "Bu sayfadaki {count} {itemLabel} öğesinin tümünü seç",
+    "cancel": "Temizle"
+  },
+  "searchField": {
+    "clear": "Aramayı temizle"
+  }
+}
