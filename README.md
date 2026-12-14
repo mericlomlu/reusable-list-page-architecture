@@ -4,11 +4,11 @@ An interactive showcase of reusable, URL-driven list-page patterns built with Ne
 
 [Live demo](https://reusable-list-page-architecture.vercel.app) · [Architecture](https://reusable-list-page-architecture.vercel.app/reference/architecture) · [Building Blocks](https://reusable-list-page-architecture.vercel.app/reference/building-blocks) · [Templates](https://reusable-list-page-architecture.vercel.app/reference/templates)
 
-![Reusable List Page Architecture — one list-page system, four distinct product surfaces. Built with Next.js, React, TypeScript, and Tailwind CSS.](https://reusable-list-page-architecture.vercel.app/opengraph-image)
+![Reusable List Page Architecture — one list-page system, four distinct product surfaces. Built with Next.js, React, TypeScript, and Tailwind CSS.](https://reusable-list-page-architecture.vercel.app/en/opengraph-image)
 
 ## TL;DR
 
-This project demonstrates how search, filters, sorting, pagination, view switching, selection, and system states can be shared across different list pages without coupling the architecture to one domain.
+This project demonstrates how search, filters, tabs, sorting, pagination, view switching, selection, and system states can be shared across different list pages without coupling the architecture to one domain.
 
 Components, Issues, Deployments, and Packages reuse the same URL-driven core while keeping their records, query services, controls, and presentation feature-owned. Explore the [live demo](https://reusable-list-page-architecture.vercel.app) or read the [architecture reference](https://reusable-list-page-architecture.vercel.app/reference/architecture).
 
@@ -31,7 +31,7 @@ List-heavy product surfaces often duplicate URL-state and system-state logic, or
 URL search params → shared parser → page-owned query service → server-rendered results
 ```
 
-- The URL is the shareable source of truth for search, filters, sort, view, and pagination.
+- The URL is the shareable source of truth for search, filters (including tabs), sort, view, and pagination.
 - Server Components parse the URL and query the matching feature's data.
 - Focused Client Components update URL state (toolbar controls) or manage temporary interaction state (selection).
 - Each example page and its matching Route Handler are separate entry points into the same page-owned query service, which reads a feature-owned in-memory dataset and applies filtering, sorting, and pagination — the page never fetches its own Route Handler.
@@ -42,10 +42,10 @@ See [`/reference/architecture`](https://reusable-list-page-architecture.vercel.a
 
 | Shared core — `src/features/list-page/` | Feature-owned — `src/features/*-example/` |
 | --- | --- |
-| Query parsing and serialization (`query-state.ts`) | Types and mock records |
-| Search, filter, sort, and view controls | Filter options and `ListQueryConfig` |
-| Results layouts (list/grid) | Query service (filter, sort, paginate) |
-| Pagination, active-filter links, and tabs | Toolbar composition |
+| Query parsing, validation, and serialization (`query-state.ts`) | Types and mock records |
+| Search, filter, sort, and view controls, plus the mobile filter sheet | `ListQueryConfig`, including allowed filter values |
+| Results layouts (list/grid) and `paginate()` | Query service (filtering and sorting) |
+| Pagination, active-filter links, and tabs (`buildFilterLinks`, `buildTabLinks`) | Toolbar composition and filter labels |
 | Selection primitives (`use-selection`) | Rows, cards, and domain presentation |
 | Loading, empty, and error states | Bulk behavior, where applicable |
 
@@ -56,8 +56,23 @@ Features compose the shared core without modifying it.
 - Search is debounced client-side, then committed with history **replacement** so keystrokes don't flood browser history.
 - Filters, sort, view, and pagination are pushed as normal navigations and stay back/forward-navigable.
 - An out-of-range page number redirects to the last valid page for the current query.
+- The parser normalizes hand-edited or stale URLs: unknown sort and filter values are dropped, repeated filter values are de-duplicated, and single-value filters keep their first valid value.
+- Tabs are a presentation of one single-value filter (Issues uses `?status=open`), not a separate query key, so they share the same parsing, validation, and links as every other filter. Switching tabs keeps search, other filters, sort, and view.
 - Demo states are explicit, opt-in query parameters — normal URLs stay clean.
 - Selection is deliberately kept out of the URL: it's ephemeral, per-view interaction state, not shareable list state.
+
+## Adding a list page
+
+A new example is a new feature folder plus a route; the shared core doesn't change.
+
+1. **Model the data.** In `src/features/<name>-example/`, add types, mock records, and a `config.ts` that exports a `ListQueryConfig`: sort values, filter keys, the allowed values for each filter key, and the page size.
+2. **Query it.** Write a query service that filters and sorts the dataset from a `ParsedListQuery`, then returns `paginate(sorted, query.page, pageSize)`.
+3. **Compose the toolbar.** Build a Client Component from `SearchField`, `SingleSelectFilter` / `MultiSelectFilter` (wrapped in `FilterGroup`), `SortMenu`, and `ViewSwitcher`, wired through `useListQueryState(config)`.
+4. **Render results.** Use `buildFilterLinks` with `ActiveFilters`, `ResultsView` with your own row and card renderers, and `ListEmptyState` for empty results. Add `buildTabLinks` with `ListTabs` if a single-value filter reads better as tabs.
+5. **Add the route.** In `src/app/[locale]/examples/<name>/`, `page.tsx` parses the URL, calls the query service, redirects when the served page differs from the requested one, and renders `ListPageShell` with `PaginationControls`. `loading.tsx` uses `ListSkeleton`, and `error.tsx` uses `ListErrorState` with `useDemoErrorRecovery`. Optionally add `src/app/api/<name>/route.ts`, calling the same query service.
+6. **Register it.** Add English and Turkish messages under `messages/`, load them in `src/i18n/request.ts`, and add the route to `src/config/navigation.ts`, which also feeds the sitemap.
+
+The [Components example](src/features/components-example/) is the smallest complete reference, and [Templates](https://reusable-list-page-architecture.vercel.app/reference/templates) shows the same layers visually.
 
 ## System states and demo parameters
 
@@ -103,7 +118,7 @@ src/
   features/
     list-page/            Shared, reusable list-page core
     components-example/    Components vertical slice
-    issues-example/        Issues vertical slice (selection + bulk actions)
+    issues-example/        Issues vertical slice (status tabs, selection, bulk actions)
     deployments-example/   Deployments vertical slice
     packages-example/      Packages vertical slice
     reference-ui/          Shared building blocks for the reference pages
@@ -130,7 +145,7 @@ npx tsc --noEmit
 yarn build
 ```
 
-`yarn test` runs the shared URL parser's unit tests (`src/features/list-page/query-state.test.ts`) with Node's built-in test runner, which executes TypeScript directly (Node 22.18+), so no test framework is installed.
+`yarn test` runs the shared core's unit tests (`src/features/list-page/*.test.ts`: URL parsing, pagination, filter and tab links) with Node's built-in test runner, which executes TypeScript directly (Node 22.18+), so no test framework is installed.
 
 ## Deployment and metadata
 
@@ -142,8 +157,9 @@ These are explicit scope decisions, not gaps to apologize for:
 
 - All data is fictional and stored in feature-owned in-memory datasets. Server Component pages and mock Route Handlers reuse the same domain query functions; there is no database or persistence layer.
 - There is no authentication.
-- Automated tests cover only the shared URL parsing contract (`query-state.ts`); components, pages, and Storybook are intentionally outside this project's scope and are verified manually (Biome, TypeScript, production build, and browser inspection).
+- Automated tests cover the shared core's pure logic (URL parsing, pagination, and filter and tab links). Components, pages, and Storybook are intentionally outside this project's scope and are verified manually (Biome, TypeScript, production build, and browser inspection).
 - Issues' select-all is scoped to the current page, not the full result set across pages.
+- Status tabs show no per-status counts, and on phones the Issues table scrolls horizontally rather than switching to a card layout.
 - Bulk status changes are applied to local state only after the mock request succeeds (never optimistically, before confirmation), and reset once the page fetches fresh data — nothing is saved server-side.
 
 ## Author
