@@ -1,0 +1,90 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import {
+  BRANCHES,
+  DEPLOYMENT_LIST_QUERY_CONFIG,
+  ENVIRONMENT_VALUES,
+  SORT_VALUES,
+  STATUS_VALUES,
+} from "@/features/deployments-example/config";
+import { DateRangeFilter } from "@/features/deployments-example/date-range-filter";
+import type {
+  DeploymentFilterKey,
+  DeploymentSortKey,
+} from "@/features/deployments-example/types";
+import { FilterGroup } from "@/features/list-page/filter-group";
+import { SearchField } from "@/features/list-page/search-field";
+import { SingleSelectFilter } from "@/features/list-page/single-select-filter";
+import { SortMenu } from "@/features/list-page/sort-menu";
+import { useListQueryState } from "@/features/list-page/use-list-query-state";
+import { ViewSwitcher } from "@/features/list-page/view-switcher";
+
+const BRANCH_OPTIONS = BRANCHES.map((branch) => ({
+  value: branch,
+  label: branch,
+}));
+
+export function DeploymentsToolbar() {
+  const t = useTranslations("deploymentsExample");
+  const { query, setSearch, setSort, setView, setSingleFilter } =
+    useListQueryState<DeploymentSortKey, DeploymentFilterKey>(
+      DEPLOYMENT_LIST_QUERY_CONFIG,
+    );
+
+  const statusOptions = STATUS_VALUES.map((value) => ({
+    value,
+    label: t(`filters.status.${value}`),
+  }));
+  const environmentOptions = ENVIRONMENT_VALUES.map((value) => ({
+    value,
+    label: t(`filters.environment.${value}`),
+  }));
+  const sortOptions = SORT_VALUES.map((value) => ({
+    value,
+    label: t(`sort.${value}`),
+  }));
+
+  const activeFilterCount = Object.values(query.filters).flat().length;
+
+  return (
+    <FilterGroup
+      activeCount={activeFilterCount}
+      search={
+        <SearchField
+          label={t("toolbar.searchLabel")}
+          placeholder={t("toolbar.searchPlaceholder")}
+          value={query.search}
+          onChange={setSearch}
+        />
+      }
+      sort={
+        <SortMenu options={sortOptions} value={query.sort} onChange={setSort} />
+      }
+      view={<ViewSwitcher value={query.view} onChange={setView} />}
+    >
+      <SingleSelectFilter
+        label={t("filters.statusLabel")}
+        options={statusOptions}
+        value={query.filters.status[0]}
+        onChange={(value) => setSingleFilter("status", value)}
+      />
+      <SingleSelectFilter
+        label={t("filters.environmentLabel")}
+        options={environmentOptions}
+        value={query.filters.environment[0]}
+        onChange={(value) => setSingleFilter("environment", value)}
+      />
+      <SingleSelectFilter
+        label={t("filters.branchLabel")}
+        options={BRANCH_OPTIONS}
+        value={query.filters.branch[0]}
+        onChange={(value) => setSingleFilter("branch", value)}
+      />
+      <DateRangeFilter
+        value={query.filters.dateRange[0]}
+        onChange={(value) => setSingleFilter("dateRange", value)}
+      />
+    </FilterGroup>
+  );
+}
