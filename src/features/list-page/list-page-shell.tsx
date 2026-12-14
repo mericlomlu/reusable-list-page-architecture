@@ -5,6 +5,8 @@ interface ListPageShellProps {
   eyebrow?: string;
   title: string;
   description?: string;
+  /** Optional URL-driven tabs, rendered between the header and toolbar. */
+  tabs?: ReactNode;
   toolbar: ReactNode;
   pagination?: ReactNode;
   children: ReactNode;
@@ -14,6 +16,7 @@ export function ListPageShell({
   eyebrow,
   title,
   description,
+  tabs,
   toolbar,
   pagination,
   children,
@@ -35,6 +38,7 @@ export function ListPageShell({
           </p>
         ) : null}
       </header>
+      {tabs ? <div className="mb-4">{tabs}</div> : null}
       <div className="mb-3.5">{toolbar}</div>
       {children}
       {pagination ? <div className="mt-5">{pagination}</div> : null}
