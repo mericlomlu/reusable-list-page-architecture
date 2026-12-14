@@ -1,5 +1,9 @@
-import type { ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
 import { PageContainer } from "@/components/layout/page-container";
+import {
+  QueryStrip,
+  QueryStripFallback,
+} from "@/features/list-page/query-strip";
 
 interface ListPageShellProps {
   eyebrow?: string;
@@ -40,6 +44,13 @@ export function ListPageShell({
       </header>
       {tabs ? <div className="mb-4">{tabs}</div> : null}
       <div className="mb-3.5">{toolbar}</div>
+      {/* useSearchParams needs a Suspense boundary on prerendered routes
+          (loading.tsx); the fallback keeps the strip's height reserved. */}
+      <div className="mb-3.5">
+        <Suspense fallback={<QueryStripFallback />}>
+          <QueryStrip />
+        </Suspense>
+      </div>
       {children}
       {pagination ? <div className="mt-5">{pagination}</div> : null}
     </PageContainer>

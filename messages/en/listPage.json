@@ -27,6 +27,15 @@
     "listView": "List view",
     "gridView": "Grid view"
   },
+  "queryStrip": {
+    "label": "Current URL:",
+    "empty": "No query yet, so every control is on its default.",
+    "copy": "Copy link",
+    "copyShort": "Copy",
+    "copied": "Copied",
+    "copiedAnnouncement": "Link copied",
+    "copyFailed": "Couldn't copy"
+  },
   "pagination": {
     "noItems": "No {itemLabel} to show",
     "showingRange": "Showing {rangeStart}–{rangeEnd} of {total} {itemLabel}",

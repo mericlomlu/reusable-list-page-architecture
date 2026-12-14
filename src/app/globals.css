@@ -126,6 +126,21 @@
   --sidebar-ring: #f3ece0;
 }
 
+/* QueryStrip: a URL parameter the user just changed flashes once. Under
+   prefers-reduced-motion the strip underlines it instead (see QueryStrip). */
+@theme {
+  --animate-query-token: query-token-flash 1.6s ease-out;
+  @keyframes query-token-flash {
+    0%,
+    35% {
+      background-color: color-mix(in oklab, var(--primary) 28%, transparent);
+    }
+    100% {
+      background-color: transparent;
+    }
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

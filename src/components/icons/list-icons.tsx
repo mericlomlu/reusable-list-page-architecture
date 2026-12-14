@@ -59,3 +59,11 @@ export const ClockIcon = createStrokeIcon(
     <path d="M8 5.2v3l2 1.2" />
   </>,
 );
+
+export const LinkIcon = createStrokeIcon(
+  <>
+    <path d="M6.5 9.5l3-3" />
+    <path d="M7.5 4.5l1-1a2.5 2.5 0 013.5 3.5l-1 1" />
+    <path d="M8.5 11.5l-1 1A2.5 2.5 0 014 9l1-1" />
+  </>,
+);
