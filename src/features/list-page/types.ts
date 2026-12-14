@@ -55,3 +55,18 @@ export interface ParsedListQuery<
   readonly view: ViewMode;
   readonly page: number;
 }
+
+/**
+ * How a list-view row lays out its cells. Each cell names its grid area;
+ * the row uses `areas`/`columns` when its container is wide enough and
+ * `compactAreas`/`compactColumns` below that, so narrow screens stack the
+ * same cells instead of clipping them in a horizontal scroller.
+ */
+export interface ListRowLayout {
+  /** Grid-area rows for wide containers, e.g. `["name status updated"]`. */
+  readonly areas: readonly string[];
+  readonly columns: string;
+  /** Grid-area rows for narrow containers. Must use the same area names. */
+  readonly compactAreas: readonly string[];
+  readonly compactColumns: string;
+}

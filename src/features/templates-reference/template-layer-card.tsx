@@ -49,7 +49,7 @@ export function TemplateLayerCard({
         {example ? (
           <Link
             href={example.href}
-            className="mt-1 inline-flex w-fit items-center gap-1 text-body-sm font-semibold text-foreground hover:text-primary"
+            className="mt-1 inline-flex w-fit items-center gap-1 text-body-sm font-semibold text-foreground hover:text-primary-text"
           >
             {example.label}
             <ChevronRightIcon className="size-3" />

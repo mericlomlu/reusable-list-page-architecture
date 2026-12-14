@@ -18,7 +18,7 @@ export function PipelineSteps() {
           <li key={step} className="flex flex-1 flex-col gap-1.5 px-4 py-4">
             <span
               aria-hidden="true"
-              className="font-mono text-label font-bold text-primary"
+              className="font-mono text-label font-bold text-primary-text"
             >
               {String(index + 1).padStart(2, "0")}
             </span>

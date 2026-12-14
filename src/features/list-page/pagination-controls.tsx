@@ -50,50 +50,62 @@ export function PaginationControls({
   const rangeStart = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const rangeEnd = Math.min(total, page * pageSize);
   const pageNumbers = getPageNumbers(page, pageCount);
+  const isEmpty = total === 0;
 
+  // With no results the empty state already explains what happened, so the
+  // range text and page links go. The live region stays mounted (visually
+  // hidden) so filtering down to zero results is still announced.
   return (
     <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
-      <p aria-live="polite" className="text-caption text-muted-foreground">
-        {total === 0
+      <p
+        aria-live="polite"
+        className={cn(
+          "text-caption text-muted-foreground",
+          isEmpty && "sr-only",
+        )}
+      >
+        {isEmpty
           ? t("noItems", { itemLabel })
           : t("showingRange", { rangeStart, rangeEnd, total, itemLabel })}
       </p>
-      <nav aria-label={t("ariaLabel")} className="flex items-center gap-1">
-        <PageLink
-          href={buildHref(Math.max(1, page - 1))}
-          disabled={page <= 1}
-          label={t("previousPage")}
-        >
-          {t("prev")}
-        </PageLink>
-        {pageNumbers.map((entry, index) =>
-          entry === "ellipsis" ? (
-            <span
-              key={`ellipsis-${pageNumbers[index - 1]}`}
-              aria-hidden="true"
-              className="flex size-8 items-center justify-center text-muted-foreground"
-            >
-              <MoreHorizontalIcon className="size-3.5" />
-            </span>
-          ) : (
-            <PageLink
-              key={entry}
-              href={buildHref(entry)}
-              isCurrent={entry === page}
-              label={t("page", { page: entry })}
-            >
-              {entry}
-            </PageLink>
-          ),
-        )}
-        <PageLink
-          href={buildHref(Math.min(pageCount, page + 1))}
-          disabled={page >= pageCount}
-          label={t("nextPage")}
-        >
-          {t("next")}
-        </PageLink>
-      </nav>
+      {isEmpty ? null : (
+        <nav aria-label={t("ariaLabel")} className="flex items-center gap-1">
+          <PageLink
+            href={buildHref(Math.max(1, page - 1))}
+            disabled={page <= 1}
+            label={t("previousPage")}
+          >
+            {t("prev")}
+          </PageLink>
+          {pageNumbers.map((entry, index) =>
+            entry === "ellipsis" ? (
+              <span
+                key={`ellipsis-${pageNumbers[index - 1]}`}
+                aria-hidden="true"
+                className="flex size-8 items-center justify-center text-muted-foreground"
+              >
+                <MoreHorizontalIcon className="size-3.5" />
+              </span>
+            ) : (
+              <PageLink
+                key={entry}
+                href={buildHref(entry)}
+                isCurrent={entry === page}
+                label={t("page", { page: entry })}
+              >
+                {entry}
+              </PageLink>
+            ),
+          )}
+          <PageLink
+            href={buildHref(Math.min(pageCount, page + 1))}
+            disabled={page >= pageCount}
+            label={t("nextPage")}
+          >
+            {t("next")}
+          </PageLink>
+        </nav>
+      )}
     </div>
   );
 }

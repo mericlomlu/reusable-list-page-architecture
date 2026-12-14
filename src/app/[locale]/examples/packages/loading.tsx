@@ -1,10 +1,7 @@
 import { useTranslations } from "next-intl";
 import { ListPageShell } from "@/features/list-page/list-page-shell";
 import { ListSkeleton } from "@/features/list-page/list-states";
-import {
-  PACKAGE_LIST_COLUMN_COUNT,
-  PACKAGE_LIST_GRID_COLUMNS,
-} from "@/features/packages-example/config";
+import { PACKAGE_LIST_ROW_LAYOUT } from "@/features/packages-example/config";
 
 export default function PackagesLoading() {
   const tMeta = useTranslations("metadata.packagesPage");
@@ -23,8 +20,7 @@ export default function PackagesLoading() {
       }
     >
       <ListSkeleton
-        gridTemplateColumns={PACKAGE_LIST_GRID_COLUMNS}
-        columnCount={PACKAGE_LIST_COLUMN_COUNT}
+        layout={PACKAGE_LIST_ROW_LAYOUT}
         label={t("loadingLabel")}
       />
     </ListPageShell>

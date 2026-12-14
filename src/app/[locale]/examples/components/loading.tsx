@@ -1,8 +1,5 @@
 import { useTranslations } from "next-intl";
-import {
-  COMPONENT_LIST_COLUMN_COUNT,
-  COMPONENT_LIST_GRID_COLUMNS,
-} from "@/features/components-example/config";
+import { COMPONENT_LIST_ROW_LAYOUT } from "@/features/components-example/config";
 import { ListPageShell } from "@/features/list-page/list-page-shell";
 import { ListSkeleton } from "@/features/list-page/list-states";
 
@@ -23,8 +20,7 @@ export default function ComponentsLoading() {
       }
     >
       <ListSkeleton
-        gridTemplateColumns={COMPONENT_LIST_GRID_COLUMNS}
-        columnCount={COMPONENT_LIST_COLUMN_COUNT}
+        layout={COMPONENT_LIST_ROW_LAYOUT}
         label={t("loadingLabel")}
       />
     </ListPageShell>

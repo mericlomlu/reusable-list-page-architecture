@@ -145,7 +145,7 @@
 
       "blocks": {
         "ListSkeleton": {
-          "summary": "Sayfanın sağladığı gridTemplateColumns ve columnCount değerlerine göre şekillenen sabit yükseklikte placeholder satırlar. Böylece yüklenme durumu gerçek satır düzenine yakın kalır ve veri geldiğinde gereksiz yerleşim kayması oluşmaz.",
+          "summary": "Sayfanın ListRowLayout tanımına (tablolarda sabit grid sütunlarına) göre şekillenen sabit yükseklikte placeholder satırlar. Böylece yüklenme durumu her genişlikte gerçek satırlarla aynı düzende kalır ve veri geldiğinde yerleşim kayması oluşmaz.",
           "consumers": "tüm örneklerin loading.tsx dosyaları"
         },
 

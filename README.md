@@ -65,7 +65,7 @@ Features compose the shared core without modifying it.
 
 A new example is a new feature folder plus a route; the shared core doesn't change.
 
-1. **Model the data.** In `src/features/<name>-example/`, add types, mock records, and a `config.ts` that exports a `ListQueryConfig`: sort values, filter keys, the allowed values for each filter key, and the page size.
+1. **Model the data.** In `src/features/<name>-example/`, add types, mock records, and a `config.ts` that exports a `ListQueryConfig`: sort values, filter keys, the allowed values for each filter key, and the page size, plus a `ListRowLayout` that names each list-row cell's grid area for wide and compact containers.
 2. **Query it.** Write a query service that filters and sorts the dataset from a `ParsedListQuery`, then returns `paginate(sorted, query.page, pageSize)`.
 3. **Compose the toolbar.** Build a Client Component from `SearchField`, `SingleSelectFilter` / `MultiSelectFilter` (wrapped in `FilterGroup`), `SortMenu`, and `ViewSwitcher`, wired through `useListQueryState(config)`.
 4. **Render results.** Use `buildFilterLinks` with `ActiveFilters`, `ResultsView` with your own row and card renderers, and `ListEmptyState` for empty results. Add `buildTabLinks` with `ListTabs` if a single-value filter reads better as tabs.

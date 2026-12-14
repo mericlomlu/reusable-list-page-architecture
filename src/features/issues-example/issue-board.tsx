@@ -114,7 +114,7 @@ export function IssueBoard({ records, view }: IssueBoardProps) {
           tabIndex={-1}
           role={feedback.type === "error" ? "alert" : "status"}
           className={cn(
-            "mb-3.5 flex items-center justify-between gap-3 rounded-lg border px-4 py-2.5 text-body-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+            "mb-3.5 flex items-center justify-between gap-3 rounded-lg border px-4 py-2.5 text-body-sm outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
             feedback.type === "error"
               ? "border-destructive/30 bg-destructive/5 text-destructive"
               : "border-success/30 bg-success/10 text-foreground",
@@ -124,7 +124,7 @@ export function IssueBoard({ records, view }: IssueBoardProps) {
           <button
             type="button"
             onClick={() => setFeedback(null)}
-            className="-m-1 shrink-0 rounded-full p-1.5 text-current hover:bg-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring"
+            className="-m-1 shrink-0 rounded-full p-1.5 text-current hover:bg-foreground/10 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-1 focus-visible:outline-ring"
           >
             <CloseIcon className="size-3" />
             <span className="sr-only">{t("board.dismiss")}</span>

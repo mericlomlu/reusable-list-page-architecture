@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 const BUTTON_LAYOUT_CLASS =
   "group/button inline-flex shrink-0 items-center justify-center rounded-sm border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none";
 const BUTTON_FOCUS_CLASS =
-  "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
+  "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
 const BUTTON_STATE_CLASS =
   "active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50";
 const BUTTON_INVALID_CLASS =
@@ -33,8 +33,8 @@ const buttonVariants = cva(
         ghost:
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-        link: "text-primary underline-offset-4 hover:underline",
+          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:outline-destructive dark:bg-destructive/20 dark:hover:bg-destructive/30",
+        link: "text-primary-text underline-offset-4 hover:underline",
       },
       size: {
         default:
