@@ -124,9 +124,12 @@ Quality checks:
 
 ```bash
 yarn lint
+yarn test
 npx tsc --noEmit
 yarn build
 ```
+
+`yarn test` runs the shared URL parser's unit tests (`src/features/list-page/query-state.test.ts`) with Node's built-in test runner, which executes TypeScript directly (Node 22.18+), so no test framework is installed.
 
 ## Deployment and metadata
 
@@ -138,7 +141,7 @@ These are explicit scope decisions, not gaps to apologize for:
 
 - All data is fictional and stored in feature-owned in-memory datasets. Server Component pages and mock Route Handlers reuse the same domain query functions; there is no database or persistence layer.
 - There is no authentication.
-- Automated tests and Storybook are intentionally outside this project's scope; verification is manual (Biome, TypeScript, production build, and browser inspection).
+- Automated tests cover only the shared URL parsing contract (`query-state.ts`); components, pages, and Storybook are intentionally outside this project's scope and are verified manually (Biome, TypeScript, production build, and browser inspection).
 - Issues' select-all is scoped to the current page, not the full result set across pages.
 - Bulk status changes are applied to local state only after the mock request succeeds (never optimistically, before confirmation), and reset once the page fetches fresh data — nothing is saved server-side.
 

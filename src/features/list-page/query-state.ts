@@ -39,8 +39,13 @@ export function parseListQuery<
     ? (sortParam as TSortKey)
     : config.defaultSort;
 
+  // Accept either explicit view so a non-default view always round-trips,
+  // whichever mode a feature picks as its default.
+  const viewParam = searchParams.get("view");
   const view: ViewMode =
-    searchParams.get("view") === "grid" ? "grid" : config.defaultView;
+    viewParam === "list" || viewParam === "grid"
+      ? viewParam
+      : config.defaultView;
 
   const pageParam = Number.parseInt(searchParams.get("page") ?? "", 10);
   const page = Number.isFinite(pageParam) && pageParam > 1 ? pageParam : 1;
