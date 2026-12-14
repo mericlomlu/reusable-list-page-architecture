@@ -23,21 +23,12 @@ export function ViewSwitcher({ value, onChange }: ViewSwitcherProps) {
           onChange(selected);
         }
       }}
-      className="gap-0.5 rounded-md border border-border bg-card p-[3px]"
     >
-      <ToggleGroupItem
-        value="list"
-        aria-label={t("listView")}
-        className="rounded-sm data-[state=on]:bg-accent"
-      >
-        <ListViewIcon className="size-[15px]" />
+      <ToggleGroupItem value="list" aria-label={t("listView")}>
+        <ListViewIcon className="size-3.5" />
       </ToggleGroupItem>
-      <ToggleGroupItem
-        value="grid"
-        aria-label={t("gridView")}
-        className="rounded-sm data-[state=on]:bg-accent"
-      >
-        <GridViewIcon className="size-[15px]" />
+      <ToggleGroupItem value="grid" aria-label={t("gridView")}>
+        <GridViewIcon className="size-3.5" />
       </ToggleGroupItem>
     </ToggleGroup>
   );

@@ -41,30 +41,33 @@ export function PackagesToolbar() {
   const activeFilterCount = Object.values(query.filters).flat().length;
 
   return (
-    <div className="flex flex-wrap items-center gap-2.5">
-      <SearchField
-        label={t("toolbar.searchLabel")}
-        placeholder={t("toolbar.searchPlaceholder")}
-        value={query.search}
-        onChange={setSearch}
+    <FilterGroup
+      activeCount={activeFilterCount}
+      search={
+        <SearchField
+          label={t("toolbar.searchLabel")}
+          placeholder={t("toolbar.searchPlaceholder")}
+          value={query.search}
+          onChange={setSearch}
+        />
+      }
+      sort={
+        <SortMenu options={sortOptions} value={query.sort} onChange={setSort} />
+      }
+      view={<ViewSwitcher value={query.view} onChange={setView} />}
+    >
+      <SingleSelectFilter
+        label={t("filters.dependencyLabel")}
+        options={dependencyTypeOptions}
+        value={query.filters.dependencyType[0]}
+        onChange={(value) => setSingleFilter("dependencyType", value)}
       />
-      <FilterGroup activeCount={activeFilterCount}>
-        <SingleSelectFilter
-          label={t("filters.dependencyLabel")}
-          options={dependencyTypeOptions}
-          value={query.filters.dependencyType[0]}
-          onChange={(value) => setSingleFilter("dependencyType", value)}
-        />
-        <SingleSelectFilter
-          label={t("filters.updatesLabel")}
-          options={updateStatusOptions}
-          value={query.filters.updateStatus[0]}
-          onChange={(value) => setSingleFilter("updateStatus", value)}
-        />
-      </FilterGroup>
-      <div className="flex-1" />
-      <SortMenu options={sortOptions} value={query.sort} onChange={setSort} />
-      <ViewSwitcher value={query.view} onChange={setView} />
-    </div>
+      <SingleSelectFilter
+        label={t("filters.updatesLabel")}
+        options={updateStatusOptions}
+        value={query.filters.updateStatus[0]}
+        onChange={(value) => setSingleFilter("updateStatus", value)}
+      />
+    </FilterGroup>
   );
 }

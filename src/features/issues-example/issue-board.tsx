@@ -160,7 +160,7 @@ export function IssueBoard({ records, view }: IssueBoardProps) {
               </DropdownMenuContent>
             </DropdownMenu>
             <Button
-              variant="outline"
+              variant="default"
               size="sm"
               disabled={pending}
               onClick={() => applyBulkStatus("closed")}

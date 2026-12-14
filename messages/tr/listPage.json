@@ -14,13 +14,14 @@
   },
   "filterGroup": {
     "trigger": "Filtreler",
-    "triggerWithCount": "Filtreler ({count})",
+    "triggerWithCount": "Filtreler · {count}",
     "title": "Filtreler",
     "close": "Filtreleri kapat",
-    "done": "Sonuçları göster"
+    "done": "Sonuçları göster",
+    "sortHeading": "Sıralama"
   },
   "sortMenu": {
-    "sortLabel": "Sırala: {label}"
+    "sortPrefix": "Sırala:"
   },
   "viewSwitcher": {
     "ariaLabel": "Görünüm",
@@ -29,7 +30,7 @@
   },
   "queryStrip": {
     "label": "Geçerli URL:",
-    "empty": "Henüz sorgu yok, tüm kontroller varsayılan değerinde.",
+    "empty": "Parametre yok: varsayılan görünüm",
     "copy": "Bağlantıyı kopyala",
     "copyShort": "Kopyala",
     "copied": "Kopyalandı",
@@ -42,15 +43,16 @@
     "ariaLabel": "Sayfalama",
     "previousPage": "Önceki sayfa",
     "nextPage": "Sonraki sayfa",
-    "page": "Sayfa {page}",
-    "prev": "Önceki",
-    "next": "Sonraki"
+    "page": "Sayfa {page}"
   },
   "selectionToolbar": {
     "ariaLabel": "Toplu işlemler",
     "selectedCount": "{count} seçildi",
     "pendingLabel": "Güncelleniyor…",
     "selectAllOnPage": "Bu sayfadaki {count} {itemLabel} öğesinin tümünü seç",
-    "cancel": "Vazgeç"
+    "cancel": "Temizle"
+  },
+  "searchField": {
+    "clear": "Aramayı temizle"
   }
 }

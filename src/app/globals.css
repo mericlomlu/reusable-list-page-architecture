@@ -172,6 +172,16 @@
   --text-query--font-weight: 400;
   --ease-datum-out: cubic-bezier(0.2, 0, 0, 1);
   --animate-query-token: query-token-flash 1600ms cubic-bezier(0.2, 0, 0, 1);
+  --animate-skeleton-shimmer: skeleton-shimmer 1400ms cubic-bezier(0.2, 0, 0, 1)
+    infinite;
+  @keyframes skeleton-shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
   @keyframes query-token-flash {
     0%,
     30% {

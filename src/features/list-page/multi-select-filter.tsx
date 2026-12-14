@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ChevronDownIcon } from "@/components/icons/list-icons";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -9,11 +8,14 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import {
+  FilterTriggerContent,
+  filterTriggerClassName,
+} from "@/features/list-page/filter-trigger";
 import type { FilterOption } from "@/features/list-page/types";
 
 interface MultiSelectFilterProps {
   label: string;
-  allLabel?: string;
   options: readonly FilterOption[];
   selectedValues: readonly string[];
   onToggle: (value: string) => void;
@@ -21,20 +23,20 @@ interface MultiSelectFilterProps {
 
 export function MultiSelectFilter({
   label,
-  allLabel,
   options,
   selectedValues,
   onToggle,
 }: MultiSelectFilterProps) {
   const t = useTranslations("listPage.multiSelectFilter");
-  const resolvedAllLabel = allLabel ?? t("allLabel");
-  const triggerLabel =
-    selectedValues.length === 0
-      ? resolvedAllLabel
-      : selectedValues.length === 1
-        ? (options.find((option) => option.value === selectedValues[0])
-            ?.label ?? resolvedAllLabel)
-        : t("selectedCount", { count: selectedValues.length });
+  const selectedCount = selectedValues.length;
+  const singleValueLabel =
+    selectedCount === 1
+      ? options.find((option) => option.value === selectedValues[0])?.label
+      : undefined;
+  const appliedLabel =
+    selectedCount === 0
+      ? undefined
+      : (singleValueLabel ?? t("selectedCount", { count: selectedCount }));
 
   return (
     <Popover>
@@ -42,30 +44,33 @@ export function MultiSelectFilter({
         render={
           <Button
             variant="outline"
-            className="font-normal text-foreground"
+            className={filterTriggerClassName(selectedCount > 0)}
             aria-label={
-              triggerLabel === resolvedAllLabel
+              appliedLabel === undefined
                 ? t("ariaLabelEmpty", { label })
-                : t("ariaLabelApplied", { label, value: triggerLabel })
+                : t("ariaLabelApplied", { label, value: appliedLabel })
             }
           >
-            {label}: {triggerLabel}
-            <ChevronDownIcon className="size-3 text-muted-foreground" />
+            <FilterTriggerContent
+              label={label}
+              value={singleValueLabel}
+              count={selectedCount}
+            />
           </Button>
         }
       />
-      <PopoverContent align="start" className="w-52 p-2.5">
-        <p className="px-1.5 pb-2 font-mono text-label font-bold tracking-wider text-muted-foreground uppercase">
+      <PopoverContent align="start" className="w-60 gap-0 p-1">
+        <p className="px-2 pt-1.5 pb-1 font-mono text-eyebrow text-muted-foreground uppercase">
           {label}
         </p>
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col">
           {options.map((option) => {
             const checkboxId = `${label}-${option.value}`;
             return (
               <label
                 key={option.value}
                 htmlFor={checkboxId}
-                className="flex items-center gap-2 rounded-md px-1.5 py-1.5 text-body text-foreground hover:bg-accent"
+                className="flex min-h-8 items-center gap-2 rounded-sm px-2 py-1 text-body-sm text-foreground [overflow-wrap:anywhere] hover:bg-accent"
               >
                 <Checkbox
                   id={checkboxId}
@@ -77,6 +82,11 @@ export function MultiSelectFilter({
             );
           })}
         </div>
+        {selectedCount > 0 ? (
+          <p className="mt-1 border-t border-border px-2 pt-1.5 pb-1 font-mono text-meta text-muted-foreground tabular-nums">
+            {t("selectedCount", { count: selectedCount })}
+          </p>
+        ) : null}
       </PopoverContent>
     </Popover>
   );

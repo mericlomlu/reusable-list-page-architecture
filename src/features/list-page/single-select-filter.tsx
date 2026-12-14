@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ChevronDownIcon } from "@/components/icons/list-icons";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -10,6 +9,10 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  FilterTriggerContent,
+  filterTriggerClassName,
+} from "@/features/list-page/filter-trigger";
 import type { FilterOption } from "@/features/list-page/types";
 
 interface SingleSelectFilterProps {
@@ -29,16 +32,17 @@ export function SingleSelectFilter({
 }: SingleSelectFilterProps) {
   const t = useTranslations("listPage.singleSelectFilter");
   const resolvedAllLabel = allLabel ?? t("allLabel");
-  const selectedLabel =
-    options.find((option) => option.value === value)?.label ?? resolvedAllLabel;
+  const selectedLabel = options.find((option) => option.value === value)?.label;
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="outline" className="font-normal text-foreground">
-            {label}: {selectedLabel}
-            <ChevronDownIcon className="size-3 text-muted-foreground" />
+          <Button
+            variant="outline"
+            className={filterTriggerClassName(selectedLabel !== undefined)}
+          >
+            <FilterTriggerContent label={label} value={selectedLabel} />
           </Button>
         }
       />

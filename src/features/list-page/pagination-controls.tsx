@@ -1,7 +1,10 @@
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { MoreHorizontalIcon } from "@/components/icons/list-icons";
-import { buttonVariants } from "@/components/ui/button";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  MoreHorizontalIcon,
+} from "@/components/icons/list-icons";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -56,11 +59,11 @@ export function PaginationControls({
   // range text and page links go. The live region stays mounted (visually
   // hidden) so filtering down to zero results is still announced.
   return (
-    <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
+    <div className="flex flex-wrap items-center justify-between gap-3">
       <p
         aria-live="polite"
         className={cn(
-          "text-caption text-muted-foreground",
+          "text-meta text-muted-foreground tabular-nums",
           isEmpty && "sr-only",
         )}
       >
@@ -69,20 +72,20 @@ export function PaginationControls({
           : t("showingRange", { rangeStart, rangeEnd, total, itemLabel })}
       </p>
       {isEmpty ? null : (
-        <nav aria-label={t("ariaLabel")} className="flex items-center gap-1">
+        <nav aria-label={t("ariaLabel")} className="flex items-center gap-0.5">
           <PageLink
             href={buildHref(Math.max(1, page - 1))}
             disabled={page <= 1}
             label={t("previousPage")}
           >
-            {t("prev")}
+            <ChevronLeftIcon aria-hidden="true" className="size-3.5" />
           </PageLink>
           {pageNumbers.map((entry, index) =>
             entry === "ellipsis" ? (
               <span
                 key={`ellipsis-${pageNumbers[index - 1]}`}
                 aria-hidden="true"
-                className="flex size-8 items-center justify-center text-muted-foreground"
+                className="flex size-7 items-center justify-center text-muted-foreground"
               >
                 <MoreHorizontalIcon className="size-3.5" />
               </span>
@@ -102,7 +105,7 @@ export function PaginationControls({
             disabled={page >= pageCount}
             label={t("nextPage")}
           >
-            {t("next")}
+            <ChevronRightIcon aria-hidden="true" className="size-3.5" />
           </PageLink>
         </nav>
       )}
@@ -126,14 +129,23 @@ function PageLink({
   children,
 }: PageLinkProps) {
   const className = cn(
-    buttonVariants({ variant: isCurrent ? "default" : "outline", size: "sm" }),
-    "min-w-8",
-    disabled && "pointer-events-none opacity-40",
+    "inline-flex size-7 min-w-7 items-center justify-center rounded-md font-mono text-meta tabular-nums transition-colors duration-[80ms] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    isCurrent
+      ? "bg-foreground text-background"
+      : "text-foreground hover:bg-muted",
+    disabled && "cursor-not-allowed text-muted-foreground hover:bg-transparent",
   );
 
+  // Disabled ends stay in place (aria-disabled, not removed) so the row
+  // never jumps. The button has no action, so activating it does nothing.
   if (disabled) {
     return (
-      <button type="button" disabled aria-label={label} className={className}>
+      <button
+        type="button"
+        aria-disabled="true"
+        aria-label={label}
+        className={className}
+      >
         {children}
       </button>
     );

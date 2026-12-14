@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { RefreshIcon } from "@/components/icons/list-icons";
 import { Button } from "@/components/ui/button";
 import { ListPageShell } from "@/features/list-page/list-page-shell";
 import { ListErrorState } from "@/features/list-page/list-states";
@@ -28,7 +29,12 @@ export default function PackagesError({
       <ListErrorState
         title={t("error.title")}
         description={t("error.description")}
-        action={<Button onClick={handleRetry}>{t("error.retry")}</Button>}
+        action={
+          <Button variant="outline" onClick={handleRetry}>
+            <RefreshIcon aria-hidden="true" />
+            {t("error.retry")}
+          </Button>
+        }
       />
     </ListPageShell>
   );

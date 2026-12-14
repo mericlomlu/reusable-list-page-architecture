@@ -67,3 +67,19 @@ export const LinkIcon = createStrokeIcon(
     <path d="M8.5 11.5l-1 1A2.5 2.5 0 014 9l1-1" />
   </>,
 );
+
+export const ChevronLeftIcon = createStrokeIcon(<path d="M10 3.5L6 8l4 4.5" />);
+
+export const CopyIcon = createStrokeIcon(
+  <>
+    <rect x={5.5} y={5.5} width={8} height={8} rx={1} />
+    <path d="M10.5 5.5v-2a1 1 0 00-1-1h-6a1 1 0 00-1 1v6a1 1 0 001 1h2" />
+  </>,
+);
+
+export const RefreshIcon = createStrokeIcon(
+  <>
+    <path d="M13 8a5 5 0 11-1.5-3.6" />
+    <path d="M13 2.5v3h-3" />
+  </>,
+);

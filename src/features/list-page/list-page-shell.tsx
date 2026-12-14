@@ -27,26 +27,24 @@ export function ListPageShell({
 }: ListPageShellProps) {
   return (
     <PageContainer>
-      <header className="mb-7 flex flex-col gap-1.5">
+      <header className="mb-6 flex flex-col gap-1">
         {eyebrow ? (
-          <p className="font-mono text-eyebrow text-muted-foreground uppercase tracking-wide">
+          <p className="font-mono text-eyebrow text-muted-foreground uppercase">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-[28px]">
-          {title}
-        </h1>
+        <h1 className="text-page-title text-foreground">{title}</h1>
         {description ? (
-          <p className="max-w-xl text-sm text-muted-foreground">
+          <p className="max-w-2xl text-body text-muted-foreground">
             {description}
           </p>
         ) : null}
       </header>
-      {tabs ? <div className="mb-4">{tabs}</div> : null}
-      <div className="mb-3.5">{toolbar}</div>
+      {tabs ? <div className="mb-6">{tabs}</div> : null}
+      <div className="mb-3">{toolbar}</div>
       {/* useSearchParams needs a Suspense boundary on prerendered routes
           (loading.tsx); the fallback keeps the strip's height reserved. */}
-      <div className="mb-3.5">
+      <div className="mb-6">
         <Suspense fallback={<QueryStripFallback />}>
           <QueryStrip />
         </Suspense>

@@ -1,7 +1,9 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { SearchIcon } from "@/components/icons/list-icons";
+import { CloseIcon } from "@/components/icons/nav-icons";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
@@ -14,6 +16,19 @@ interface SearchFieldProps {
   className?: string;
 }
 
+function isEditableTarget(target: EventTarget | null) {
+  return (
+    target instanceof HTMLElement &&
+    (target.isContentEditable ||
+      target.closest("input, textarea, select, [role='textbox']") !== null)
+  );
+}
+
+/**
+ * The toolbar's text input. Writes `q` on a debounce; `/` focuses it from
+ * anywhere on the page. Shows the `/` hint while empty and a clear button
+ * once it has a value.
+ */
 export function SearchField({
   label,
   placeholder,
@@ -22,7 +37,9 @@ export function SearchField({
   debounceMs = 300,
   className,
 }: SearchFieldProps) {
+  const t = useTranslations("listPage.searchField");
   const [draft, setDraft] = useState(value);
+  const inputRef = useRef<HTMLInputElement>(null);
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
 
@@ -36,22 +53,68 @@ export function SearchField({
     return () => clearTimeout(timeout);
   }, [draft, value, debounceMs]);
 
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (
+        event.key !== "/" ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        isEditableTarget(event.target)
+      ) {
+        return;
+      }
+      event.preventDefault();
+      inputRef.current?.focus();
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  function clear() {
+    setDraft("");
+    onChangeRef.current("");
+    inputRef.current?.focus();
+  }
+
   return (
     <div
       className={cn(
-        "flex min-w-[220px] max-w-[320px] flex-1 items-center gap-2 rounded-md border border-border bg-card px-3 py-[9px] has-[:focus-visible]:border-ring has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
+        "flex h-8 w-full items-center gap-2 rounded-md border border-input bg-card pr-1 pl-2.5 transition-colors duration-[80ms] hover:border-foreground has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring",
         className,
       )}
     >
-      <SearchIcon className="size-[15px] shrink-0 text-muted-foreground" />
+      <SearchIcon
+        aria-hidden="true"
+        className="size-3.5 shrink-0 text-muted-foreground"
+      />
       {/* md:text-body repeats text-body's value; it exists only to out-rank Input's own md:text-sm default in tailwind-merge, not because the size changes at md. */}
       <Input
+        ref={inputRef}
+        type="search"
         aria-label={label}
         placeholder={placeholder}
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
-        className="h-auto border-none bg-transparent p-0 text-body shadow-none focus-visible:ring-0 md:text-body"
+        className="h-auto min-w-0 flex-1 rounded-none border-none bg-transparent p-0 text-body shadow-none outline-none hover:border-none focus-visible:outline-none focus-visible:ring-0 md:text-body [&::-webkit-search-cancel-button]:hidden"
       />
+      {draft.length > 0 ? (
+        <button
+          type="button"
+          onClick={clear}
+          className="inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          <CloseIcon aria-hidden="true" className="size-3" />
+          <span className="sr-only">{t("clear")}</span>
+        </button>
+      ) : (
+        <span
+          aria-hidden="true"
+          className="mr-1 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-xs border border-input bg-background px-1 font-mono text-meta text-muted-foreground max-sm:hidden"
+        >
+          /
+        </span>
+      )}
     </div>
   );
 }

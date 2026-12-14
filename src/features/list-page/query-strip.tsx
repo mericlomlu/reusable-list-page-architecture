@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { LinkIcon } from "@/components/icons/list-icons";
+import { CopyIcon, LinkIcon } from "@/components/icons/list-icons";
 import { Button } from "@/components/ui/button";
 import { usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -77,18 +77,16 @@ export function QueryStrip() {
   const pairs = [...searchParams.entries()];
 
   return (
-    <div className="flex items-start gap-3 rounded-md border border-border bg-muted/60 py-1.5 pr-1.5 pl-3">
+    <div className="flex items-start gap-3 rounded-md border border-query-border bg-query py-1.5 pr-1.5 pl-3 text-query-foreground">
       <LinkIcon
         aria-hidden="true"
-        className="mt-[5px] size-3.5 shrink-0 text-muted-foreground"
+        className="mt-[5px] size-3.5 shrink-0 text-query-muted"
       />
-      <p className="min-w-0 flex-1 py-0.5 font-mono text-caption leading-5 [overflow-wrap:anywhere]">
+      <p className="min-w-0 flex-1 py-0.5 font-mono text-query [overflow-wrap:anywhere]">
         <span className="sr-only">{t("label")} </span>
-        <span className="text-muted-foreground">{pathname}</span>
+        <span className="text-query-muted">{pathname}</span>
         {pairs.length === 0 ? (
-          <span className="ml-2 font-sans text-muted-foreground">
-            {t("empty")}
-          </span>
+          <span className="ml-2 font-sans text-query-muted">{t("empty")}</span>
         ) : (
           pairs.map(([key, value], index) => {
             const isChanged = change.changedKeys.has(key);
@@ -100,21 +98,22 @@ export function QueryStrip() {
                 // still breaks a single parameter longer than the strip.
                 className="inline-block max-w-full"
               >
-                <span className="text-muted-foreground">
+                <span className="text-query-muted">
                   {index === 0 ? "?" : "&"}
                 </span>
                 <span
+                  data-changed={isChanged || undefined}
                   className={cn(
-                    "rounded-sm",
+                    "rounded-xs px-px",
                     isChanged &&
-                      "motion-safe:animate-query-token motion-reduce:underline motion-reduce:decoration-primary motion-reduce:underline-offset-2",
+                      "motion-safe:animate-query-token motion-reduce:underline motion-reduce:decoration-query-value motion-reduce:decoration-2 motion-reduce:underline-offset-3",
                   )}
                 >
-                  <span className="text-foreground">
+                  <span className="text-query-foreground">
                     {encodeURIComponent(key)}
                   </span>
-                  <span className="text-muted-foreground">=</span>
-                  <span className="text-primary-text">
+                  <span className="text-query-muted">=</span>
+                  <span className="text-query-value">
                     {new URLSearchParams([["", value]]).toString().slice(1)}
                   </span>
                 </span>
@@ -125,11 +124,12 @@ export function QueryStrip() {
       </p>
       <Button
         type="button"
-        variant="ghost"
+        variant="query"
         size="sm"
         onClick={copyLink}
         className="shrink-0"
       >
+        <CopyIcon aria-hidden="true" />
         {copyStatus === "copied" ? (
           t("copied")
         ) : copyStatus === "failed" ? (
@@ -159,7 +159,7 @@ export function QueryStripFallback() {
   return (
     <div
       aria-hidden="true"
-      className="h-[42px] rounded-md border border-border bg-muted/60"
+      className="h-[42px] rounded-md border border-query-border bg-query"
     />
   );
 }
