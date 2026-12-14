@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "heading": "One list-page system. Four distinct product surfaces.",
+    "description": "An interactive showcase of URL-driven search, filtering, sorting, pagination, view switching, selection, bulk actions, and explicit system states—built from one reusable Next.js architecture.",
+    "exploreExamples": "Explore examples",
+    "readArchitecture": "Read the architecture"
+  },
+  "queryKey": {
+    "ariaLabel": "A list URL and where each parameter comes from",
+    "items": {
+      "status": "a tab",
+      "priority": "a filter, just changed",
+      "label": "a filter",
+      "sort": "the sort menu",
+      "view": "the view switch"
+    },
+    "caption": "Every control on a list page writes here. Copy the link and the exact list opens for anyone."
+  },
+  "exampleShowcase": {
+    "eyebrow": "Examples",
+    "heading": "Four examples, one foundation",
+    "description": "Each route reuses the same list-page architecture while keeping its domain decisions local.",
+    "cardEyebrow": "{number} / Example",
+    "sampleUrlLabel": "Sample URL:",
+    "capabilitiesAriaLabel": "Capabilities",
+    "items": {
+      "components": {
+        "title": "Components",
+        "description": "A component catalog with multi-value framework filtering, category and status filters, sorting, pagination, and list/grid views.",
+        "tags": ["Multi-select filters", "List and grid", "Active filters"]
+      },
+      "issues": {
+        "title": "Issues",
+        "description": "An issue tracker that extends the shared foundation with semantic table rendering, row selection, select-all, and demo-only bulk status actions.",
+        "tags": ["Row selection", "Bulk actions", "Failure recovery"]
+      },
+      "deployments": {
+        "title": "Deployments",
+        "description": "A deployment history with environment, branch, status, and date-range filtering plus domain-specific status and relative-time presentation.",
+        "tags": ["Date range", "Status filters", "Domain formatting"]
+      },
+      "packages": {
+        "title": "Packages",
+        "description": "A dependency inventory with package-specific version ordering, dependency-type filtering, update status, and reusable list/grid rendering.",
+        "tags": ["Version sorting", "Update status", "List and grid"]
+      }
+    }
+  },
+  "sharedVsPageOwned": {
+    "eyebrow": "Boundaries",
+    "heading": "Shared core vs. page-owned code",
+    "sharedCoreHeading": "Shared core",
+    "pageOwnedHeading": "Page-owned feature",
+    "sharedCoreItems": [
+      "Query parsing and serialization",
+      "Search, filters, sorting, and views",
+      "Results layout and pagination",
+      "Active filters",
+      "Selection primitives",
+      "Loading, empty, and error states"
+    ],
+    "pageOwnedItems": [
+      "Types and mock records",
+      "Query configuration and service",
+      "Toolbar composition",
+      "Rows, cards, and domain presentation",
+      "Bulk-action behavior where applicable"
+    ]
+  },
+  "referenceNavigation": {
+    "eyebrow": "Reference",
+    "heading": "Read how it fits together",
+    "items": {
+      "architecture": {
+        "title": "Architecture",
+        "description": "How a request flows from the URL to server-rendered results."
+      },
+      "buildingBlocks": {
+        "title": "Building blocks",
+        "description": "Every shared primitive with a live preview."
+      },
+      "templates": {
+        "title": "Templates",
+        "description": "The same layers, shown as page templates."
+      }
+    }
+  }
+}

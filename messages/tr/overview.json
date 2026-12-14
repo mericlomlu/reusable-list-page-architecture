@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "heading": "Tek bir liste sayfası sistemi. Dört farklı kullanım alanı.",
+    "description": "URL tabanlı arama, filtreleme, sıralama, sayfalama, görünüm değiştirme, seçim, toplu işlemler ve sistem durumlarını tek bir yeniden kullanılabilir Next.js mimarisi üzerinde gösteren interaktif bir proje.",
+    "exploreExamples": "Örnekleri keşfet",
+    "readArchitecture": "Mimariyi incele"
+  },
+  "queryKey": {
+    "ariaLabel": "Bir liste URL'si ve her parametrenin kaynağı",
+    "items": {
+      "status": "bir sekme",
+      "priority": "bir filtre, az önce değişti",
+      "label": "bir filtre",
+      "sort": "sıralama menüsü",
+      "view": "görünüm seçici"
+    },
+    "caption": "Liste sayfasındaki her kontrol buraya yazar. Bağlantıyı kopyalayın; aynı liste herkes için aynen açılır."
+  },
+  "exampleShowcase": {
+    "eyebrow": "Örnekler",
+    "heading": "Dört örnek, tek bir temel",
+    "description": "Her örnek, kendine özgü davranışlarını korurken aynı liste sayfası mimarisini kullanır.",
+    "cardEyebrow": "{number} / Örnek",
+    "sampleUrlLabel": "Örnek URL:",
+    "capabilitiesAriaLabel": "Yetenekler",
+    "items": {
+      "components": {
+        "title": "Bileşenler",
+        "description": "Birden fazla framework seçimi, kategori ve durum filtreleri, sıralama, sayfalama ve liste/ızgara görünümleri sunan bir bileşen kataloğu.",
+        "tags": ["Çoklu seçim filtreleri", "Liste ve ızgara", "Etkin filtreler"]
+      },
+      "issues": {
+        "title": "Sorunlar",
+        "description": "Ortak mimariyi tablo görünümü, satır seçimi, tümünü seçme ve demo amaçlı toplu durum işlemleriyle genişleten bir sorun takip örneği.",
+        "tags": ["Satır seçimi", "Toplu işlemler", "Hata yönetimi"]
+      },
+      "deployments": {
+        "title": "Dağıtımlar",
+        "description": "Ortam, branch, durum ve tarih aralığı filtrelerinin yanı sıra dağıtıma özgü durum ve göreli zaman gösterimleri sunan bir deployment geçmişi.",
+        "tags": ["Tarih aralığı", "Durum filtreleri", "Özel biçimlendirme"]
+      },
+      "packages": {
+        "title": "Paketler",
+        "description": "Sürüme göre sıralama, bağımlılık türü filtreleme, güncelleme durumu ve yeniden kullanılabilir liste/ızgara görünümleri sunan bir bağımlılık envanteri.",
+        "tags": ["Sürüme göre sıralama", "Güncelleme durumu", "Liste ve ızgara"]
+      }
+    }
+  },
+  "sharedVsPageOwned": {
+    "eyebrow": "Sınırlar",
+    "heading": "Ortak çekirdek ve sayfaya özgü kod",
+    "sharedCoreHeading": "Ortak çekirdek",
+    "pageOwnedHeading": "Sayfaya özgü yapı",
+    "sharedCoreItems": [
+      "Sorgu ayrıştırma ve serileştirme",
+      "Arama, filtreler, sıralama ve görünümler",
+      "Sonuç düzeni ve sayfalama",
+      "Etkin filtreler",
+      "Seçim davranışları",
+      "Yüklenme, boş ve hata durumları"
+    ],
+    "pageOwnedItems": [
+      "Türler ve örnek veriler",
+      "Sorgu yapılandırması ve servisi",
+      "Araç çubuğu düzeni",
+      "Satırlar, kartlar ve sayfaya özgü sunum",
+      "Gerektiğinde toplu işlem davranışları"
+    ]
+  },
+  "referenceNavigation": {
+    "eyebrow": "Referans",
+    "heading": "Parçaların nasıl birleştiğini okuyun",
+    "items": {
+      "architecture": {
+        "title": "Mimari",
+        "description": "Bir isteğin URL'den sunucuda işlenen sonuçlara nasıl aktığı."
+      },
+      "buildingBlocks": {
+        "title": "Yapı taşları",
+        "description": "Her ortak yapı taşı, canlı önizlemesiyle."
+      },
+      "templates": {
+        "title": "Şablonlar",
+        "description": "Aynı katmanlar, sayfa şablonları olarak."
+      }
+    }
+  }
+}
