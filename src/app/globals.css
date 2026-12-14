@@ -4,140 +4,186 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-manrope);
-  --font-mono: var(--font-ibm-plex-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-primary-text: var(--primary-text);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --text-wordmark: 0.84375rem;
-  --text-wordmark--line-height: 1.2;
-  --text-eyebrow: 0.71875rem;
-  --text-eyebrow--line-height: 1.4;
-  --text-label: 0.6875rem;
-  --text-label--line-height: 1.3;
-  --text-subtitle: 0.65625rem;
-  --text-subtitle--line-height: 1.2;
-  --text-record-title: 0.9375rem;
-  --text-body: 0.84375rem;
-  --text-body-sm: 0.8125rem;
-  --text-caption: 0.78125rem;
-  --text-meta: 0.71875rem;
-}
-
+/* Datum tokens: pasted from docs/design/datum/globals-export.md.
+   QueryStrip: a changed URL parameter flashes on --query-changed; under
+   prefers-reduced-motion the strip underlines it instead (see QueryStrip). */
 :root {
-  --background: #f5f0e4;
-  --foreground: #241c14;
-  --card: #fbf8f1;
-  --card-foreground: #241c14;
-  --popover: #fbf8f1;
-  --popover-foreground: #241c14;
-  --primary: #e4572e;
-  --primary-foreground: #241c14;
-  /* --primary as text is ~3.3:1 on the cream surfaces; this darker shade
-     clears 4.5:1 for small text. Fills and icons keep --primary. */
-  --primary-text: #b8401c;
-  --secondary: #efe8d8;
-  --secondary-foreground: #241c14;
-  --muted: #efe8d8;
-  --muted-foreground: #6e6153;
-  --accent: #efe8d8;
-  --accent-foreground: #241c14;
-  --destructive: #a93f3f;
-  --destructive-foreground: #fbf8f1;
-  --success: #3f7a5c;
-  --warning: #a07420;
-  --border: #e2d8c3;
-  --input: #e2d8c3;
-  --ring: #241c14;
-  --radius: 0.625rem;
-  --sidebar: #f5f0e4;
-  --sidebar-foreground: #241c14;
-  --sidebar-primary: #e4572e;
-  --sidebar-primary-foreground: #241c14;
-  --sidebar-accent: #efe8d8;
-  --sidebar-accent-foreground: #241c14;
-  --sidebar-border: #e2d8c3;
-  --sidebar-ring: #241c14;
+  --background: #f6f7f9;
+  --foreground: #0e1622;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary: #1f48c9;
+  --primary-foreground: #ffffff;
+  --primary-text: #1f48c9;
+  --secondary: #eceff3;
+  --secondary-foreground: var(--foreground);
+  --muted: #eceff3;
+  --muted-foreground: #525c6b;
+  --accent: #e6ecfb;
+  --accent-foreground: var(--foreground);
+  --destructive: #c42b1f;
+  --destructive-foreground: #ffffff;
+  --success: #18794a;
+  --warning: #9a5b00;
+  --border: #d9dee5;
+  --input: #7d8898;
+  --ring: #1f48c9;
+  --query: #0e1622;
+  --query-border: #0e1622;
+  --query-foreground: #e6ebf2;
+  --query-value: #a9bdff;
+  --query-muted: #8b96a7;
+  --query-changed: #2b468f;
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--primary-text);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --radius: 0.25rem;
 }
 
 .dark {
-  --background: #211d19;
-  --foreground: #f3ece0;
-  --card: #2a2521;
-  --card-foreground: #f3ece0;
-  --popover: #2a2521;
-  --popover-foreground: #f3ece0;
-  --primary: #f0693f;
-  --primary-foreground: #211d19;
-  --primary-text: #f0693f;
-  --secondary: #332d27;
-  --secondary-foreground: #f3ece0;
-  --muted: #332d27;
-  --muted-foreground: #a89a87;
-  --accent: #332d27;
-  --accent-foreground: #f3ece0;
-  --destructive: #c97272;
-  --destructive-foreground: #211d19;
-  --success: #6fa98a;
-  --warning: #d1a354;
-  --border: #3d362e;
-  --input: #3d362e;
-  --ring: #f3ece0;
-  --sidebar: #211d19;
-  --sidebar-foreground: #f3ece0;
-  --sidebar-primary: #f0693f;
-  --sidebar-primary-foreground: #211d19;
-  --sidebar-accent: #332d27;
-  --sidebar-accent-foreground: #f3ece0;
-  --sidebar-border: #3d362e;
-  --sidebar-ring: #f3ece0;
+  --background: #0b0f15;
+  --foreground: #e6ebf2;
+  --card: #10161e;
+  --popover: #161d28;
+  --primary: #7f9cff;
+  --primary-foreground: #0b0f15;
+  --primary-text: #9db3ff;
+  --secondary: #19212c;
+  --muted: #19212c;
+  --muted-foreground: #929daf;
+  --accent: #17223e;
+  --destructive: #f26b5e;
+  --destructive-foreground: #0b0f15;
+  --success: #45c08a;
+  --warning: #e8a33c;
+  --border: #252e3b;
+  --input: #5b6778;
+  --ring: #9db3ff;
+  --query: #1a2540;
+  --query-border: #33456f;
+  --query-foreground: #e6ebf2;
+  --query-value: #a9bdff;
+  --query-muted: #8b96a7;
+  --query-changed: #2b468f;
 }
 
-/* QueryStrip: a URL parameter the user just changed flashes once. Under
-   prefers-reduced-motion the strip underlines it instead (see QueryStrip). */
-@theme {
-  --animate-query-token: query-token-flash 1.6s ease-out;
+@theme inline {
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-heading: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-text: var(--primary-text);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-query: var(--query);
+  --color-query-border: var(--query-border);
+  --color-query-foreground: var(--query-foreground);
+  --color-query-value: var(--query-value);
+  --color-query-muted: var(--query-muted);
+  --color-query-changed: var(--query-changed);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.5); /* 2px */
+  --radius-md: var(--radius); /* 4px */
+  --radius-lg: calc(var(--radius) * 1.5); /* 6px */
+  --radius-xl: calc(var(--radius) * 2); /* 8px */
+  --text-display: 3rem;
+  --text-display--line-height: 52px;
+  --text-display--font-weight: 500;
+  --text-display--letter-spacing: -0.02em;
+  --text-page-title: 1.5rem;
+  --text-page-title--line-height: 30px;
+  --text-page-title--font-weight: 600;
+  --text-page-title--letter-spacing: -0.01em;
+  --text-section-title: 1rem;
+  --text-section-title--line-height: 22px;
+  --text-section-title--font-weight: 600;
+  --text-section-title--letter-spacing: -0.005em;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 18px;
+  --text-label--font-weight: 500;
+  --text-record-title: 0.875rem;
+  --text-record-title--line-height: 20px;
+  --text-record-title--font-weight: 500;
+  --text-body: 0.875rem;
+  --text-body--line-height: 22px;
+  --text-body--font-weight: 400;
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 400;
+  --text-subtitle: 0.75rem;
+  --text-subtitle--line-height: 16px;
+  --text-subtitle--font-weight: 500;
+  --text-wordmark: 0.8125rem;
+  --text-wordmark--line-height: 16px;
+  --text-wordmark--font-weight: 600;
+  --text-wordmark--letter-spacing: -0.01em;
+  --text-eyebrow: 0.6875rem;
+  --text-eyebrow--line-height: 16px;
+  --text-eyebrow--font-weight: 500;
+  --text-eyebrow--letter-spacing: 0.08em;
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 16px;
+  --text-meta--font-weight: 400;
+  --text-query: 0.8125rem;
+  --text-query--line-height: 20px;
+  --text-query--font-weight: 400;
+  --ease-datum-out: cubic-bezier(0.2, 0, 0, 1);
+  --animate-query-token: query-token-flash 1600ms cubic-bezier(0.2, 0, 0, 1);
   @keyframes query-token-flash {
     0%,
-    35% {
-      background-color: color-mix(in oklab, var(--primary) 28%, transparent);
+    30% {
+      background-color: var(--query-changed);
     }
     100% {
       background-color: transparent;
     }
+  }
+}
+
+/* Reduced motion must beat every component's own duration, hence !important. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced-motion override */
+    animation-duration: 0ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced-motion override */
+    transition-duration: 0ms !important;
   }
 }
 
