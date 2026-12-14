@@ -42,6 +42,10 @@ export const PACKAGE_LIST_QUERY_CONFIG: ListQueryConfig<
   sortValues: SORT_VALUES,
   defaultView: "list",
   filterKeys: ["dependencyType", "updateStatus"],
+  filterValues: {
+    dependencyType: DEPENDENCY_TYPE_VALUES,
+    updateStatus: UPDATE_STATUS_VALUES,
+  },
   singleValueFilterKeys: ["dependencyType", "updateStatus"],
   pageSize: PACKAGE_PAGE_SIZE,
 };

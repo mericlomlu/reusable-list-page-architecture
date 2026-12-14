@@ -64,6 +64,12 @@ export const ISSUE_LIST_QUERY_CONFIG: ListQueryConfig<
   sortValues: SORT_VALUES,
   defaultView: "list",
   filterKeys: ["status", "priority", "label", "assignee"],
+  filterValues: {
+    status: STATUS_VALUES,
+    priority: PRIORITY_VALUES,
+    label: LABEL_VALUES,
+    assignee: ASSIGNEE_FILTER_VALUES,
+  },
   singleValueFilterKeys: ["status", "priority", "label", "assignee"],
   pageSize: ISSUE_PAGE_SIZE,
 };

@@ -54,6 +54,11 @@ export const COMPONENT_LIST_QUERY_CONFIG: ListQueryConfig<
   sortValues: SORT_VALUES,
   defaultView: "list",
   filterKeys: ["category", "framework", "status"],
+  filterValues: {
+    category: CATEGORY_VALUES,
+    framework: FRAMEWORK_VALUES,
+    status: STATUS_VALUES,
+  },
   singleValueFilterKeys: ["category", "status"],
   pageSize: COMPONENT_PAGE_SIZE,
 };

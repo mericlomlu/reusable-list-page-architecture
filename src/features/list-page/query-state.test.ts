@@ -16,6 +16,10 @@ const CONFIG: ListQueryConfig<SortKey, FilterKey> = {
   sortValues: ["updated", "created"],
   defaultView: "list",
   filterKeys: ["status", "tag"],
+  filterValues: {
+    status: ["open", "in_progress", "closed"],
+    tag: ["a", "b", "x y", "z"],
+  },
   singleValueFilterKeys: ["status"],
   pageSize: 10,
 };
@@ -79,6 +83,21 @@ describe("parseListQuery", () => {
   test("keeps only the first value for single-value filters", () => {
     assert.deepEqual(parse("status=open&status=closed").filters.status, [
       "open",
+    ]);
+  });
+
+  test("drops filter values that are not allowed", () => {
+    const query = parse("status=bogus&tag=a&tag=nope");
+    assert.deepEqual(query.filters, { status: [], tag: ["a"] });
+  });
+
+  test("removes duplicate filter values", () => {
+    assert.deepEqual(parse("tag=a&tag=b&tag=a").filters.tag, ["a", "b"]);
+  });
+
+  test("keeps the first allowed value for single-value filters", () => {
+    assert.deepEqual(parse("status=bogus&status=closed").filters.status, [
+      "closed",
     ]);
   });
 
