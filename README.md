@@ -21,7 +21,7 @@ List-heavy product surfaces often duplicate URL-state and system-state logic, or
 | Example | What it demonstrates | Link |
 | --- | --- | --- |
 | Components | Multi-select framework filter, category and status filters, sorting, pagination, list/grid views | [/examples/components](https://reusable-list-page-architecture.vercel.app/examples/components) |
-| Issues | Semantic selectable table, row and page-scoped select-all, indeterminate selection, demo-only bulk status actions, failure recovery that preserves selection | [/examples/issues](https://reusable-list-page-architecture.vercel.app/examples/issues) |
+| Issues | URL-driven status tabs, semantic selectable table, row and page-scoped select-all, indeterminate selection, demo-only bulk status actions, failure recovery that preserves selection | [/examples/issues](https://reusable-list-page-architecture.vercel.app/examples/issues) |
 | Deployments | Environment, branch, status, and date-range filters, deployment-specific status presentation, domain-specific relative-time formatting | [/examples/deployments](https://reusable-list-page-architecture.vercel.app/examples/deployments) |
 | Packages | Dependency-type and update-status filters, package version ordering, list/grid rendering | [/examples/packages](https://reusable-list-page-architecture.vercel.app/examples/packages) |
 
@@ -45,7 +45,7 @@ See [`/reference/architecture`](https://reusable-list-page-architecture.vercel.a
 | Query parsing and serialization (`query-state.ts`) | Types and mock records |
 | Search, filter, sort, and view controls | Filter options and `ListQueryConfig` |
 | Results layouts (list/grid) | Query service (filter, sort, paginate) |
-| Pagination and active-filter display | Toolbar composition |
+| Pagination, active-filter links, and tabs | Toolbar composition |
 | Selection primitives (`use-selection`) | Rows, cards, and domain presentation |
 | Loading, empty, and error states | Bulk behavior, where applicable |
 

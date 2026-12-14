@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { IssuesTabsPlaceholder } from "@/features/issues-example/issues-tabs";
 import { ListPageShell } from "@/features/list-page/list-page-shell";
 import { ListErrorState } from "@/features/list-page/list-states";
 import { useDemoErrorRecovery } from "@/features/list-page/use-demo-error-recovery";
@@ -23,6 +24,7 @@ export default function IssuesError({
       eyebrow={tMeta("eyebrow")}
       title={tMeta("title")}
       description={tMeta("description")}
+      tabs={<IssuesTabsPlaceholder />}
       toolbar={<div aria-hidden="true" className="h-9" />}
     >
       <ListErrorState

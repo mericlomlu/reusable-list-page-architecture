@@ -6,6 +6,10 @@ import {
   UNASSIGNED_FILTER_VALUE,
 } from "@/features/issues-example/config";
 import { IssueBoard } from "@/features/issues-example/issue-board";
+import {
+  ISSUE_TAB_FILTER_KEY,
+  ISSUES_PATH,
+} from "@/features/issues-example/issues-tabs";
 import type {
   IssueFilterKey,
   IssueRecord,
@@ -17,8 +21,6 @@ import { ListEmptyState } from "@/features/list-page/list-states";
 import type { ParsedListQuery } from "@/features/list-page/types";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-
-const ISSUES_PATH = "/examples/issues";
 
 const ASSIGNEE_NAME_BY_ID = new Map(
   ASSIGNEES.map((assignee) => [assignee.id, assignee.name]),
@@ -48,7 +50,26 @@ export function IssuesResults({ records, query }: IssuesResultsProps) {
       query,
       config: ISSUE_LIST_QUERY_CONFIG,
       resolveLabel: resolveFilterLabel,
+      pinnedKeys: [ISSUE_TAB_FILTER_KEY],
     });
+
+  const activeTab = query.filters[ISSUE_TAB_FILTER_KEY][0];
+  const emptyCopy = isFiltered
+    ? {
+        title: t("results.emptyFiltered.title"),
+        description: t("results.emptyFiltered.description"),
+      }
+    : activeTab
+      ? {
+          title: t("results.emptyTab.title", {
+            status: t(`filters.status.${activeTab}`),
+          }),
+          description: t("results.emptyTab.description"),
+        }
+      : {
+          title: t("results.emptyDefault.title"),
+          description: t("results.emptyDefault.description"),
+        };
 
   // Selection is local UI state, intentionally kept out of the URL. Keying
   // the board on the parts of the query that change the visible result set
@@ -66,16 +87,8 @@ export function IssuesResults({ records, query }: IssuesResultsProps) {
       <ActiveFilters pills={pills} clearHref={clearFiltersHref} />
       {records.length === 0 ? (
         <ListEmptyState
-          title={
-            isFiltered
-              ? t("results.emptyFiltered.title")
-              : t("results.emptyDefault.title")
-          }
-          description={
-            isFiltered
-              ? t("results.emptyFiltered.description")
-              : t("results.emptyDefault.description")
-          }
+          title={emptyCopy.title}
+          description={emptyCopy.description}
           action={
             isFiltered ? (
               <Link

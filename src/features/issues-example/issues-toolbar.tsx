@@ -8,7 +8,6 @@ import {
   LABEL_VALUES,
   PRIORITY_VALUES,
   SORT_VALUES,
-  STATUS_VALUES,
   UNASSIGNED_FILTER_VALUE,
 } from "@/features/issues-example/config";
 import type {
@@ -30,10 +29,6 @@ export function IssuesToolbar() {
   const { query, setSearch, setSort, setView, setSingleFilter } =
     useListQueryState<IssueSortKey, IssueFilterKey>(ISSUE_LIST_QUERY_CONFIG);
 
-  const statusOptions = STATUS_VALUES.map((value) => ({
-    value,
-    label: t(`filters.status.${value}`),
-  }));
   const priorityOptions = PRIORITY_VALUES.map((value) => ({
     value,
     label: t(`filters.priority.${value}`),
@@ -58,12 +53,6 @@ export function IssuesToolbar() {
         placeholder={t("toolbar.searchPlaceholder")}
         value={query.search}
         onChange={setSearch}
-      />
-      <SingleSelectFilter
-        label={t("filters.statusLabel")}
-        options={statusOptions}
-        value={query.filters.status[0]}
-        onChange={(value) => setSingleFilter("status", value)}
       />
       <SingleSelectFilter
         label={t("filters.priorityLabel")}

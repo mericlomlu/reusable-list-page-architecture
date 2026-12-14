@@ -5,6 +5,10 @@
     "searchLabel": "Search issues",
     "searchPlaceholder": "Search issues…"
   },
+  "tabs": {
+    "ariaLabel": "Issue status",
+    "all": "All"
+  },
   "filters": {
     "statusLabel": "Status",
     "priorityLabel": "Priority",
@@ -31,6 +35,10 @@
     "emptyFiltered": {
       "title": "No issues match these filters",
       "description": "Try removing a filter or searching a different term."
+    },
+    "emptyTab": {
+      "title": "No {status} issues",
+      "description": "Nothing has this status right now. Try another tab."
     },
     "emptyDefault": {
       "title": "No issues yet",

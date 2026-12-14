@@ -5,6 +5,10 @@
     "searchLabel": "Sorun ara",
     "searchPlaceholder": "Sorun ara…"
   },
+  "tabs": {
+    "ariaLabel": "Sorun durumu",
+    "all": "Tümü"
+  },
   "filters": {
     "statusLabel": "Durum",
     "priorityLabel": "Öncelik",
@@ -31,6 +35,10 @@
     "emptyFiltered": {
       "title": "Bu filtrelerle eşleşen sorun yok",
       "description": "Bir filtreyi kaldırmayı veya farklı bir terimle aramayı deneyin."
+    },
+    "emptyTab": {
+      "title": "{status} durumunda sorun yok",
+      "description": "Şu anda bu durumda sorun bulunmuyor. Başka bir sekmeyi deneyin."
     },
     "emptyDefault": {
       "title": "Henüz sorun yok",

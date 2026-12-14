@@ -16,6 +16,13 @@ export interface ActiveFilterPill {
   readonly href: string;
 }
 
+export interface ListTab {
+  readonly key: string;
+  readonly label: string;
+  readonly href: string;
+  readonly isCurrent: boolean;
+}
+
 export type FilterValues<TFilterKey extends string> = Readonly<
   Record<TFilterKey, readonly string[]>
 >;

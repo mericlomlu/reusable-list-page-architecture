@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ISSUE_LIST_QUERY_CONFIG } from "@/features/issues-example/config";
 import { IssuesResults } from "@/features/issues-example/issues-results";
+import { IssuesTabs } from "@/features/issues-example/issues-tabs";
 import { IssuesToolbar } from "@/features/issues-example/issues-toolbar";
 import { queryIssues } from "@/features/issues-example/query-service";
 import type {
@@ -66,6 +67,7 @@ export default async function IssuesPage(
       eyebrow={tMeta("issuesPage.eyebrow")}
       title={tMeta("issuesPage.title")}
       description={tMeta("issuesPage.description")}
+      tabs={<IssuesTabs query={{ ...query, page }} />}
       toolbar={<IssuesToolbar />}
       pagination={
         <PaginationControls
