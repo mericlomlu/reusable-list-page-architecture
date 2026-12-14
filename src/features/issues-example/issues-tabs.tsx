@@ -1,5 +1,9 @@
 import { useTranslations } from "next-intl";
-import { ISSUE_LIST_QUERY_CONFIG } from "@/features/issues-example/config";
+import {
+  ISSUE_LIST_QUERY_CONFIG,
+  ISSUE_TAB_FILTER_KEY,
+  ISSUES_PATH,
+} from "@/features/issues-example/config";
 import type {
   IssueFilterKey,
   IssueSortKey,
@@ -7,11 +11,6 @@ import type {
 import { buildTabLinks } from "@/features/list-page/filter-links";
 import { ListTabs } from "@/features/list-page/list-tabs";
 import type { ParsedListQuery } from "@/features/list-page/types";
-
-export const ISSUES_PATH = "/examples/issues";
-
-/** Issue status is presented as tabs rather than a toolbar dropdown. */
-export const ISSUE_TAB_FILTER_KEY: IssueFilterKey = "status";
 
 interface IssuesTabsProps {
   query: ParsedListQuery<IssueSortKey, IssueFilterKey>;

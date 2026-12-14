@@ -19,7 +19,10 @@ interface SelectionToolbarProps {
  * Shown only while records are selected. Selection is always scoped to the
  * currently visible page, so "select all" never implies pages beyond it.
  * `pending` disables every selection-changing control so an in-flight bulk
- * action can't race with a selection change.
+ * action can't race with a selection change. Below the `sm` breakpoint it
+ * pins to the bottom of the viewport so bulk actions stay in reach while
+ * scrolling; globals.css pads the main landmark while it's present so it
+ * never covers the last row or the pagination.
  */
 export function SelectionToolbar({
   selectedCount,
@@ -40,7 +43,8 @@ export function SelectionToolbar({
     <section
       aria-label={t("ariaLabel")}
       aria-busy={pending}
-      className="mb-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-primary/30 bg-primary/10 px-4 py-2.5"
+      data-selection-toolbar=""
+      className="mb-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-primary/30 bg-primary/10 px-4 py-2.5 max-sm:fixed max-sm:inset-x-3 max-sm:bottom-[max(0.75rem,env(safe-area-inset-bottom))] max-sm:z-40 max-sm:mb-0 max-sm:bg-[color-mix(in_oklch,var(--primary)_10%,var(--background))] max-sm:shadow-lg"
     >
       <p className="text-body-sm font-semibold text-foreground">
         {t("selectedCount", { count: selectedCount })}

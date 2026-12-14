@@ -21,6 +21,10 @@ export const SortIcon = createStrokeIcon(
   <path d="M8 3v10M8 13l-3-3M8 13l3-3" />,
 );
 
+export const FilterIcon = createStrokeIcon(
+  <path d="M2.5 4h11M4.5 8h7M6.5 12h3" />,
+);
+
 export const ListViewIcon = createStrokeIcon(
   <path d="M2 4h12M2 8h12M2 12h12" />,
 );

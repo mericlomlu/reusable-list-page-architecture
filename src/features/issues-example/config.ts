@@ -10,6 +10,11 @@ import type { ListQueryConfig } from "@/features/list-page/types";
 
 export const ISSUE_PAGE_SIZE = 8;
 
+export const ISSUES_PATH = "/examples/issues";
+
+/** Issue status is presented as tabs rather than a toolbar dropdown. */
+export const ISSUE_TAB_FILTER_KEY: IssueFilterKey = "status";
+
 export const ASSIGNEES: readonly IssueAssignee[] = [
   { id: "nora-vance", name: "Nora Vance", initials: "NV" },
   { id: "idris-cole", name: "Idris Cole", initials: "IC" },

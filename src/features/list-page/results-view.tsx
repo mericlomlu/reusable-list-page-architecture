@@ -37,8 +37,11 @@ export function ResultsView<TItem>({
     );
   }
 
+  // `relative` makes this scroll container the containing block for the
+  // rows' absolutely positioned sr-only text; without it that text escapes
+  // the container and widens the whole page on narrow screens.
   return (
-    <div className="overflow-x-auto rounded-lg border border-border">
+    <div className="relative overflow-x-auto rounded-lg border border-border">
       <ul
         aria-label={listAriaLabel}
         className="flex min-w-[640px] list-none flex-col"

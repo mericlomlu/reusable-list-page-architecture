@@ -46,6 +46,7 @@ export const CONTROLS_CATEGORY: BuildingBlockCategory = {
     { name: "SearchField", boundary: "Client Component" },
     { name: "SingleSelectFilter", boundary: "Client Component" },
     { name: "MultiSelectFilter", boundary: "Client Component" },
+    { name: "FilterGroup", boundary: "Client Component" },
     { name: "SortMenu", boundary: "Client Component" },
     { name: "ViewSwitcher", boundary: "Client Component" },
   ],

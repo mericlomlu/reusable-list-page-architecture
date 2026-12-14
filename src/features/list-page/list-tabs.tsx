@@ -15,7 +15,7 @@ interface ListTabsProps {
  */
 export function ListTabs({ ariaLabel, tabs }: ListTabsProps) {
   return (
-    <nav aria-label={ariaLabel} className="overflow-x-auto">
+    <nav aria-label={ariaLabel} className="relative overflow-x-auto">
       <ul className="flex min-w-max list-none gap-1 border-b border-border">
         {tabs.map((tab) => (
           <li key={tab.key}>
