@@ -75,6 +75,11 @@
           "consumers": "Bileşenler'deki framework filtresi; şu anda tek kullanım alanı"
         },
 
+        "FilterGroup": {
+          "summary": "Araç çubuğundaki filtre kontrollerini sarar: sm kırılım noktasından itibaren satır içinde gösterir, telefonlarda ise aynı kontrolleri alttan açılan bir panelde gösteren tek bir \"Filtreler (n)\" düğmesinin arkasına alır. Kontroller URL üzerinden anında uygulanmaya devam eder; panel yalnızca düzendir ve ara durum tutmaz.",
+          "consumers": "tüm örneklerin araç çubukları"
+        },
+
         "SortMenu": {
           "summary": "Sayfanın sıralama seçeneklerini gösteren dropdown. Sıralama anahtarından bağımsız çalışır ve aktif seçenek tetikleyicide her zaman metin olarak gösterilir.",
           "consumers": "tüm örneklerin araç çubuğu"

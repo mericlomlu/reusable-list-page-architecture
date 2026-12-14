@@ -12,6 +12,13 @@
   "singleSelectFilter": {
     "allLabel": "Tümü"
   },
+  "filterGroup": {
+    "trigger": "Filtreler",
+    "triggerWithCount": "Filtreler ({count})",
+    "title": "Filtreler",
+    "close": "Filtreleri kapat",
+    "done": "Sonuçları göster"
+  },
   "sortMenu": {
     "sortLabel": "Sırala: {label}"
   },

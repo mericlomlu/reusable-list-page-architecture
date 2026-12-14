@@ -132,3 +132,11 @@
     @apply font-sans;
   }
 }
+
+/* Keeps the mobile bulk-action bar (fixed to the viewport bottom by
+   SelectionToolbar) from covering the last row or the pagination. */
+@media (width < 40rem) {
+  body:has([data-selection-toolbar]) #main-content {
+    padding-bottom: 6rem;
+  }
+}

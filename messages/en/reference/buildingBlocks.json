@@ -59,6 +59,10 @@
           "summary": "A filter that holds several values at once, rendered as a checkbox popover; the trigger label collapses to \"N selected\" once more than one value is applied.",
           "consumers": "Components' framework filter, currently its only consumer"
         },
+        "FilterGroup": {
+          "summary": "Wraps a toolbar's filter controls: inline from the sm breakpoint up, and behind a single \"Filters (n)\" button that opens the same controls in a bottom sheet on phones. Controls still apply through the URL immediately, so the sheet is layout only, with no staged state.",
+          "consumers": "every example's toolbar"
+        },
         "SortMenu": {
           "summary": "Single dropdown for a page's sort options, generic over the sort key; the active option is always shown as text on the trigger, never an icon alone.",
           "consumers": "every example's toolbar"

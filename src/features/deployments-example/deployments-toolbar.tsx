@@ -13,6 +13,7 @@ import type {
   DeploymentFilterKey,
   DeploymentSortKey,
 } from "@/features/deployments-example/types";
+import { FilterGroup } from "@/features/list-page/filter-group";
 import { SearchField } from "@/features/list-page/search-field";
 import { SingleSelectFilter } from "@/features/list-page/single-select-filter";
 import { SortMenu } from "@/features/list-page/sort-menu";
@@ -48,6 +49,8 @@ export function DeploymentsToolbar() {
     label: t(`sort.${value}`),
   }));
 
+  const activeFilterCount = Object.values(query.filters).flat().length;
+
   return (
     <div className="flex flex-wrap items-center gap-2.5">
       <SearchField
@@ -56,30 +59,32 @@ export function DeploymentsToolbar() {
         value={query.search}
         onChange={setSearch}
       />
-      <SingleSelectFilter
-        label={t("filters.statusLabel")}
-        options={statusOptions}
-        value={query.filters.status[0]}
-        onChange={(value) => setSingleFilter("status", value)}
-      />
-      <SingleSelectFilter
-        label={t("filters.environmentLabel")}
-        options={environmentOptions}
-        value={query.filters.environment[0]}
-        onChange={(value) => setSingleFilter("environment", value)}
-      />
-      <SingleSelectFilter
-        label={t("filters.branchLabel")}
-        options={BRANCH_OPTIONS}
-        value={query.filters.branch[0]}
-        onChange={(value) => setSingleFilter("branch", value)}
-      />
-      <SingleSelectFilter
-        label={t("filters.dateLabel")}
-        options={dateRangeOptions}
-        value={query.filters.dateRange[0]}
-        onChange={(value) => setSingleFilter("dateRange", value)}
-      />
+      <FilterGroup activeCount={activeFilterCount}>
+        <SingleSelectFilter
+          label={t("filters.statusLabel")}
+          options={statusOptions}
+          value={query.filters.status[0]}
+          onChange={(value) => setSingleFilter("status", value)}
+        />
+        <SingleSelectFilter
+          label={t("filters.environmentLabel")}
+          options={environmentOptions}
+          value={query.filters.environment[0]}
+          onChange={(value) => setSingleFilter("environment", value)}
+        />
+        <SingleSelectFilter
+          label={t("filters.branchLabel")}
+          options={BRANCH_OPTIONS}
+          value={query.filters.branch[0]}
+          onChange={(value) => setSingleFilter("branch", value)}
+        />
+        <SingleSelectFilter
+          label={t("filters.dateLabel")}
+          options={dateRangeOptions}
+          value={query.filters.dateRange[0]}
+          onChange={(value) => setSingleFilter("dateRange", value)}
+        />
+      </FilterGroup>
       <div className="flex-1" />
       <SortMenu options={sortOptions} value={query.sort} onChange={setSort} />
       <ViewSwitcher value={query.view} onChange={setView} />

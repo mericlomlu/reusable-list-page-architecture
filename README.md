@@ -77,6 +77,7 @@ Issues also exposes an independent `bulkDemoState=error` parameter to simulate a
 - Visible `:focus-visible` treatment and fully keyboard-operable controls.
 - Accessible mobile navigation drawer (focus trap, Escape to close, focus restoration) and a semantic, keyboard-navigable Issues table with select-all/indeterminate state.
 - Labeled filters, search, and sort controls with announced result updates; status is never conveyed by color alone.
+- On phones, toolbar filters collapse into a bottom sheet and the Issues bulk-action bar pins to the bottom of the viewport.
 - Reduced-motion support, and responsive light/dark/system-theme layouts at desktop, tablet, and mobile widths.
 
 This isn't a claim of formal WCAG certification — see [`/reference/building-blocks`](https://reusable-list-page-architecture.vercel.app/reference/building-blocks) for how individual primitives are built.

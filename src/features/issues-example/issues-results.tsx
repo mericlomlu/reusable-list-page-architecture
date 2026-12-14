@@ -3,13 +3,11 @@ import { buttonVariants } from "@/components/ui/button";
 import {
   ASSIGNEES,
   ISSUE_LIST_QUERY_CONFIG,
+  ISSUE_TAB_FILTER_KEY,
+  ISSUES_PATH,
   UNASSIGNED_FILTER_VALUE,
 } from "@/features/issues-example/config";
 import { IssueBoard } from "@/features/issues-example/issue-board";
-import {
-  ISSUE_TAB_FILTER_KEY,
-  ISSUES_PATH,
-} from "@/features/issues-example/issues-tabs";
 import type {
   IssueFilterKey,
   IssueRecord,

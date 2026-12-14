@@ -12,6 +12,13 @@
   "singleSelectFilter": {
     "allLabel": "All"
   },
+  "filterGroup": {
+    "trigger": "Filters",
+    "triggerWithCount": "Filters ({count})",
+    "title": "Filters",
+    "close": "Close filters",
+    "done": "Show results"
+  },
   "sortMenu": {
     "sortLabel": "Sort: {label}"
   },
