@@ -1,7 +1,7 @@
 {
   "pageDescription": "Şablonlar, bu yapı taşlarının dört farklı katmanda nasıl bir araya geldiğini gösterir. Bu sayfa ise tersinden bakar: <code>src/features/list-page/</code> içindeki her ortak yapı taşını tek tek; ne render ettiğini, Server Component, Client Component veya client hook olup olmadığını ve hangi örneklerde kullanıldığını gösterir.",
 
-  "summaryParagraph1": "Ortak liste sayfası çekirdeği, tekrar eden davranışları kapsar: tipli URL ayrıştırma ve serileştirme, arama ve filtre kontrolleri, sıralama, görünüm değiştirme, sonuç düzenleri, sayfalama, etkin filtre bağlantıları, seçim davranışları ve sistem durumları.",
+  "summaryParagraph1": "Ortak liste sayfası çekirdeği, tekrar eden davranışları kapsar: tipli URL ayrıştırma ve serileştirme, arama ve filtre kontrolleri, sıralama, görünüm değiştirme, sonuç düzenleri, sayfalama, etkin filtre bağlantıları, sekmeler, seçim davranışları ve sistem durumları.",
 
   "summaryParagraph2": "Her özellik, kendine özgü kararları bu çekirdeğin dışında tutar: kayıt türleri, mock veriler, filtre seçenekleri, sorgu servisleri, araç çubuğu düzeni, satırlar, kartlar, durum gösterimleri ve toplu işlem davranışları. Yeni örnekler, ortak yapı taşlarının iç uygulamasını değiştirmeden onları kullanır.",
 
@@ -99,8 +99,18 @@
         },
 
         "ActiveFilters": {
-          "summary": "Sayfanın oluşturduğu ActiveFilterPill listesinden etkin her filtre için kaldırılabilir bir etiket ve \"Tümünü temizle\" bağlantısı render eder. Hiç filtre etkin değilse hiçbir şey göstermez.",
+          "summary": "buildFilterLinks'in döndürdüğü ActiveFilterPill listesinden etkin her filtre için kaldırılabilir bir etiket ve \"Tümünü temizle\" bağlantısı render eder. Hiç filtre etkin değilse hiçbir şey göstermez.",
           "consumers": "tüm örneklerin results bileşenleri"
+        },
+
+        "ListTabs": {
+          "summary": "Tek değerli bir filtreyi sekme satırı olarak sunar. Her sekme, etiketli bir nav landmark içinde gerçek bir Link'tir (ARIA tablist değildir). Böylece her sekme paylaşılabilir ve ileri/geri gezinmeyle çalışan bir URL olur; aktif sekme aria-current=\"page\" değerini korur.",
+          "consumers": "Sorunlar (durum sekmeleri)"
+        },
+
+        "paginate / buildFilterLinks / buildTabLinks": {
+          "summary": "Sonuç kümesi etrafındaki saf yardımcılar. paginate bir sayfayı ayırır ve aralık dışındaki sayfa numarasını sınırlar; buildFilterLinks etiketleri, \"filtreleri temizle\" ve \"tümünü sıfırla\" bağlantılarını döndürür ve sekme olarak gösterilen anahtarları isteğe bağlı olarak sabitler; buildTabLinks her sekme için bir bağlantı oluşturur. Özellikler yalnızca etiket çözümleyicilerini sağlar.",
+          "consumers": "tüm örneklerin query service ve results bileşenleri; sekmeler için Sorunlar"
         }
       }
     },
