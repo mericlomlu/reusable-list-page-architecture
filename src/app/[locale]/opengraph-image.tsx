@@ -56,7 +56,7 @@ async function loadFonts() {
 const PARAMS: [string, string, boolean][] = [
   ["status", "open", false],
   ["priority", "high", true],
-  ["view", "table", false],
+  ["view", "list", false],
 ];
 
 export default async function Image({
