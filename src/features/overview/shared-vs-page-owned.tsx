@@ -1,29 +1,36 @@
 import { useTranslations } from "next-intl";
-import {
-  ChevronDownIcon,
-  ChevronRightIcon,
-} from "@/components/icons/list-icons";
+import type { IconComponent } from "@/components/icons/icon";
+import { ArchitectureIcon, PackagesIcon } from "@/components/icons/nav-icons";
+import { SectionHeading } from "@/features/reference-ui/section-heading";
+import { cn } from "@/lib/utils";
 
-interface CompositionColumnProps {
+interface BoundaryPanelProps {
   heading: string;
-  pathLabel: string;
   items: readonly string[];
+  icon: IconComponent;
+  iconClassName: string;
 }
 
-function CompositionColumn({
+function BoundaryPanel({
   heading,
-  pathLabel,
   items,
-}: CompositionColumnProps) {
+  icon: Icon,
+  iconClassName,
+}: BoundaryPanelProps) {
   return (
-    <div className="flex-1 rounded-lg border border-border bg-card px-6 py-6">
-      <h3 className="text-body font-bold text-foreground">{heading}</h3>
-      <code className="mt-1 block font-mono text-caption text-muted-foreground">
-        {pathLabel}
-      </code>
-      <ul className="mt-3 flex flex-col gap-1.5 text-body-sm text-muted-foreground">
+    <div className="rounded-lg border border-border bg-card px-4 pt-4 pb-2">
+      <h3 className="border-b border-border pb-3 text-section-title text-foreground">
+        {heading}
+      </h3>
+      <ul className="divide-y divide-border">
         {items.map((item) => (
-          <li key={item}>{item}</li>
+          <li
+            key={item}
+            className="flex items-center gap-2.5 py-2.5 text-body-sm text-foreground"
+          >
+            <Icon className={cn("size-3.5 shrink-0", iconClassName)} />
+            {item}
+          </li>
         ))}
       </ul>
     </div>
@@ -32,41 +39,29 @@ function CompositionColumn({
 
 export function SharedVsPageOwned() {
   const t = useTranslations("overview.sharedVsPageOwned");
-  const sharedCoreItems = t.raw("sharedCoreItems") as readonly string[];
-  const pageOwnedItems = t.raw("pageOwnedItems") as readonly string[];
 
   return (
-    <section aria-labelledby="shared-vs-page-owned-heading" className="mt-10">
-      <h2
-        id="shared-vs-page-owned-heading"
-        className="text-lg font-bold text-foreground"
-      >
-        {t("heading")}
-      </h2>
+    <section aria-labelledby="boundaries-heading" className="mt-14">
+      <SectionHeading
+        id="boundaries-heading"
+        eyebrow={t("eyebrow")}
+        title={t("heading")}
+      />
 
-      <div className="mt-5 flex flex-col items-stretch lg:flex-row">
-        <CompositionColumn
+      <div className="mt-4 grid grid-cols-1 items-start gap-3 lg:grid-cols-2 lg:items-stretch">
+        <BoundaryPanel
           heading={t("sharedCoreHeading")}
-          pathLabel="src/features/list-page/"
-          items={sharedCoreItems}
+          items={t.raw("sharedCoreItems") as readonly string[]}
+          icon={ArchitectureIcon}
+          iconClassName="text-primary-text"
         />
-        <div
-          aria-hidden="true"
-          className="flex items-center justify-center py-2 lg:px-3 lg:py-0"
-        >
-          <ChevronDownIcon className="size-4 text-primary lg:hidden" />
-          <ChevronRightIcon className="hidden size-4 text-primary lg:block" />
-        </div>
-        <CompositionColumn
+        <BoundaryPanel
           heading={t("pageOwnedHeading")}
-          pathLabel="src/features/issues-example/"
-          items={pageOwnedItems}
+          items={t.raw("pageOwnedItems") as readonly string[]}
+          icon={PackagesIcon}
+          iconClassName="text-muted-foreground"
         />
       </div>
-
-      <p className="mt-4 max-w-2xl text-body-sm text-foreground">
-        {t("footnote")}
-      </p>
     </section>
   );
 }

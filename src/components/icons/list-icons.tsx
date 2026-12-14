@@ -102,3 +102,10 @@ export const UserIcon = createStrokeIcon(
     <path d="M2.5 14c.5-2.5 2.8-4 5.5-4s5 1.5 5.5 4" />
   </>,
 );
+
+export const WarningIcon = createStrokeIcon(
+  <>
+    <path d="M7.13 2.5a1 1 0 011.74 0l5.5 9.5a1 1 0 01-.87 1.5h-11a1 1 0 01-.87-1.5z" />
+    <path d="M8 6.25v3M8 11.25v.01" />
+  </>,
+);

@@ -1,142 +1,54 @@
 {
-  "summaryParagraph1": "URL; arama, filtreler, sıralama, görünüm ve sayfalama için tek kaynaktır. Server Component'ler bu durumu ayrıştırır, sayfaya özgü sorgu servisini çağırır ve sonuçları render eder. Client Component'ler ise yalnızca URL'yi günceller veya geçici etkileşim durumlarını yönetir.",
-  "summaryParagraph2": "Her sayfa ve ona ait mock Route Handler aynı sorgu yapılandırmasını ve sorgu servisini kullanır. Seçim bilinçli bir istisnadır: paylaşılabilir liste durumunun değil, geçici UI durumunun bir parçası olduğu için client tarafında yerel kalır.",
-
-  "boundaryPanels": {
-    "heading": "Server ve client sınırları",
-    "description": "Liste sayfasının büyük bölümü server tarafında render edilir. Client Component'ler yalnızca kullanıcı etkileşiminin gerektiği noktalarda devreye girer.",
-    "serverOwnedHeading": "Server tarafı",
-    "clientOwnedHeading": "Client tarafı",
-    "serverOwnedItems": [
-      "Arama parametrelerini ayrıştır",
-      "Mock veriyi sorgula",
-      "Geçersiz sayfaları yönlendir",
-      "Sonuçları render et",
-      "Sayfalama bağlantılarını render et",
-      "Etkin filtreleri kaldıran bağlantıları render et"
-    ],
-    "clientOwnedItems": [
-      "Arama alanındaki geçici değer",
-      "Filtre, sıralama ve görünüm kontrolleri",
-      "Seçim durumu",
-      "Toplu işlemlerin bekleme durumu",
-      "Hata sonrası kullanıcı etkileşimi"
-    ],
-    "footnote": "Client Component'ler yalnızca etkileşim sınırlarında kalır; liste verisi tarayıcı tarafından yeniden fetch edilmez."
+  "intro": "Bir liste isteğinin URL'den sunucuda işlenen sonuçlara nasıl aktığı, ortak çekirdeğin nerede bittiği ve sayfa ile API'nin neden aynı satırları döndürdüğü.",
+  "ownership": {
+    "legendLabel": "Gösterim",
+    "shared": "Ortak çekirdek",
+    "page": "Sayfaya özgü"
   },
-
-  "coreComposition": {
-    "heading": "Ortak çekirdek ve sayfaya özgü kod",
-    "description": "Her örnek aynı ortak yapı taşlarını kullanır ve bunları kendi sayfaya özgü koduyla bir araya getirir. Ortak çekirdek hiçbir zaman çatallanmaz veya doğrudan değiştirilmez.",
-    "sharedCoreHeading": "Ortak liste sayfası çekirdeği",
-    "pageOwnedHeading": "Sayfaya özgü yapı",
-    "sharedCoreItems": [
-      "Sorgu ayrıştırma ve serileştirme",
-      "Arama ve filtre kontrolleri",
-      "Sıralama ve görünüm değiştirme",
-      "Sonuç düzeni",
-      "Sayfalama",
-      "Etkin filtreler",
-      "Seçim davranışları",
-      "Yüklenme, boş ve hata durumları"
-    ],
-    "pageOwnedItems": [
-      "Türler ve filtre seçenekleri",
-      "Mock kayıtlar",
-      "Sorgu servisi",
-      "Araç çubuğu düzeni",
-      "Liste satırları ve ızgara kartları",
-      "Durum ve sayfaya özgü sunum",
-      "Gerektiğinde toplu işlem davranışları"
-    ],
-    "footnote": "Sayfaya özgü özellikler ortak çekirdeği yalnızca dışa açtığı yapı taşları üzerinden kullanır; çekirdeği doğrudan değiştirmez."
-  },
-
-  "pipelineSteps": {
-    "heading": "Veri akışı",
-    "description": "Bir sayfa isteği altı adımdan geçer. Ortadaki dört adım, sayfanın ve ilgili Route Handler'ın ortak kullandığı sorgu servisinde çalışır. Son adımda ise yalnızca sayfa, istenen sayfa ile geçerli sonuç sayfasını karşılaştırır ve gerekirse yönlendirme yapar.",
-    "steps": [
-      "URL durumunu ayrıştır ve normalleştir",
-      "Kayıtları ara ve filtrele",
-      "Filtrelenmiş sonuçları sırala",
-      "İstenen sayfayı geçerli aralığa sınırla",
-      "Sıralanmış sonuçları sayfalara ayır ve geçerli sayfayı döndür",
-      "Geçerli sayfayı istenen sayfayla karşılaştır, farklıysa yönlendir"
-    ]
-  },
-
   "primaryFlow": {
-    "heading": "İstekten ekrana veri akışı",
-    "description": "Bir örnek sayfa (<code>page.tsx</code>) liste durumunu URL'den alır ve sonuçları server tarafında render etmeden önce aşağıdaki ortak akıştan geçirir.",
-    "clientPathLabel": "Client etkileşim akışı",
-    "feedsBack": "Bu akış, diyagramın başındaki <code>URL Search Params</code>'ı günceller.",
-    "serverFlow": [
-      {
-        "label": "URL Search Params",
-        "description": "Arama, filtreler, sıralama, görünüm ve sayfa bilgisi query string içinde tutulur."
+    "eyebrow": "01 / İstekten görüntüye",
+    "heading": "Ana akış",
+    "resultsSample": "{total} sonuçtan {shown} · sayfa {page}",
+    "nodes": {
+      "url": {
+        "title": "URL",
+        "description": "Liste durumunun tek kaynağı. Her kontrol buraya yazar."
       },
-      {
-        "label": "Ortak Sorgu Ayrıştırıcı",
-        "description": "parseListQuery(), ham parametreleri tipli ve varsayılan değerleri tanımlanmış tek bir sorgu nesnesine dönüştürür."
+      "parser": {
+        "title": "Ayrıştırıcı",
+        "description": "Sayfa yapılandırmasına göre doğrular; bilinmeyen değerler varsayılana döner."
       },
-      {
-        "label": "Sayfaya Özgü Sorgu Servisi",
-        "description": "Her örneğin kendi query-service.ts dosyası kayıtları filtreler, sıralar ve sayfalara ayırır."
+      "queryService": {
+        "title": "Sorgu servisi",
+        "description": "Sayfaya özgü. Aynı fonksiyon hem sayfaya hem API'ye hizmet eder."
       },
-      {
-        "label": "Server'da Render Edilen Sonuçlar",
-        "description": "Server Component; kayıtları, sayfalama bağlantılarını ve etkin filtre bağlantılarını render eder."
+      "results": {
+        "title": "Sunucuda işlenen sonuçlar",
+        "description": "Sayfanın satırları veya kartları etrafında ortak iskelet ve sayfalama; seçimi view= yapar."
       }
-    ],
-    "clientFlow": [
-      {
-        "label": "Arama / Filtreler / Sıralama / Görünüm",
-        "description": "Sayfaya özgü araç çubuğu geçerli sorgu durumunu URL'den okur."
-      },
-      {
-        "label": "useListQueryState",
-        "description": "Aynı ayrıştırıcı ve yapılandırmayı kullanarak bir sonraki query string'i oluşturur."
-      },
-      {
-        "label": "Güncellenmiş URL",
-        "description": "Yeni URL'ye geçildiğinde server akışı güncel sorguyla yeniden çalışır."
-      }
-    ],
-    "annotations": [
-      "URL, listenin paylaşılabilir durumunun tek kaynağıdır.",
-      "Aynı sorgu yapılandırması sayfa, Route Handler ve client araç çubuğu tarafından ortak kullanılır.",
-      "Arama geçerli URL girdisini günceller; filtre, sıralama, görünüm ve sayfalama değişiklikleri ise tarayıcı geçmişine yeni bir giriş ekler.",
-      "Filtreleme her zaman sıralamadan önce, sıralama da sayfalamadan önce çalışır."
-    ]
+    }
   },
-
   "apiParity": {
-    "heading": "Sayfa ve API aynı sorgu mantığını kullanır",
-    "description": "Bir örnek sayfa ile ona ait mock Route Handler, aynı sorgu mantığının iki ayrı kopyası değildir. İkisi de aynı sorgu servisini kullanan iki farklı giriş noktasıdır.",
-    "pageNode": {
-      "label": "page.tsx",
-      "description": "Server Component"
+    "eyebrow": "02 / API eşliği",
+    "heading": "Sayfa ve API aynı satırları döndürür",
+    "description": "İki giriş noktası da aynı sorgu dizesini ayrıştırır ve aynı sayfaya özgü servisi çağırır.",
+    "page": {
+      "kind": "Server Component",
+      "title": "Sayfa isteği"
     },
-    "routeNode": {
-      "label": "route.ts",
-      "description": "Route Handler"
+    "api": {
+      "kind": "Route Handler",
+      "title": "API isteği"
     },
-    "queryServiceNode": {
-      "label": "query-service.ts",
-      "description": "Mock veri kümesini filtreler, sıralar ve sayfalara ayırır."
-    },
-    "footnote": "Sayfa kendi Route Handler'ına fetch isteği atmaz. Her iki giriş noktası da aynı sorgu fonksiyonunu doğrudan kullanır."
+    "service": {
+      "kind": "Sayfaya özgü",
+      "description": "Tek fonksiyon, iki çağıran. Aynı girdi, aynı satırlar."
+    }
   },
-
   "selectionException": {
-    "heading": "Seçim bilinçli bir istisnadır",
-    "description": "Sorunlar (Issues), satır seçimine sahip tek örnektir ve bu davranış bilinçli olarak URL tabanlı durum yönetiminin dışında tutulur.",
-    "points": [
-      "Seçim, URL'de tutulmayan yerel bir client durumudur.",
-      "Arama, filtreler, sıralama veya sayfa değiştiğinde sıfırlanır; liste ve ızgara görünümü arasında geçiş yapmak seçimi sıfırlamaz.",
-      "Tümünü seç işlemi yalnızca o anda sayfada görünen sorunları kapsar.",
-      "Başarılı bir toplu durum güncellemesi, tüm veriyi yeniden fetch etmeden yerel olarak uygulanır; server tarafında kalıcı olarak saklanmaz.",
-      "Güncelleme başarısız olursa kullanıcı tekrar deneyebilsin diye mevcut seçim korunur."
-    ]
+    "eyebrow": "03 / Sınırlar",
+    "heading": "URL'de olmayan",
+    "title": "Tek istisna: seçim",
+    "description": "Satır seçimi URL durumu değil, sayfaya özgü yerel durumdur. Arama, filtreler, sıralama veya sayfa değiştiğinde temizlenir; bu yüzden paylaşılan bir bağlantı başkasının seçimini taşımaz."
   }
 }

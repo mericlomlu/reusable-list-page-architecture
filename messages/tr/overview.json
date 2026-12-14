@@ -5,49 +5,49 @@
     "exploreExamples": "Örnekleri keşfet",
     "readArchitecture": "Mimariyi incele"
   },
-  "summary": {
-    "paragraph1": "Proje, tekrar eden liste sayfası davranışlarını sayfaya özgü sunum ve iş mantığından ayırır. URL yönetimi, kontroller, sonuç düzenleri, sayfalama, seçim ve sistem durumları ortak bir çekirdekte tutulurken; her özellik kendi verilerini, filtrelerini, sorgu servisini, araç çubuğunu ve görünüm bileşenlerini yönetir.",
-    "paragraph2": "Dört farklı örnek, aynı yapının farklı veri modelleri ve etkileşim ihtiyaçlarıyla nasıl kullanılabildiğini gösterir. Referans sayfaları ise parçaların nasıl bir araya geldiğini, ortak yapıların ne yaptığını ve verinin URL, Server Component'ler, Client Component'ler ve mock Route Handler'lar arasında nasıl aktığını açıklar."
+  "queryKey": {
+    "ariaLabel": "Bir liste URL'si ve her parametrenin kaynağı",
+    "items": {
+      "status": "bir sekme",
+      "priority": "bir filtre, az önce değişti",
+      "label": "bir filtre",
+      "sort": "sıralama menüsü",
+      "view": "görünüm seçici"
+    },
+    "caption": "Liste sayfasındaki her kontrol buraya yazar. Bağlantıyı kopyalayın; aynı liste herkes için aynen açılır."
   },
   "exampleShowcase": {
+    "eyebrow": "Örnekler",
     "heading": "Dört örnek, tek bir temel",
     "description": "Her örnek, kendine özgü davranışlarını korurken aynı liste sayfası mimarisini kullanır.",
+    "cardEyebrow": "{number} / Örnek",
+    "sampleUrlLabel": "Örnek URL:",
+    "capabilitiesAriaLabel": "Yetenekler",
     "items": {
       "components": {
         "title": "Bileşenler",
         "description": "Birden fazla framework seçimi, kategori ve durum filtreleri, sıralama, sayfalama ve liste/ızgara görünümleri sunan bir bileşen kataloğu.",
-        "tags": [
-          "Çoklu seçim filtreleri",
-          "Liste ve ızgara",
-          "Etkin filtreler"
-        ],
-        "linkLabel": "Bileşenleri aç"
+        "tags": ["Çoklu seçim filtreleri", "Liste ve ızgara", "Etkin filtreler"]
       },
       "issues": {
         "title": "Sorunlar",
         "description": "Ortak mimariyi tablo görünümü, satır seçimi, tümünü seçme ve demo amaçlı toplu durum işlemleriyle genişleten bir sorun takip örneği.",
-        "tags": ["Satır seçimi", "Toplu işlemler", "Hata yönetimi"],
-        "linkLabel": "Sorunları aç"
+        "tags": ["Satır seçimi", "Toplu işlemler", "Hata yönetimi"]
       },
       "deployments": {
         "title": "Dağıtımlar",
         "description": "Ortam, branch, durum ve tarih aralığı filtrelerinin yanı sıra dağıtıma özgü durum ve göreli zaman gösterimleri sunan bir deployment geçmişi.",
-        "tags": ["Tarih aralığı", "Durum filtreleri", "Özel biçimlendirme"],
-        "linkLabel": "Dağıtımları aç"
+        "tags": ["Tarih aralığı", "Durum filtreleri", "Özel biçimlendirme"]
       },
       "packages": {
         "title": "Paketler",
         "description": "Sürüme göre sıralama, bağımlılık türü filtreleme, güncelleme durumu ve yeniden kullanılabilir liste/ızgara görünümleri sunan bir bağımlılık envanteri.",
-        "tags": [
-          "Sürüme göre sıralama",
-          "Güncelleme durumu",
-          "Liste ve ızgara"
-        ],
-        "linkLabel": "Paketleri aç"
+        "tags": ["Sürüme göre sıralama", "Güncelleme durumu", "Liste ve ızgara"]
       }
     }
   },
   "sharedVsPageOwned": {
+    "eyebrow": "Sınırlar",
     "heading": "Ortak çekirdek ve sayfaya özgü kod",
     "sharedCoreHeading": "Ortak çekirdek",
     "pageOwnedHeading": "Sayfaya özgü yapı",
@@ -65,60 +65,24 @@
       "Araç çubuğu düzeni",
       "Satırlar, kartlar ve sayfaya özgü sunum",
       "Gerektiğinde toplu işlem davranışları"
-    ],
-    "footnote": "Her özellik, ortak çekirdeği değiştirmeden ihtiyaç duyduğu yapıyı onun üzerine kurar."
-  },
-  "architecturePrinciples": {
-    "heading": "Net sorumluluk sınırlarıyla tasarlandı",
-    "items": [
-      {
-        "title": "Durum URL'de",
-        "description": "Arama, filtreler, sıralama, görünüm ve sayfalama URL üzerinden paylaşılabilir ve yeniden oluşturulabilir."
-      },
-      {
-        "title": "Sonuçlar önce sunucuda",
-        "description": "Sayfalar URL'yi ayrıştırır, ilgili sorgu servislerini doğrudan çağırır ve sonuçları sunucuda render eder."
-      },
-      {
-        "title": "Odaklanmış client sınırları",
-        "description": "Client Component'ler yalnızca etkileşimli kontrolleri, geçici seçimleri, toplu işlem durumlarını ve hata sonrası toparlanmayı yönetir."
-      },
-      {
-        "title": "Her alan için tek sorgu akışı",
-        "description": "Her sayfa ve ona ait mock Route Handler aynı sorgu yapılandırmasını ve servisini kullanır."
-      },
-      {
-        "title": "Sistem durumları baştan tasarımın parçası",
-        "description": "Yüklenme, boş sonuç, filtre sonrası boş sonuç ve hata durumları sonradan eklenen detaylar değil, mimarinin doğrudan bir parçasıdır."
-      }
     ]
   },
   "referenceNavigation": {
-    "heading": "Sistemi üç farklı açıdan inceleyin",
+    "eyebrow": "Referans",
+    "heading": "Parçaların nasıl birleştiğini okuyun",
     "items": {
-      "templates": {
-        "title": "Şablonlar",
-        "description": "Ortak yapı taşlarının giderek daha kapsamlı liste sayfalarına nasıl dönüştüğünü görün.",
-        "linkLabel": "Şablonları görüntüle"
-      },
-      "buildingBlocks": {
-        "title": "Yapı Taşları",
-        "description": "Paylaşılan bileşenleri, hook'ları, fonksiyonları, türleri, sınırları ve projede nerelerde kullanıldıklarını inceleyin.",
-        "linkLabel": "Yapı Taşlarını görüntüle"
-      },
       "architecture": {
         "title": "Mimari",
-        "description": "Bir isteğin ekrana ulaşana kadar izlediği yolu, server/client sorumluluklarını, sorgu akışını ve seçim davranışını inceleyin.",
-        "linkLabel": "Mimariyi görüntüle"
+        "description": "Bir isteğin URL'den sunucuda işlenen sonuçlara nasıl aktığı."
+      },
+      "buildingBlocks": {
+        "title": "Yapı taşları",
+        "description": "Her ortak yapı taşı, canlı önizlemesiyle."
+      },
+      "templates": {
+        "title": "Şablonlar",
+        "description": "Aynı katmanlar, sayfa şablonları olarak."
       }
     }
-  },
-  "closingStatement": {
-    "heading": "Yalnızca ekranları değil, arkasındaki mühendislik kararlarını göstermek için geliştirildi.",
-    "description": "Mock veriler ve Route Handler'lar projeyi bağımsız olarak çalışabilir tutar. Asıl amaç; yeniden kullanılabilir sınırları, erişilebilir etkileşimleri, responsive davranışı ve mimari kararların nedenlerini görünür kılmaktır.",
-    "cta": "Bileşenlerle başlayın"
-  },
-  "linkRecord": {
-    "capabilitiesAriaLabel": "Özellikler"
   }
 }

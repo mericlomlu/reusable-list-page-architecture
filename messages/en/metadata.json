@@ -26,7 +26,7 @@
   "architecturePage": {
     "title": "Architecture",
     "description": "A URL-driven list-page system with one parsing boundary, server-rendered results, focused client controls, and page-owned domain logic.",
-    "eyebrow": "Reference / Architecture"
+    "eyebrow": "Reference"
   },
   "templatesPage": {
     "title": "Templates",

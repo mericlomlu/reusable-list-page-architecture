@@ -5,41 +5,49 @@
     "exploreExamples": "Explore examples",
     "readArchitecture": "Read the architecture"
   },
-  "summary": {
-    "paragraph1": "The project separates repeatable list mechanics from domain-specific presentation. URL parsing, controls, result layouts, pagination, selection primitives, and system states live in a shared core, while each feature owns its records, filters, query service, toolbar composition, and renderers.",
-    "paragraph2": "Four examples prove the boundary with different data shapes and interaction needs. The accompanying reference pages explain how the pieces compose, what each primitive does, and how data moves between the URL, Server Components, Client Components, and mock Route Handlers."
+  "queryKey": {
+    "ariaLabel": "A list URL and where each parameter comes from",
+    "items": {
+      "status": "a tab",
+      "priority": "a filter, just changed",
+      "label": "a filter",
+      "sort": "the sort menu",
+      "view": "the view switch"
+    },
+    "caption": "Every control on a list page writes here. Copy the link and the exact list opens for anyone."
   },
   "exampleShowcase": {
+    "eyebrow": "Examples",
     "heading": "Four examples, one foundation",
     "description": "Each route reuses the same list-page architecture while keeping its domain decisions local.",
+    "cardEyebrow": "{number} / Example",
+    "sampleUrlLabel": "Sample URL:",
+    "capabilitiesAriaLabel": "Capabilities",
     "items": {
       "components": {
         "title": "Components",
         "description": "A component catalog with multi-value framework filtering, category and status filters, sorting, pagination, and list/grid views.",
-        "tags": ["Multi-select filters", "List and grid", "Active filters"],
-        "linkLabel": "Open Components"
+        "tags": ["Multi-select filters", "List and grid", "Active filters"]
       },
       "issues": {
         "title": "Issues",
         "description": "An issue tracker that extends the shared foundation with semantic table rendering, row selection, select-all, and demo-only bulk status actions.",
-        "tags": ["Row selection", "Bulk actions", "Failure recovery"],
-        "linkLabel": "Open Issues"
+        "tags": ["Row selection", "Bulk actions", "Failure recovery"]
       },
       "deployments": {
         "title": "Deployments",
         "description": "A deployment history with environment, branch, status, and date-range filtering plus domain-specific status and relative-time presentation.",
-        "tags": ["Date range", "Status filters", "Domain formatting"],
-        "linkLabel": "Open Deployments"
+        "tags": ["Date range", "Status filters", "Domain formatting"]
       },
       "packages": {
         "title": "Packages",
         "description": "A dependency inventory with package-specific version ordering, dependency-type filtering, update status, and reusable list/grid rendering.",
-        "tags": ["Version sorting", "Update status", "List and grid"],
-        "linkLabel": "Open Packages"
+        "tags": ["Version sorting", "Update status", "List and grid"]
       }
     }
   },
   "sharedVsPageOwned": {
+    "eyebrow": "Boundaries",
     "heading": "Shared core vs. page-owned code",
     "sharedCoreHeading": "Shared core",
     "pageOwnedHeading": "Page-owned feature",
@@ -57,60 +65,24 @@
       "Toolbar composition",
       "Rows, cards, and domain presentation",
       "Bulk-action behavior where applicable"
-    ],
-    "footnote": "Features compose the shared core without modifying it."
-  },
-  "architecturePrinciples": {
-    "heading": "Designed around durable boundaries",
-    "items": [
-      {
-        "title": "URL as state",
-        "description": "Search, filters, sorting, view, and pagination remain shareable and restorable."
-      },
-      {
-        "title": "Server-first results",
-        "description": "Pages parse the URL, call domain query services directly, and render results on the server."
-      },
-      {
-        "title": "Focused client boundaries",
-        "description": "Client Components handle interactive controls, temporary selection, bulk-action state, and recovery."
-      },
-      {
-        "title": "One domain query function",
-        "description": "Each page and its mock Route Handler reuse the same configuration and query service."
-      },
-      {
-        "title": "Explicit system states",
-        "description": "Loading, empty, filtered-empty, and error behavior are part of the architecture rather than afterthoughts."
-      }
     ]
   },
   "referenceNavigation": {
-    "heading": "Read the system from three angles",
+    "eyebrow": "Reference",
+    "heading": "Read how it fits together",
     "items": {
-      "templates": {
-        "title": "Templates",
-        "description": "See how the primitives compose into progressively richer list-page patterns.",
-        "linkLabel": "View Templates"
-      },
-      "buildingBlocks": {
-        "title": "Building Blocks",
-        "description": "Inspect the shared components, hooks, functions, types, boundaries, and real consumers.",
-        "linkLabel": "View Building Blocks"
-      },
       "architecture": {
         "title": "Architecture",
-        "description": "Follow the request-to-render flow, server/client responsibilities, query pipeline, and selection exception.",
-        "linkLabel": "View Architecture"
+        "description": "How a request flows from the URL to server-rendered results."
+      },
+      "buildingBlocks": {
+        "title": "Building blocks",
+        "description": "Every shared primitive with a live preview."
+      },
+      "templates": {
+        "title": "Templates",
+        "description": "The same layers, shown as page templates."
       }
     }
-  },
-  "closingStatement": {
-    "heading": "Built to demonstrate engineering decisions, not just screens.",
-    "description": "The mock data and Route Handlers keep the project self-contained. The reusable boundaries, accessible interactions, responsive behavior, and explicit trade-offs are the actual product being demonstrated.",
-    "cta": "Start with Components"
-  },
-  "linkRecord": {
-    "capabilitiesAriaLabel": "Capabilities"
   }
 }

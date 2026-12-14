@@ -26,7 +26,7 @@
   "architecturePage": {
     "title": "Mimari",
     "description": "URL tabanlı durum yönetimi, server-side sonuçlar, odaklanmış client kontrolleri ve sayfaya özgü mantığı bir araya getiren liste sayfası mimarisi.",
-    "eyebrow": "Referans / Mimari"
+    "eyebrow": "Referans"
   },
   "templatesPage": {
     "title": "Şablonlar",
