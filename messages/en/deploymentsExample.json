@@ -11,9 +11,11 @@
     "branchLabel": "Branch",
     "dateLabel": "Date",
     "status": {
-      "ready": "Ready",
+      "queued": "Queued",
       "building": "Building",
-      "failed": "Failed"
+      "ready": "Ready",
+      "failed": "Failed",
+      "canceled": "Canceled"
     },
     "environment": {
       "production": "Production",

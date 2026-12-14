@@ -1,4 +1,9 @@
-export type DeploymentStatus = "ready" | "building" | "failed";
+export type DeploymentStatus =
+  | "queued"
+  | "building"
+  | "ready"
+  | "failed"
+  | "canceled";
 
 export type DeploymentEnvironment = "production" | "preview" | "staging";
 

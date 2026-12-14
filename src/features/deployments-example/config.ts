@@ -27,9 +27,11 @@ export const DEPLOYMENT_LIST_ROW_LAYOUT: ListRowLayout = {
  * design — they're technical branch names, not UI copy.
  */
 export const STATUS_VALUES: readonly DeploymentStatus[] = [
-  "ready",
+  "queued",
   "building",
+  "ready",
   "failed",
+  "canceled",
 ];
 
 export const ENVIRONMENT_VALUES: readonly DeploymentEnvironment[] = [
