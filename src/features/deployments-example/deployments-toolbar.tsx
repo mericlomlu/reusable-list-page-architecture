@@ -3,12 +3,12 @@
 import { useTranslations } from "next-intl";
 import {
   BRANCHES,
-  DATE_RANGE_VALUES,
   DEPLOYMENT_LIST_QUERY_CONFIG,
   ENVIRONMENT_VALUES,
   SORT_VALUES,
   STATUS_VALUES,
 } from "@/features/deployments-example/config";
+import { DateRangeFilter } from "@/features/deployments-example/date-range-filter";
 import type {
   DeploymentFilterKey,
   DeploymentSortKey,
@@ -40,10 +40,6 @@ export function DeploymentsToolbar() {
     value,
     label: t(`filters.environment.${value}`),
   }));
-  const dateRangeOptions = DATE_RANGE_VALUES.map((value) => ({
-    value,
-    label: t(`filters.dateRange.${value}`),
-  }));
   const sortOptions = SORT_VALUES.map((value) => ({
     value,
     label: t(`sort.${value}`),
@@ -52,42 +48,43 @@ export function DeploymentsToolbar() {
   const activeFilterCount = Object.values(query.filters).flat().length;
 
   return (
-    <div className="flex flex-wrap items-center gap-2.5">
-      <SearchField
-        label={t("toolbar.searchLabel")}
-        placeholder={t("toolbar.searchPlaceholder")}
-        value={query.search}
-        onChange={setSearch}
+    <FilterGroup
+      activeCount={activeFilterCount}
+      search={
+        <SearchField
+          label={t("toolbar.searchLabel")}
+          placeholder={t("toolbar.searchPlaceholder")}
+          value={query.search}
+          onChange={setSearch}
+        />
+      }
+      sort={
+        <SortMenu options={sortOptions} value={query.sort} onChange={setSort} />
+      }
+      view={<ViewSwitcher value={query.view} onChange={setView} />}
+    >
+      <SingleSelectFilter
+        label={t("filters.statusLabel")}
+        options={statusOptions}
+        value={query.filters.status[0]}
+        onChange={(value) => setSingleFilter("status", value)}
       />
-      <FilterGroup activeCount={activeFilterCount}>
-        <SingleSelectFilter
-          label={t("filters.statusLabel")}
-          options={statusOptions}
-          value={query.filters.status[0]}
-          onChange={(value) => setSingleFilter("status", value)}
-        />
-        <SingleSelectFilter
-          label={t("filters.environmentLabel")}
-          options={environmentOptions}
-          value={query.filters.environment[0]}
-          onChange={(value) => setSingleFilter("environment", value)}
-        />
-        <SingleSelectFilter
-          label={t("filters.branchLabel")}
-          options={BRANCH_OPTIONS}
-          value={query.filters.branch[0]}
-          onChange={(value) => setSingleFilter("branch", value)}
-        />
-        <SingleSelectFilter
-          label={t("filters.dateLabel")}
-          options={dateRangeOptions}
-          value={query.filters.dateRange[0]}
-          onChange={(value) => setSingleFilter("dateRange", value)}
-        />
-      </FilterGroup>
-      <div className="flex-1" />
-      <SortMenu options={sortOptions} value={query.sort} onChange={setSort} />
-      <ViewSwitcher value={query.view} onChange={setView} />
-    </div>
+      <SingleSelectFilter
+        label={t("filters.environmentLabel")}
+        options={environmentOptions}
+        value={query.filters.environment[0]}
+        onChange={(value) => setSingleFilter("environment", value)}
+      />
+      <SingleSelectFilter
+        label={t("filters.branchLabel")}
+        options={BRANCH_OPTIONS}
+        value={query.filters.branch[0]}
+        onChange={(value) => setSingleFilter("branch", value)}
+      />
+      <DateRangeFilter
+        value={query.filters.dateRange[0]}
+        onChange={(value) => setSingleFilter("dateRange", value)}
+      />
+    </FilterGroup>
   );
 }

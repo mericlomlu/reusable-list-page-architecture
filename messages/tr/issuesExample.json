@@ -50,7 +50,8 @@
     "selectAllOnPage": "Bu sayfadaki tüm sorunları seç",
     "deselectAllOnPage": "Bu sayfadaki tüm sorunların seçimini kaldır",
     "columns": {
-      "issue": "Sorun",
+      "number": "#",
+      "title": "Başlık",
       "status": "Durum",
       "priority": "Öncelik",
       "label": "Etiket",

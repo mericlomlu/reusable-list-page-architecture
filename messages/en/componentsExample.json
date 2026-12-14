@@ -47,7 +47,8 @@
   },
   "card": {
     "updatedSrOnly": "Updated",
-    "frameworkSrOnly": "Framework:"
+    "frameworkSrOnly": "Framework:",
+    "categorySrOnly": "Category:"
   },
   "error": {
     "title": "Couldn't load components",

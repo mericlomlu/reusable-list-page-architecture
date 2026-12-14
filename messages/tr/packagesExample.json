@@ -36,6 +36,7 @@
     "clearAllFilters": "Tüm filtreleri temizle"
   },
   "card": {
+    "latestVersionSrOnly": "En son:",
     "versionSrOnly": "Sürüm:",
     "dependencyType": {
       "dependency": "Production bağımlılığı",

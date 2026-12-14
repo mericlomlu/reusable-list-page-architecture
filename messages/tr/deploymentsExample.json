@@ -11,15 +11,19 @@
     "branchLabel": "Branch",
     "dateLabel": "Tarih",
     "status": {
-      "ready": "Hazır",
+      "queued": "Sırada",
       "building": "Derleniyor",
-      "failed": "Başarısız"
+      "ready": "Hazır",
+      "failed": "Başarısız",
+      "canceled": "İptal edildi"
     },
     "environment": {
       "production": "Production",
       "preview": "Preview",
       "staging": "Staging"
     },
+    "dateRangeHeading": "Tarih aralığı",
+    "clearDateRange": "Temizle",
     "dateRange": {
       "24h": "Son 24 saat",
       "7d": "Son 7 gün",

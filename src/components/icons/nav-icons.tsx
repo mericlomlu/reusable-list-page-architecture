@@ -73,19 +73,44 @@ export const CloseIcon = createStrokeIcon(
   <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />,
 );
 
+export const SunIcon = createStrokeIcon(
+  <>
+    <circle cx={8} cy={8} r={2.75} />
+    <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.06 1.06M11.54 11.54l1.06 1.06M3.4 12.6l1.06-1.06M11.54 4.46l1.06-1.06" />
+  </>,
+);
+
+export const MoonIcon = createStrokeIcon(
+  <path d="M13.5 9.6A5.75 5.75 0 0 1 6.4 2.5a5.75 5.75 0 1 0 7.1 7.1z" />,
+);
+
+export const MonitorIcon = createStrokeIcon(
+  <>
+    <rect x={1.75} y={2.5} width={12.5} height={8.5} rx={1.25} />
+    <path d="M5.5 14h5M8 11v3" />
+  </>,
+);
+
+/**
+ * The list/arch mark (docs/design/datum/reference/list-arch-mark-*.svg):
+ * an ink frame holding three rows, the middle one in cobalt. Ink follows
+ * `currentColor`; cobalt follows the `primary` token in both themes.
+ */
 export function LogoMark(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
-      <rect x={2} y={3} width={16} height={3} rx={1.5} fill="currentColor" />
       <rect
-        x={2}
-        y={8.5}
-        width={16}
-        height={3}
-        rx={1.5}
-        className="fill-primary"
+        x={0.75}
+        y={0.75}
+        width={18.5}
+        height={18.5}
+        rx={3}
+        stroke="currentColor"
+        strokeWidth={1.5}
       />
-      <rect x={2} y={14} width={10} height={3} rx={1.5} fill="currentColor" />
+      <rect x={5} y={5} width={10} height={2.25} fill="currentColor" />
+      <rect x={5} y={8.9} width={10} height={2.25} className="fill-primary" />
+      <rect x={5} y={12.75} width={6.5} height={2.25} fill="currentColor" />
     </svg>
   );
 }

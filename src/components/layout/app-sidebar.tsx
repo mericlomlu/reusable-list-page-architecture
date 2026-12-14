@@ -1,36 +1,23 @@
-import { Suspense } from "react";
 import { LogoMark } from "@/components/icons/nav-icons";
-import { SidebarNav } from "@/components/layout/sidebar-nav";
-import { LocaleToggle } from "@/components/locale-toggle";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { SidebarFoot, SidebarNav } from "@/components/layout/sidebar-nav";
 import { Link } from "@/i18n/navigation";
 
 export function AppSidebar() {
   return (
-    <aside className="hidden w-62 shrink-0 flex-col gap-6 border-r border-border px-4 py-6 md:sticky md:top-0 md:flex md:h-dvh">
-      <Link href="/" className="flex items-center gap-2.5 px-2">
-        <LogoMark
-          className="size-5 shrink-0 text-foreground"
-          aria-hidden="true"
-        />
-        <span className="flex flex-col leading-tight">
-          <span className="text-wordmark font-bold tracking-tight text-foreground">
-            Reusable List
-          </span>
-          <span className="font-mono text-subtitle text-muted-foreground">
-            Page Architecture
-          </span>
+    <aside className="hidden h-screen w-58 shrink-0 flex-col gap-4 overflow-hidden border-r border-sidebar-border bg-sidebar px-3 py-4 text-sidebar-foreground lg:sticky lg:top-0 lg:flex lg:h-dvh">
+      <Link
+        href="/"
+        className="flex items-center gap-2 rounded-sm px-2 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sidebar-ring"
+      >
+        <LogoMark className="size-5 shrink-0 text-foreground" />
+        <span className="font-mono text-wordmark text-foreground">
+          list/arch
         </span>
       </Link>
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="-mx-1 min-h-0 flex-1 overscroll-contain overflow-y-auto px-1">
         <SidebarNav />
       </div>
-      <div className="flex flex-col gap-2">
-        <ThemeToggle />
-        <Suspense fallback={null}>
-          <LocaleToggle />
-        </Suspense>
-      </div>
+      <SidebarFoot />
     </aside>
   );
 }

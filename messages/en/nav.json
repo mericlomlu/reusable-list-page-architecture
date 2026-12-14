@@ -1,5 +1,6 @@
 {
   "groups": {
+    "start": "Start",
     "examples": "Examples",
     "reference": "Reference"
   },

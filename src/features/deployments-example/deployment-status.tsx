@@ -1,41 +1,32 @@
 import { useTranslations } from "next-intl";
-import type { IconComponent } from "@/components/icons/icon";
-import { CheckIcon, ClockIcon } from "@/components/icons/list-icons";
-import { CloseIcon } from "@/components/icons/nav-icons";
+import {
+  StatusGlyph,
+  type StatusGlyphProps,
+  type StatusShape,
+  type StatusTone,
+} from "@/components/status/status-glyph";
 import type { DeploymentStatus } from "@/features/deployments-example/types";
-import { cn } from "@/lib/utils";
 
-const STATUS_ICON: Record<DeploymentStatus, IconComponent> = {
-  ready: CheckIcon,
-  building: ClockIcon,
-  failed: CloseIcon,
-};
+type GlyphDisplayProps = Pick<
+  StatusGlyphProps,
+  "compact" | "labelClassName" | "className"
+>;
 
-// The icon (not the label text) carries the status color. --warning at
-// normal text weight/size fails WCAG AA contrast against the card
-// background in light mode (~3:1, needs 4.5:1); keeping the label in
-// text-foreground avoids that while the icon shape + label text already
-// satisfy "status never relies on color alone".
-const STATUS_ICON_CLASS: Record<DeploymentStatus, string> = {
-  ready: "text-success",
-  building: "text-warning",
-  failed: "text-destructive",
+// "building" stays a static clock hand: tables never animate status.
+const STATUS_GLYPH: Record<DeploymentStatus, [StatusShape, StatusTone]> = {
+  queued: ["queued", "muted"],
+  building: ["building", "warning"],
+  ready: ["done", "success"],
+  failed: ["error", "destructive"],
+  canceled: ["canceled", "muted"],
 };
 
 export function DeploymentStatusBadge({
   status,
-}: {
-  status: DeploymentStatus;
-}) {
+  ...props
+}: { status: DeploymentStatus } & GlyphDisplayProps) {
   const t = useTranslations("deploymentsExample.filters.status");
-  const Icon = STATUS_ICON[status];
-  return (
-    <span className="inline-flex items-center gap-1.5 text-caption font-semibold text-foreground">
-      <Icon
-        className={cn("size-3 shrink-0", STATUS_ICON_CLASS[status])}
-        strokeWidth={2}
-      />
-      {t(status)}
-    </span>
-  );
+  const [shape, tone] = STATUS_GLYPH[status];
+
+  return <StatusGlyph shape={shape} tone={tone} label={t(status)} {...props} />;
 }

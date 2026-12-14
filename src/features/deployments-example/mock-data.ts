@@ -25,7 +25,7 @@ export const DEPLOYMENT_MOCK_RECORDS: readonly DeploymentRecord[] = [
     branch: main,
     commitMessage: "Fix pagination edge case on last page",
     environment: "production",
-    status: "ready",
+    status: "queued",
     deployedAt: minutesAgo(12),
   },
   {
@@ -65,7 +65,7 @@ export const DEPLOYMENT_MOCK_RECORDS: readonly DeploymentRecord[] = [
     branch: viewSwitcher,
     commitMessage: "Add grid view to components list",
     environment: "preview",
-    status: "ready",
+    status: "canceled",
     deployedAt: minutesAgo(180),
   },
   {
@@ -81,7 +81,7 @@ export const DEPLOYMENT_MOCK_RECORDS: readonly DeploymentRecord[] = [
     branch: deps,
     commitMessage: "Bump Tailwind CSS to v4.0",
     environment: "staging",
-    status: "building",
+    status: "queued",
     deployedAt: minutesAgo(360),
   },
   {
@@ -153,7 +153,7 @@ export const DEPLOYMENT_MOCK_RECORDS: readonly DeploymentRecord[] = [
     branch: main,
     commitMessage: "Reset pagination when a filter changes the result set",
     environment: "production",
-    status: "ready",
+    status: "canceled",
     deployedAt: minutesAgo(5760),
   },
   {

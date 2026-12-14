@@ -10,7 +10,7 @@ import { ThemeProvider } from "next-themes";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { routing } from "@/i18n/routing";
-import { ibmPlexMono, manrope } from "@/lib/fonts";
+import { jetbrainsMono, spaceGrotesk } from "@/lib/fonts";
 import { AUTHOR_NAME, AUTHOR_URL, SITE_NAME } from "@/lib/site-config";
 import { absoluteUrl, SITE_URL } from "@/lib/site-url";
 import "../globals.css";
@@ -83,8 +83,8 @@ export async function generateMetadata(
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f0e4" },
-    { media: "(prefers-color-scheme: dark)", color: "#211d19" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f7f9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0f15" },
   ],
 };
 
@@ -103,10 +103,10 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${manrope.variable} ${ibmPlexMono.variable}`}
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+      <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
             attribute="class"
@@ -116,15 +116,19 @@ export default async function RootLayout({
           >
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:border focus:border-border focus:bg-popover focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-lg"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:border focus:border-border focus:bg-popover focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring"
             >
               {t("skipToContent")}
             </a>
-            <div className="flex min-h-screen flex-col md:flex-row">
+            <div className="flex min-h-dvh flex-col lg:flex-row">
               <AppSidebar />
               <div className="flex min-w-0 flex-1 flex-col">
                 <MobileNav />
-                <main id="main-content" className="flex-1">
+                <main
+                  id="main-content"
+                  tabIndex={-1}
+                  className="flex-1 outline-none"
+                >
                   {children}
                 </main>
               </div>

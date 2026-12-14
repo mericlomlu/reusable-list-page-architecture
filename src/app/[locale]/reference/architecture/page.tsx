@@ -2,13 +2,10 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageContainer } from "@/components/layout/page-container";
 import { ApiParityDiagram } from "@/features/architecture-reference/api-parity-diagram";
-import { BoundaryPanels } from "@/features/architecture-reference/boundary-panels";
-import { CoreComposition } from "@/features/architecture-reference/core-composition";
-import { PipelineSteps } from "@/features/architecture-reference/pipeline-steps";
 import { PrimaryFlowDiagram } from "@/features/architecture-reference/primary-flow-diagram";
 import { SelectionException } from "@/features/architecture-reference/selection-exception";
+import { SampleQueryStrip } from "@/features/list-page/query-strip";
 import { ReferencePageHeader } from "@/features/reference-ui/reference-page-header";
-import { ReferenceSummary } from "@/features/reference-ui/reference-summary";
 import { buildRouteMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(
@@ -41,17 +38,12 @@ export default async function ArchitecturePage(
       <ReferencePageHeader
         eyebrow={tMeta("architecturePage.eyebrow")}
         title={tMeta("architecturePage.title")}
-        description={tMeta("architecturePage.description")}
+        description={t("intro")}
       />
 
-      <ReferenceSummary
-        paragraphs={[t("summaryParagraph1"), t("summaryParagraph2")]}
-      />
+      <SampleQueryStrip href="/examples/issues?status=open&sort=updated" />
 
       <PrimaryFlowDiagram />
-      <BoundaryPanels />
-      <CoreComposition />
-      <PipelineSteps />
       <ApiParityDiagram />
       <SelectionException />
     </PageContainer>

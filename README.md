@@ -4,7 +4,7 @@ An interactive showcase of reusable, URL-driven list-page patterns built with Ne
 
 [Live demo](https://reusable-list-page-architecture.vercel.app) · [Architecture](https://reusable-list-page-architecture.vercel.app/reference/architecture) · [Building Blocks](https://reusable-list-page-architecture.vercel.app/reference/building-blocks) · [Templates](https://reusable-list-page-architecture.vercel.app/reference/templates)
 
-![Reusable List Page Architecture — one list-page system, four distinct product surfaces. Built with Next.js, React, TypeScript, and Tailwind CSS.](https://reusable-list-page-architecture.vercel.app/en/opengraph-image)
+![Reusable List Page Architecture — one list-page system, four distinct product surfaces. Built with Next.js, React, TypeScript, and Tailwind CSS.](.github/assets/og-image.png)
 
 ## TL;DR
 
@@ -21,9 +21,9 @@ List-heavy product surfaces often duplicate URL-state and system-state logic, or
 | Example | What it demonstrates | Link |
 | --- | --- | --- |
 | Components | Multi-select framework filter, category and status filters, sorting, pagination, list/grid views | [/examples/components](https://reusable-list-page-architecture.vercel.app/examples/components) |
-| Issues | URL-driven status tabs, priority, label, and assignee filters, semantic selectable table and grid view, row and page-scoped select-all, indeterminate selection, demo-only bulk status actions, failure recovery that preserves selection | [/examples/issues](https://reusable-list-page-architecture.vercel.app/examples/issues) |
-| Deployments | Environment, branch, status, and date-range filters, deployment-specific status presentation, domain-specific relative-time formatting | [/examples/deployments](https://reusable-list-page-architecture.vercel.app/examples/deployments) |
-| Packages | Dependency-type and update-status filters, package version ordering, list/grid rendering | [/examples/packages](https://reusable-list-page-architecture.vercel.app/examples/packages) |
+| Issues | URL-driven status tabs, priority, label, and assignee filters, semantic selectable table (list rows on phones) and grid view, row and page-scoped select-all, indeterminate selection, demo-only bulk status actions, failure recovery that preserves selection | [/examples/issues](https://reusable-list-page-architecture.vercel.app/examples/issues) |
+| Deployments | Environment, branch, status, and date-range filters, a five-state deployment lifecycle (queued, building, ready, failed, canceled) with its own status glyphs, relative-time formatting | [/examples/deployments](https://reusable-list-page-architecture.vercel.app/examples/deployments) |
+| Packages | Dependency-type and update-status filters, package version ordering, installed vs. latest version, list/grid rendering | [/examples/packages](https://reusable-list-page-architecture.vercel.app/examples/packages) |
 
 ## Architecture at a glance
 
@@ -44,7 +44,7 @@ See [`/reference/architecture`](https://reusable-list-page-architecture.vercel.a
 | --- | --- |
 | Query parsing, validation, and serialization (`query-state.ts`) | Types and mock records |
 | Search, filter, sort, and view controls, plus the mobile filter sheet | `ListQueryConfig`, including allowed filter values |
-| Results layouts (list/grid) and `paginate()` | Query service (filtering and sorting) |
+| Results layouts (list rows, `GridCard`), date formatting, and `paginate()` | Query service (filtering and sorting) |
 | Pagination, active-filter links, and tabs (`buildFilterLinks`, `buildTabLinks`) | Toolbar composition and filter labels |
 | Selection primitives (`use-selection`) | Rows, cards, and domain presentation |
 | Loading, empty, and error states | Bulk behavior, where applicable |
@@ -85,7 +85,7 @@ Endpoints: `/api/components`, `/api/issues`, `/api/deployments`, and `/api/packa
 
 A new example is a new feature folder plus a route; the shared core doesn't change.
 
-1. **Model the data.** In `src/features/<name>-example/`, add types, mock records, and a `config.ts` that exports a `ListQueryConfig`: sort values, filter keys, the allowed values for each filter key, and the page size, plus a `ListRowLayout` that names each list-row cell's grid area for wide and compact containers.
+1. **Model the data.** In `src/features/<name>-example/`, add types, mock records, and a `config.ts` that exports a `ListQueryConfig`: sort values, filter keys, the allowed values for each filter key, and the page size, plus a `ListRowLayout` that names each list-row cell's grid area for wide and compact containers (or reuse the shared `RECORD_ROW_LAYOUT`).
 2. **Query it.** Write a query service that filters and sorts the dataset from a `ParsedListQuery`, then returns `paginate(sorted, query.page, pageSize)`.
 3. **Compose the toolbar.** Build a Client Component from `SearchField`, `SingleSelectFilter` / `MultiSelectFilter` (wrapped in `FilterGroup`), `SortMenu`, and `ViewSwitcher`, wired through `useListQueryState(config)`.
 4. **Render results.** Use `buildFilterLinks` with `ActiveFilters`, `ResultsView` with your own row and card renderers, and `ListEmptyState` for empty results. Add `buildTabLinks` with `ListTabs` if a single-value filter reads better as tabs.
@@ -115,9 +115,10 @@ Issues also exposes an independent `bulkDemoState=error` parameter to simulate a
 
 - Semantic headings, landmarks, and a skip-to-content link.
 - Visible `:focus-visible` treatment and fully keyboard-operable controls.
+- Status uses distinct glyphs plus text labels, and Issues priority uses signal bars plus text, so nothing relies on color alone.
 - Accessible mobile navigation drawer (focus trap, Escape to close, focus restoration) and a semantic, keyboard-navigable Issues table with select-all/indeterminate state.
-- Labeled filters, search, and sort controls with announced result updates; status is never conveyed by color alone.
-- On phones, toolbar filters collapse into a bottom sheet and the Issues bulk-action bar pins to the bottom of the viewport.
+- Labeled filters, search, and sort controls with announced result updates.
+- On phones, toolbar filters collapse into a bottom sheet, the Issues table becomes selectable list rows, and the bulk-action bar pins to the bottom of the viewport.
 - Reduced-motion support, and responsive light/dark/system-theme layouts at desktop, tablet, and mobile widths.
 
 This isn't a claim of formal WCAG certification — see [`/reference/building-blocks`](https://reusable-list-page-architecture.vercel.app/reference/building-blocks) for how individual primitives are built.
@@ -129,7 +130,8 @@ This isn't a claim of formal WCAG certification — see [`/reference/building-bl
 - [next-intl](https://next-intl.dev) for English and Turkish localization
 - [TypeScript](https://www.typescriptlang.org)
 - [Tailwind CSS v4](https://tailwindcss.com)
-- [shadcn/ui](https://ui.shadcn.com) on [Base UI](https://base-ui.com) primitives
+- [shadcn/ui](https://ui.shadcn.com) on [Base UI](https://base-ui.com) primitives, restyled with the Datum design tokens
+- [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/) typefaces
 - [next-themes](https://github.com/pacocoursey/next-themes)
 - [Biome](https://biomejs.dev) for linting and formatting
 - [Yarn](https://yarnpkg.com)
@@ -142,7 +144,8 @@ messages/
   en/, tr/                      Translations, one file per feature namespace
 src/
   app/                          Routes (under [locale]/), Route Handlers, and file-based metadata
-  components/                   Shared layout shell, icons, and owned shadcn/ui primitives
+  assets/og/                    Fonts (with OFL licenses) for the generated Open Graph image
+  components/                   Shared layout shell, icons, status glyphs, and owned shadcn/ui primitives
   config/                       Navigation config (also feeds the sitemap)
   features/
     list-page/                  Shared, reusable list-page core
@@ -184,7 +187,7 @@ yarn build
 
 ## Deployment and metadata
 
-The app is deployed on [Vercel](https://vercel.com) at [reusable-list-page-architecture.vercel.app](https://reusable-list-page-architecture.vercel.app), which is also configured as the metadata fallback (`NEXT_PUBLIC_SITE_URL` remains an optional override). Every route ships the essential discovery and social metadata — icons, an Open Graph image, a web app manifest, a sitemap, robots rules, canonical URLs, and `SoftwareSourceCode` structured data on the Overview page.
+The app is deployed on [Vercel](https://vercel.com) at [reusable-list-page-architecture.vercel.app](https://reusable-list-page-architecture.vercel.app), which is also configured as the metadata fallback (`NEXT_PUBLIC_SITE_URL` remains an optional override). Every route ships the essential discovery and social metadata — a favicon, app and maskable icons, a per-locale generated Open Graph image, a web app manifest, a sitemap, robots rules, canonical URLs, and `SoftwareSourceCode` structured data on the Overview page.
 
 ## Trade-offs
 
@@ -194,7 +197,7 @@ These are explicit scope decisions, not gaps to apologize for:
 - There is no authentication.
 - Automated tests cover the shared core's pure logic (URL parsing, pagination, and filter and tab links). Components, pages, and Storybook are intentionally outside this project's scope and are verified manually (Biome, TypeScript, production build, and browser inspection).
 - Issues' select-all is scoped to the current page, not the full result set across pages.
-- Status tabs show no per-status counts, and on phones the Issues table scrolls horizontally rather than switching to a card layout.
+- Status tabs show no per-status counts, and the phone list rows drop the table's select-all header checkbox (the bulk bar's page-scoped select-all covers it).
 - Bulk status changes are applied to local state only after the mock request succeeds (never optimistically, before confirmation), and reset once the page fetches fresh data — nothing is saved server-side.
 
 ## Author

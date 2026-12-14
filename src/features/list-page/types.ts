@@ -12,6 +12,8 @@ export interface FilterOption {
 
 export interface ActiveFilterPill {
   readonly key: string;
+  /** The filter's name ("Priority"). When set, the chip reads "Key: Value". */
+  readonly keyLabel?: string;
   readonly label: string;
   readonly href: string;
 }
@@ -21,6 +23,8 @@ export interface ListTab {
   readonly label: string;
   readonly href: string;
   readonly isCurrent: boolean;
+  /** Optional record count, shown mono after the label. */
+  readonly count?: number;
 }
 
 export type FilterValues<TFilterKey extends string> = Readonly<

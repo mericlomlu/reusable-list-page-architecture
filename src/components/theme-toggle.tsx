@@ -3,11 +3,23 @@
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
+import { MonitorIcon, MoonIcon, SunIcon } from "@/components/icons/nav-icons";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { cn } from "@/lib/utils";
 
-const THEME_VALUES = ["light", "dark", "system"] as const;
+const THEME_OPTIONS = [
+  { value: "light", icon: SunIcon },
+  { value: "dark", icon: MoonIcon },
+  { value: "system", icon: MonitorIcon },
+] as const;
 
-export function ThemeToggle() {
+interface ThemeToggleProps {
+  className?: string;
+  /** Icon-only segments; the tooltip and accessible name carry the word. */
+  iconOnly?: boolean;
+}
+
+export function ThemeToggle({ className, iconOnly = true }: ThemeToggleProps) {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const t = useTranslations("themeToggle");
@@ -28,15 +40,19 @@ export function ThemeToggle() {
           setTheme(next);
         }
       }}
-      className="w-full gap-0 rounded-md border border-border bg-card p-0.5"
+      spacing={0}
+      className={cn("gap-0", className)}
     >
-      {THEME_VALUES.map((value) => (
+      {THEME_OPTIONS.map(({ value, icon: Icon }) => (
         <ToggleGroupItem
           key={value}
           value={value}
-          className="flex-1 rounded-sm text-xs font-medium text-muted-foreground data-[state=on]:bg-accent data-[state=on]:font-semibold data-[state=on]:text-foreground"
+          aria-label={iconOnly ? t(value) : undefined}
+          title={iconOnly ? t(value) : undefined}
+          className="h-6.5 flex-1 rounded-sm px-0 group-data-[spacing=0]/toggle-group:rounded-sm group-data-[spacing=0]/toggle-group:px-0"
         >
-          {t(value)}
+          <Icon aria-hidden="true" className="size-3.5" />
+          {iconOnly ? null : t(value)}
         </ToggleGroupItem>
       ))}
     </ToggleGroup>

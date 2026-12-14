@@ -53,36 +53,39 @@ export function IssuesToolbar() {
     .flatMap(([, values]) => values).length;
 
   return (
-    <div className="flex flex-wrap items-center gap-2.5">
-      <SearchField
-        label={t("toolbar.searchLabel")}
-        placeholder={t("toolbar.searchPlaceholder")}
-        value={query.search}
-        onChange={setSearch}
+    <FilterGroup
+      activeCount={activeFilterCount}
+      search={
+        <SearchField
+          label={t("toolbar.searchLabel")}
+          placeholder={t("toolbar.searchPlaceholder")}
+          value={query.search}
+          onChange={setSearch}
+        />
+      }
+      sort={
+        <SortMenu options={sortOptions} value={query.sort} onChange={setSort} />
+      }
+      view={<ViewSwitcher value={query.view} onChange={setView} />}
+    >
+      <SingleSelectFilter
+        label={t("filters.priorityLabel")}
+        options={priorityOptions}
+        value={query.filters.priority[0]}
+        onChange={(value) => setSingleFilter("priority", value)}
       />
-      <FilterGroup activeCount={activeFilterCount}>
-        <SingleSelectFilter
-          label={t("filters.priorityLabel")}
-          options={priorityOptions}
-          value={query.filters.priority[0]}
-          onChange={(value) => setSingleFilter("priority", value)}
-        />
-        <SingleSelectFilter
-          label={t("filters.labelLabel")}
-          options={labelOptions}
-          value={query.filters.label[0]}
-          onChange={(value) => setSingleFilter("label", value)}
-        />
-        <SingleSelectFilter
-          label={t("filters.assigneeLabel")}
-          options={assigneeOptions}
-          value={query.filters.assignee[0]}
-          onChange={(value) => setSingleFilter("assignee", value)}
-        />
-      </FilterGroup>
-      <div className="flex-1" />
-      <SortMenu options={sortOptions} value={query.sort} onChange={setSort} />
-      <ViewSwitcher value={query.view} onChange={setView} />
-    </div>
+      <SingleSelectFilter
+        label={t("filters.labelLabel")}
+        options={labelOptions}
+        value={query.filters.label[0]}
+        onChange={(value) => setSingleFilter("label", value)}
+      />
+      <SingleSelectFilter
+        label={t("filters.assigneeLabel")}
+        options={assigneeOptions}
+        value={query.filters.assignee[0]}
+        onChange={(value) => setSingleFilter("assignee", value)}
+      />
+    </FilterGroup>
   );
 }

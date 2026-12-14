@@ -14,13 +14,14 @@
   },
   "filterGroup": {
     "trigger": "Filters",
-    "triggerWithCount": "Filters ({count})",
+    "triggerWithCount": "Filters · {count}",
     "title": "Filters",
     "close": "Close filters",
-    "done": "Show results"
+    "done": "Show results",
+    "sortHeading": "Sort"
   },
   "sortMenu": {
-    "sortLabel": "Sort: {label}"
+    "sortPrefix": "Sort:"
   },
   "viewSwitcher": {
     "ariaLabel": "View",
@@ -29,7 +30,7 @@
   },
   "queryStrip": {
     "label": "Current URL:",
-    "empty": "No query yet, so every control is on its default.",
+    "empty": "No parameters: the default view",
     "copy": "Copy link",
     "copyShort": "Copy",
     "copied": "Copied",
@@ -42,15 +43,16 @@
     "ariaLabel": "Pagination",
     "previousPage": "Previous page",
     "nextPage": "Next page",
-    "page": "Page {page}",
-    "prev": "Prev",
-    "next": "Next"
+    "page": "Page {page}"
   },
   "selectionToolbar": {
     "ariaLabel": "Bulk actions",
     "selectedCount": "{count} selected",
     "pendingLabel": "Updating…",
     "selectAllOnPage": "Select all {count} {itemLabel} on this page",
-    "cancel": "Cancel"
+    "cancel": "Clear"
+  },
+  "searchField": {
+    "clear": "Clear search"
   }
 }

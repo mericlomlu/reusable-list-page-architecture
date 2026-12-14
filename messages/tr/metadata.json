@@ -6,27 +6,27 @@
   "componentsPage": {
     "title": "Bileşenler",
     "description": "Çalışma alanındaki UI bileşenleri; kategori, framework ve duruma göre aranabilir ve filtrelenebilir.",
-    "eyebrow": "Örnekler / Bileşenler"
+    "eyebrow": "01 / Örnekler"
   },
   "issuesPage": {
     "title": "Sorunlar",
     "description": "Çalışma alanındaki işleri takip edin ve önceliklendirin. Birden fazla sorunun durumunu aynı anda değiştirmek için satırları seçin.",
-    "eyebrow": "Örnekler / Sorunlar"
+    "eyebrow": "02 / Örnekler"
   },
   "deploymentsPage": {
     "title": "Dağıtımlar",
     "description": "Farklı ortamlardaki build'leri inceleyin; durum bilgileri yalnızca renkle değil, simge ve etiketlerle de gösterilir.",
-    "eyebrow": "Örnekler / Dağıtımlar"
+    "eyebrow": "03 / Örnekler"
   },
   "packagesPage": {
     "title": "Paketler",
     "description": "Çalışma alanında kullanılan bağımlılıkları ve güncelleme durumlarını tek yerde takip edin.",
-    "eyebrow": "Örnekler / Paketler"
+    "eyebrow": "04 / Örnekler"
   },
   "architecturePage": {
     "title": "Mimari",
     "description": "URL tabanlı durum yönetimi, server-side sonuçlar, odaklanmış client kontrolleri ve sayfaya özgü mantığı bir araya getiren liste sayfası mimarisi.",
-    "eyebrow": "Referans / Mimari"
+    "eyebrow": "Referans"
   },
   "templatesPage": {
     "title": "Şablonlar",
@@ -39,6 +39,8 @@
     "eyebrow": "Referans / Yapı Taşları"
   },
   "ogImage": {
-    "headline": "Tek bir liste sayfası sistemi. Dört farklı kullanım alanı."
+    "headline": "Tek bir liste sayfası sistemi. Dört farklı kullanım alanı.",
+    "copyLink": "Bağlantıyı kopyala",
+    "tagline": "URL, tek doğruluk kaynağıdır."
   }
 }

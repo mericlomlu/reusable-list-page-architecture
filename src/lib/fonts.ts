@@ -1,13 +1,13 @@
-import { IBM_Plex_Mono, Manrope } from "next/font/google";
+import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
-export const manrope = Manrope({
+export const spaceGrotesk = Space_Grotesk({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-manrope",
-  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-space-grotesk",
+  weight: ["400", "500", "600"],
 });
 
-export const ibmPlexMono = IBM_Plex_Mono({
+export const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-ibm-plex-mono",
-  weight: ["400", "500"],
+  variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "600"],
 });

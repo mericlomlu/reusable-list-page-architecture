@@ -91,9 +91,8 @@ export function isIssueStatus(value: string): value is IssueStatus {
   return VALID_ISSUE_STATUSES.has(value);
 }
 
-// Widths mirror the real table's columns in issue-table.tsx: checkbox (w-11),
-// issue (flexible), status (w-28), priority (w-24), label (w-28), assignee
-// (w-16), updated (w-24).
+// Approximates the real table's columns in issue-table.tsx: checkbox, #,
+// title (flexible), status, priority, label, assignee, updated.
 export const ISSUE_LIST_SKELETON_GRID_COLUMNS =
-  "44px 1fr 112px 96px 112px 64px 96px";
-export const ISSUE_LIST_SKELETON_COLUMN_COUNT = 7;
+  "16px 48px 1fr 88px 88px 88px 72px 40px";
+export const ISSUE_LIST_SKELETON_COLUMN_COUNT = 8;

@@ -67,3 +67,45 @@ export const LinkIcon = createStrokeIcon(
     <path d="M8.5 11.5l-1 1A2.5 2.5 0 014 9l1-1" />
   </>,
 );
+
+export const ChevronLeftIcon = createStrokeIcon(<path d="M10 3.5L6 8l4 4.5" />);
+
+export const CopyIcon = createStrokeIcon(
+  <>
+    <rect x={5.5} y={5.5} width={8} height={8} rx={1} />
+    <path d="M10.5 5.5v-2a1 1 0 00-1-1h-6a1 1 0 00-1 1v6a1 1 0 001 1h2" />
+  </>,
+);
+
+export const RefreshIcon = createStrokeIcon(
+  <>
+    <path d="M13 8a5 5 0 11-1.5-3.6" />
+    <path d="M13 2.5v3h-3" />
+  </>,
+);
+
+export const BranchIcon = createStrokeIcon(
+  <>
+    <path d="M4.5 2.5v11" />
+    <circle cx={11.5} cy={4} r={1.5} />
+    <path d="M11.5 5.5c0 3-7 2.5-7 6" />
+  </>,
+);
+
+export const CalendarIcon = createStrokeIcon(
+  <path d="M2.5 3.5h11v10h-11zM2.5 6.5h11M5.5 2v3M10.5 2v3" />,
+);
+
+export const UserIcon = createStrokeIcon(
+  <>
+    <circle cx={8} cy={5.25} r={2.75} />
+    <path d="M2.5 14c.5-2.5 2.8-4 5.5-4s5 1.5 5.5 4" />
+  </>,
+);
+
+export const WarningIcon = createStrokeIcon(
+  <>
+    <path d="M7.13 2.5a1 1 0 011.74 0l5.5 9.5a1 1 0 01-.87 1.5h-11a1 1 0 01-.87-1.5z" />
+    <path d="M8 6.25v3M8 11.25v.01" />
+  </>,
+);

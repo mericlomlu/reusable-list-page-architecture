@@ -1,11 +1,11 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { LinkIcon } from "@/components/icons/list-icons";
+import { CopyIcon, LinkIcon } from "@/components/icons/list-icons";
 import { Button } from "@/components/ui/button";
-import { usePathname } from "@/i18n/navigation";
+import { getPathname, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 type CopyStatus = "idle" | "copied" | "failed";
@@ -29,34 +29,29 @@ function getChangedKeys(previous: string, current: string): Set<string> {
   return changed;
 }
 
-/**
- * Shows the list's state the way the architecture stores it: as the URL.
- * Each parameter the user just changed is briefly highlighted, so every
- * search, filter, sort, view, and page change is visibly a URL change.
- * Copy link hands over the exact state, which is the point of keeping it
- * in the URL.
- */
-export function QueryStrip() {
-  const t = useTranslations("listPage.queryStrip");
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const query = searchParams.toString();
+interface QueryStripViewProps {
+  /** Path without the locale prefix, as `usePathname` returns it. */
+  path: string;
+  pairs: readonly (readonly [string, string])[];
+  /** Keys to highlight. */
+  changedKeys: ReadonlySet<string>;
+  /** `flash` fades the highlight out; `static` keeps it (sample URLs). */
+  highlight?: "flash" | "static";
+  /** Bumped on each change so the flash animation restarts. */
+  version?: number;
+  /** The absolute URL "Copy link" writes to the clipboard. */
+  getCopyUrl: () => string;
+}
 
-  // Diff against the previous query during render (React's "storing
-  // information from previous renders" pattern) so highlights appear in
-  // the same paint as the new URL, with no effect-driven flicker.
-  const [change, setChange] = useState<ChangeState>({
-    previous: query,
-    changedKeys: new Set(),
-    version: 0,
-  });
-  if (change.previous !== query) {
-    setChange({
-      previous: query,
-      changedKeys: getChangedKeys(change.previous, query),
-      version: change.version + 1,
-    });
-  }
+function QueryStripView({
+  path,
+  pairs,
+  changedKeys,
+  highlight = "flash",
+  version = 0,
+  getCopyUrl,
+}: QueryStripViewProps) {
+  const t = useTranslations("listPage.queryStrip");
 
   const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle");
   useEffect(() => {
@@ -67,54 +62,56 @@ export function QueryStrip() {
 
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(getCopyUrl());
       setCopyStatus("copied");
     } catch {
       setCopyStatus("failed");
     }
   }
 
-  const pairs = [...searchParams.entries()];
-
   return (
-    <div className="flex items-start gap-3 rounded-md border border-border bg-muted/60 py-1.5 pr-1.5 pl-3">
+    <div className="flex items-start gap-3 rounded-md border border-query-border bg-query py-1.5 pr-1.5 pl-3 text-query-foreground">
       <LinkIcon
         aria-hidden="true"
-        className="mt-[5px] size-3.5 shrink-0 text-muted-foreground"
+        className="mt-[5px] size-3.5 shrink-0 text-query-muted"
       />
-      <p className="min-w-0 flex-1 py-0.5 font-mono text-caption leading-5 [overflow-wrap:anywhere]">
+      <p className="min-w-0 flex-1 py-0.5 font-mono text-query [overflow-wrap:anywhere]">
         <span className="sr-only">{t("label")} </span>
-        <span className="text-muted-foreground">{pathname}</span>
+        <span className="text-query-muted">{path}</span>
         {pairs.length === 0 ? (
-          <span className="ml-2 font-sans text-muted-foreground">
+          // inline-block: wrap as a phrase, never mid-word ("Para|metre").
+          <span className="ml-2 inline-block font-sans text-query-muted [overflow-wrap:normal]">
             {t("empty")}
           </span>
         ) : (
           pairs.map(([key, value], index) => {
-            const isChanged = change.changedKeys.has(key);
+            const isChanged = changedKeys.has(key);
+            const flashes = isChanged && highlight === "flash";
             return (
               <span
                 // A new key per change restarts the highlight animation.
-                key={`${key}=${value}-${isChanged ? change.version : 0}`}
+                key={`${key}=${value}-${flashes ? version : 0}`}
                 // Wrap between parameters, not inside them; overflow-wrap
                 // still breaks a single parameter longer than the strip.
                 className="inline-block max-w-full"
               >
-                <span className="text-muted-foreground">
+                <span className="text-query-muted">
                   {index === 0 ? "?" : "&"}
                 </span>
                 <span
+                  data-changed={isChanged ? highlight : undefined}
                   className={cn(
-                    "rounded-sm",
-                    isChanged &&
-                      "motion-safe:animate-query-token motion-reduce:underline motion-reduce:decoration-primary motion-reduce:underline-offset-2",
+                    "rounded-xs px-px",
+                    flashes &&
+                      "motion-safe:animate-query-token motion-reduce:underline motion-reduce:decoration-query-value motion-reduce:decoration-2 motion-reduce:underline-offset-3",
+                    isChanged && highlight === "static" && "bg-query-changed",
                   )}
                 >
-                  <span className="text-foreground">
+                  <span className="text-query-foreground">
                     {encodeURIComponent(key)}
                   </span>
-                  <span className="text-muted-foreground">=</span>
-                  <span className="text-primary-text">
+                  <span className="text-query-muted">=</span>
+                  <span className="text-query-value">
                     {new URLSearchParams([["", value]]).toString().slice(1)}
                   </span>
                 </span>
@@ -125,11 +122,12 @@ export function QueryStrip() {
       </p>
       <Button
         type="button"
-        variant="ghost"
+        variant="query"
         size="sm"
         onClick={copyLink}
         className="shrink-0"
       >
+        <CopyIcon aria-hidden="true" />
         {copyStatus === "copied" ? (
           t("copied")
         ) : copyStatus === "failed" ? (
@@ -154,12 +152,82 @@ export function QueryStrip() {
   );
 }
 
+/**
+ * Shows the list's state the way the architecture stores it: as the URL.
+ * Each parameter the user just changed is briefly highlighted, so every
+ * search, filter, sort, view, and page change is visibly a URL change.
+ * Copy link hands over the exact state, which is the point of keeping it
+ * in the URL.
+ */
+export function QueryStrip() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const query = searchParams.toString();
+
+  // Diff against the previous query during render (React's "storing
+  // information from previous renders" pattern) so highlights appear in
+  // the same paint as the new URL, with no effect-driven flicker.
+  const [change, setChange] = useState<ChangeState>({
+    previous: query,
+    changedKeys: new Set(),
+    version: 0,
+  });
+  if (change.previous !== query) {
+    setChange({
+      previous: query,
+      changedKeys: getChangedKeys(change.previous, query),
+      version: change.version + 1,
+    });
+  }
+
+  return (
+    <QueryStripView
+      path={pathname}
+      pairs={[...searchParams.entries()]}
+      changedKeys={change.changedKeys}
+      version={change.version}
+      getCopyUrl={() => window.location.href}
+    />
+  );
+}
+
+interface SampleQueryStripProps {
+  /** A list URL without the locale prefix, e.g. `/examples/issues?status=open`. */
+  href: string;
+  /** Keys shown as "just changed", without fading. */
+  highlightKeys?: readonly string[];
+}
+
+/**
+ * The same strip printing a fixed sample URL, for the Overview and
+ * Reference pages. Copy link copies that sample in the current locale.
+ */
+export function SampleQueryStrip({
+  href,
+  highlightKeys = [],
+}: SampleQueryStripProps) {
+  const locale = useLocale();
+  const [path, query = ""] = href.split("?");
+
+  return (
+    <QueryStripView
+      path={path}
+      pairs={[...new URLSearchParams(query).entries()]}
+      changedKeys={new Set(highlightKeys)}
+      highlight="static"
+      getCopyUrl={() =>
+        new URL(getPathname({ href, locale }), window.location.origin).href
+      }
+    />
+  );
+}
+
 /** Server-safe placeholder while the search params resolve. */
 export function QueryStripFallback() {
   return (
     <div
       aria-hidden="true"
-      className="h-[42px] rounded-md border border-border bg-muted/60"
+      className="h-[42px] rounded-md border border-query-border bg-query"
     />
   );
 }

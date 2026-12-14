@@ -36,6 +36,7 @@
     "clearAllFilters": "Clear all filters"
   },
   "card": {
+    "latestVersionSrOnly": "Latest:",
     "versionSrOnly": "Version:",
     "dependencyType": {
       "dependency": "Runtime dependency",

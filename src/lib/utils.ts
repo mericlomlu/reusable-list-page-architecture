@@ -9,6 +9,10 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: [
+        "display",
+        "page-title",
+        "section-title",
+        "query",
         "wordmark",
         "eyebrow",
         "label",
@@ -19,6 +23,9 @@ const twMerge = extendTailwindMerge({
         "caption",
         "meta",
       ],
+      // Datum elevation tokens (shadow-popover, shadow-sheet) are shadow
+      // sizes, not shadow colors.
+      shadow: ["popover", "sheet"],
     },
   },
 });
