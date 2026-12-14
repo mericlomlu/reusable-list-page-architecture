@@ -37,6 +37,7 @@ export const QUERY_NAVIGATION_CATEGORY: BuildingBlockCategory = {
     { name: "Query types", boundary: "Universal" },
     { name: "parseListQuery / buildListQueryString", boundary: "Universal" },
     { name: "useListQueryState", boundary: "Client Hook" },
+    { name: "QueryStrip", boundary: "Client Component" },
   ],
 };
 

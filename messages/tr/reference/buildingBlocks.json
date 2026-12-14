@@ -50,6 +50,10 @@
         "useListQueryState": {
           "summary": "Geçerli URL'yi useSearchParams ile okur ve setSearch, setSort, setView, setSingleFilter ve toggleMultiFilter fonksiyonlarını sunar. Her biri buildListQueryString ile oluşturulan query string'i push veya replace eder. Sayfalama bağlantıları server tarafında render edildiği için sayfalama bilinçli olarak bu hook'un dışında tutulur.",
           "consumers": "tüm örneklerin client araç çubuğu bileşenleri"
+        },
+        "QueryStrip": {
+          "summary": "Araç çubuğunun altında geçerli yolu ve query string'i gösterir; son işlemin değiştirdiği her parametreyi kısa süre vurgular. Böylece her kontrolün URL'ye yazdığı görünür olur. Bağlantıyı kopyala düğmesi listenin tam durumunu paylaşmayı sağlar. Azaltılmış hareket tercihinde değişiklik animasyon yerine alt çizgiyle gösterilir.",
+          "consumers": "ListPageShell, dolayısıyla tüm örnek sayfalar"
         }
       }
     },

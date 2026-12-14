@@ -1,0 +1,165 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+import { LinkIcon } from "@/components/icons/list-icons";
+import { Button } from "@/components/ui/button";
+import { usePathname } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
+
+type CopyStatus = "idle" | "copied" | "failed";
+
+interface ChangeState {
+  previous: string;
+  changedKeys: ReadonlySet<string>;
+  version: number;
+}
+
+/** Keys whose values differ between two query strings (added or edited). */
+function getChangedKeys(previous: string, current: string): Set<string> {
+  const before = new URLSearchParams(previous);
+  const after = new URLSearchParams(current);
+  const changed = new Set<string>();
+  for (const key of new Set(after.keys())) {
+    const was = before.getAll(key).join("\u0000");
+    const now = after.getAll(key).join("\u0000");
+    if (was !== now) changed.add(key);
+  }
+  return changed;
+}
+
+/**
+ * Shows the list's state the way the architecture stores it: as the URL.
+ * Each parameter the user just changed is briefly highlighted, so every
+ * search, filter, sort, view, and page change is visibly a URL change.
+ * Copy link hands over the exact state, which is the point of keeping it
+ * in the URL.
+ */
+export function QueryStrip() {
+  const t = useTranslations("listPage.queryStrip");
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const query = searchParams.toString();
+
+  // Diff against the previous query during render (React's "storing
+  // information from previous renders" pattern) so highlights appear in
+  // the same paint as the new URL, with no effect-driven flicker.
+  const [change, setChange] = useState<ChangeState>({
+    previous: query,
+    changedKeys: new Set(),
+    version: 0,
+  });
+  if (change.previous !== query) {
+    setChange({
+      previous: query,
+      changedKeys: getChangedKeys(change.previous, query),
+      version: change.version + 1,
+    });
+  }
+
+  const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle");
+  useEffect(() => {
+    if (copyStatus === "idle") return;
+    const timeout = window.setTimeout(() => setCopyStatus("idle"), 2000);
+    return () => window.clearTimeout(timeout);
+  }, [copyStatus]);
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("failed");
+    }
+  }
+
+  const pairs = [...searchParams.entries()];
+
+  return (
+    <div className="flex items-start gap-3 rounded-md border border-border bg-muted/60 py-1.5 pr-1.5 pl-3">
+      <LinkIcon
+        aria-hidden="true"
+        className="mt-[5px] size-3.5 shrink-0 text-muted-foreground"
+      />
+      <p className="min-w-0 flex-1 py-0.5 font-mono text-caption leading-5 [overflow-wrap:anywhere]">
+        <span className="sr-only">{t("label")} </span>
+        <span className="text-muted-foreground">{pathname}</span>
+        {pairs.length === 0 ? (
+          <span className="ml-2 font-sans text-muted-foreground">
+            {t("empty")}
+          </span>
+        ) : (
+          pairs.map(([key, value], index) => {
+            const isChanged = change.changedKeys.has(key);
+            return (
+              <span
+                // A new key per change restarts the highlight animation.
+                key={`${key}=${value}-${isChanged ? change.version : 0}`}
+                // Wrap between parameters, not inside them; overflow-wrap
+                // still breaks a single parameter longer than the strip.
+                className="inline-block max-w-full"
+              >
+                <span className="text-muted-foreground">
+                  {index === 0 ? "?" : "&"}
+                </span>
+                <span
+                  className={cn(
+                    "rounded-sm",
+                    isChanged &&
+                      "motion-safe:animate-query-token motion-reduce:underline motion-reduce:decoration-primary motion-reduce:underline-offset-2",
+                  )}
+                >
+                  <span className="text-foreground">
+                    {encodeURIComponent(key)}
+                  </span>
+                  <span className="text-muted-foreground">=</span>
+                  <span className="text-primary-text">
+                    {new URLSearchParams([["", value]]).toString().slice(1)}
+                  </span>
+                </span>
+              </span>
+            );
+          })
+        )}
+      </p>
+      <Button
+        type="button"
+        variant="ghost"
+        size="sm"
+        onClick={copyLink}
+        className="shrink-0"
+      >
+        {copyStatus === "copied" ? (
+          t("copied")
+        ) : copyStatus === "failed" ? (
+          t("copyFailed")
+        ) : (
+          <>
+            <span aria-hidden="true" className="sm:hidden">
+              {t("copyShort")}
+            </span>
+            <span className="max-sm:sr-only">{t("copy")}</span>
+          </>
+        )}
+      </Button>
+      <span aria-live="polite" className="sr-only">
+        {copyStatus === "copied"
+          ? t("copiedAnnouncement")
+          : copyStatus === "failed"
+            ? t("copyFailed")
+            : ""}
+      </span>
+    </div>
+  );
+}
+
+/** Server-safe placeholder while the search params resolve. */
+export function QueryStripFallback() {
+  return (
+    <div
+      aria-hidden="true"
+      className="h-[42px] rounded-md border border-border bg-muted/60"
+    />
+  );
+}

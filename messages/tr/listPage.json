@@ -27,6 +27,15 @@
     "listView": "Liste görünümü",
     "gridView": "Izgara görünümü"
   },
+  "queryStrip": {
+    "label": "Geçerli URL:",
+    "empty": "Henüz sorgu yok, tüm kontroller varsayılan değerinde.",
+    "copy": "Bağlantıyı kopyala",
+    "copyShort": "Kopyala",
+    "copied": "Kopyalandı",
+    "copiedAnnouncement": "Bağlantı kopyalandı",
+    "copyFailed": "Kopyalanamadı"
+  },
   "pagination": {
     "noItems": "Gösterilecek {itemLabel} yok",
     "showingRange": "{total} {itemLabel} içinden {rangeStart}–{rangeEnd} arası gösteriliyor",

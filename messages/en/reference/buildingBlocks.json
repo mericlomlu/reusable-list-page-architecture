@@ -39,6 +39,10 @@
         "useListQueryState": {
           "summary": "Reads the current URL with useSearchParams and exposes setSearch, setSort, setView, setSingleFilter, and toggleMultiFilter — each one pushes or replaces a query string built by buildListQueryString. Pagination links are rendered server-side instead, so paging is intentionally not part of this hook.",
           "consumers": "each example's toolbar client component"
+        },
+        "QueryStrip": {
+          "summary": "Shows the current path and query string under the toolbar and briefly highlights each parameter the last action changed, so every control visibly writes to the URL. Copy link hands over the exact list state. Under reduced motion the change is underlined instead of animated.",
+          "consumers": "ListPageShell, so every example page"
         }
       }
     },
