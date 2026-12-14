@@ -36,6 +36,9 @@
   --query-value: #a9bdff;
   --query-muted: #8b96a7;
   --query-changed: #2b468f;
+  --elevation-popover:
+    0 1px 0 rgba(14, 22, 34, 0.04), 0 8px 24px -8px rgba(14, 22, 34, 0.18);
+  --elevation-sheet: 0 -8px 32px -12px rgba(14, 22, 34, 0.24);
   --sidebar: var(--background);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -72,6 +75,9 @@
   --query-value: #a9bdff;
   --query-muted: #8b96a7;
   --query-changed: #2b468f;
+  --elevation-popover:
+    0 0 0 1px rgba(0, 0, 0, 0.4), 0 12px 28px -8px rgba(0, 0, 0, 0.6);
+  --elevation-sheet: 0 -8px 32px -12px rgba(0, 0, 0, 0.7);
 }
 
 @theme inline {
@@ -114,6 +120,8 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --shadow-popover: var(--elevation-popover);
+  --shadow-sheet: var(--elevation-sheet);
   --radius-sm: calc(var(--radius) * 0.5); /* 2px */
   --radius-md: var(--radius); /* 4px */
   --radius-lg: calc(var(--radius) * 1.5); /* 6px */

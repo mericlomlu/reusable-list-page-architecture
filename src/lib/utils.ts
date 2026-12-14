@@ -23,6 +23,9 @@ const twMerge = extendTailwindMerge({
         "caption",
         "meta",
       ],
+      // Datum elevation tokens (shadow-popover, shadow-sheet) are shadow
+      // sizes, not shadow colors.
+      shadow: ["popover", "sheet"],
     },
   },
 });
