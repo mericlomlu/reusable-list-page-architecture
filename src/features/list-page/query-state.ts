@@ -96,6 +96,18 @@ export function buildListQueryString<
   return queryString ? `?${queryString}` : "";
 }
 
+/** Joins a route path with the canonical query string for `query`. */
+export function buildListHref<
+  TSortKey extends string,
+  TFilterKey extends string,
+>(
+  path: string,
+  query: ParsedListQuery<TSortKey, TFilterKey>,
+  config: ListQueryConfig<TSortKey, TFilterKey>,
+): string {
+  return `${path}${buildListQueryString(query, config)}`;
+}
+
 /** Normalizes a Next.js server `searchParams` object into `URLSearchParams`. */
 export function toSearchParams(
   raw: Record<string, string | string[] | undefined>,

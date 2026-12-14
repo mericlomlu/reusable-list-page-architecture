@@ -2,6 +2,7 @@ import {
   type DemoState,
   simulateLatency,
 } from "@/features/list-page/demo-state";
+import { type PaginatedResult, paginate } from "@/features/list-page/paginate";
 import type { ParsedListQuery } from "@/features/list-page/types";
 import { PACKAGE_LIST_QUERY_CONFIG } from "@/features/packages-example/config";
 import { PACKAGE_MOCK_RECORDS } from "@/features/packages-example/mock-data";
@@ -13,12 +14,7 @@ import type {
 } from "@/features/packages-example/types";
 import { compareVersions } from "@/features/packages-example/version";
 
-export interface PackagesQueryResult {
-  readonly records: readonly PackageRecord[];
-  readonly total: number;
-  /** The page actually served, clamped to the last valid page. */
-  readonly page: number;
-}
+export type PackagesQueryResult = PaginatedResult<PackageRecord>;
 
 const BASE_LATENCY_MS = 250;
 const LOADING_DEMO_LATENCY_MS = 1600;
@@ -71,19 +67,7 @@ export async function queryPackages(
 
   const sorted = sortPackages(filtered, query.sort);
 
-  const pageCount = Math.max(
-    1,
-    Math.ceil(sorted.length / PACKAGE_LIST_QUERY_CONFIG.pageSize),
-  );
-  const page = Math.min(query.page, pageCount);
-
-  const start = (page - 1) * PACKAGE_LIST_QUERY_CONFIG.pageSize;
-  const pageRecords = sorted.slice(
-    start,
-    start + PACKAGE_LIST_QUERY_CONFIG.pageSize,
-  );
-
-  return { records: pageRecords, total: sorted.length, page };
+  return paginate(sorted, query.page, PACKAGE_LIST_QUERY_CONFIG.pageSize);
 }
 
 function sortPackages(

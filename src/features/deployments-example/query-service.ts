@@ -11,14 +11,10 @@ import {
   type DemoState,
   simulateLatency,
 } from "@/features/list-page/demo-state";
+import { type PaginatedResult, paginate } from "@/features/list-page/paginate";
 import type { ParsedListQuery } from "@/features/list-page/types";
 
-export interface DeploymentsQueryResult {
-  readonly records: readonly DeploymentRecord[];
-  readonly total: number;
-  /** The page actually served, clamped to the last valid page. */
-  readonly page: number;
-}
+export type DeploymentsQueryResult = PaginatedResult<DeploymentRecord>;
 
 const BASE_LATENCY_MS = 250;
 const LOADING_DEMO_LATENCY_MS = 1600;
@@ -90,19 +86,7 @@ export async function queryDeployments(
 
   const sorted = sortDeployments(filtered, query.sort);
 
-  const pageCount = Math.max(
-    1,
-    Math.ceil(sorted.length / DEPLOYMENT_LIST_QUERY_CONFIG.pageSize),
-  );
-  const page = Math.min(query.page, pageCount);
-
-  const start = (page - 1) * DEPLOYMENT_LIST_QUERY_CONFIG.pageSize;
-  const pageRecords = sorted.slice(
-    start,
-    start + DEPLOYMENT_LIST_QUERY_CONFIG.pageSize,
-  );
-
-  return { records: pageRecords, total: sorted.length, page };
+  return paginate(sorted, query.page, DEPLOYMENT_LIST_QUERY_CONFIG.pageSize);
 }
 
 function sortDeployments(

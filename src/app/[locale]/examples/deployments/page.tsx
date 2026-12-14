@@ -13,7 +13,7 @@ import { parseDemoState } from "@/features/list-page/demo-state";
 import { ListPageShell } from "@/features/list-page/list-page-shell";
 import { PaginationControls } from "@/features/list-page/pagination-controls";
 import {
-  buildListQueryString,
+  buildListHref,
   parseListQuery,
   toSearchParams,
 } from "@/features/list-page/query-state";
@@ -51,10 +51,11 @@ export default async function DeploymentsPage(
   const { records, total, page } = await queryDeployments(query, demoState);
 
   const buildHref = (targetPage: number) =>
-    `/examples/deployments${buildListQueryString(
+    buildListHref(
+      "/examples/deployments",
       { ...query, page: targetPage },
       DEPLOYMENT_LIST_QUERY_CONFIG,
-    )}`;
+    );
 
   if (page !== query.page) {
     redirect(buildHref(page));
