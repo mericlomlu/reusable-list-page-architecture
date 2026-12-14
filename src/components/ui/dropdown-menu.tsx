@@ -11,9 +11,10 @@ const MENU_ITEM_ICON_CLASS =
 const MENU_ITEM_DISABLED_CLASS =
   "data-disabled:pointer-events-none data-disabled:bg-transparent data-disabled:text-muted-foreground";
 // Datum menu row: 32px, 13px label that wraps long Turkish text, `accent`
-// ground when highlighted (pointer or arrow keys).
+// ground when highlighted (pointer or arrow keys). `accent` alone is ~1.1:1
+// against `popover`, so keyboard focus also gets the 2px ring.
 const MENU_ITEM_BASE_CLASS =
-  "relative flex min-h-8 cursor-pointer items-center gap-2 rounded-sm px-2 py-1 text-body-sm outline-hidden select-none [overflow-wrap:anywhere] data-highlighted:bg-accent data-highlighted:text-accent-foreground data-inset:pl-8";
+  "relative flex min-h-8 cursor-pointer items-center gap-2 rounded-sm px-2 py-1 text-body-sm outline-hidden select-none [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring data-highlighted:bg-accent data-highlighted:text-accent-foreground data-inset:pl-8";
 // Datum floating panel: `popover` ground, `border` hairline, radius-lg,
 // shadow-popover. Enters over 180ms ease-out, leaves ease-in.
 const MENU_POPUP_CLASS =

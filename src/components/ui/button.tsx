@@ -38,9 +38,10 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-[color-mix(in_oklab,var(--destructive)_88%,var(--foreground))]",
         link: "bg-transparent text-primary-text underline decoration-1 underline-offset-3 hover:decoration-2 disabled:bg-transparent aria-disabled:bg-transparent",
-        // Only for "Copy link" on the Query Strip's ink ground.
+        // Only for "Copy link" on the Query Strip's ink ground. `ring` is
+        // 2.45:1 on light `query`, so focus uses `query-value` there.
         query:
-          "border-query-foreground/35 bg-transparent text-query-foreground hover:bg-query-foreground/12",
+          "border-query-foreground/40 bg-transparent text-query-foreground hover:bg-query-foreground/12 focus-visible:outline-query-value",
       },
       size: {
         default:

@@ -67,7 +67,9 @@
   --success: #45c08a;
   --warning: #e8a33c;
   --border: #252e3b;
-  --input: #5b6778;
+  /* Lifted from #5b6778 (2.74–2.95:1 on popover, muted, accent) to keep
+     control borders at 3:1 on every ground. */
+  --input: #647082;
   --ring: #9db3ff;
   --query: #1a2540;
   --query-border: #33456f;

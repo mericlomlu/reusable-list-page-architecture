@@ -51,7 +51,7 @@ export function SelectionToolbar({
         // which replace data-slot), so match the outline variant's classes.
         // The one primary action keeps its cobalt.
         "[&_button]:focus-visible:outline-background",
-        "[&_button[class*=border-input]]:border-background/45 [&_button[class*=border-input]]:bg-transparent [&_button[class*=border-input]]:text-background [&_button[class*=border-input]]:hover:bg-background/15",
+        "[&_button[class*=border-input]]:border-background/50 [&_button[class*=border-input]]:bg-transparent [&_button[class*=border-input]]:text-background [&_button[class*=border-input]]:hover:bg-background/15",
         // Below sm: pinned to the viewport bottom, 40px buttons, safe area.
         "max-sm:fixed max-sm:inset-x-0 max-sm:bottom-0 max-sm:z-40 max-sm:mb-0 max-sm:rounded-none max-sm:rounded-t-lg max-sm:px-3 max-sm:pt-2 max-sm:pb-[calc(0.5rem+env(safe-area-inset-bottom))] max-sm:shadow-sheet",
       )}

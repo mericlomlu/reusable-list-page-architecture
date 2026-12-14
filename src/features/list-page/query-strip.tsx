@@ -79,7 +79,10 @@ function QueryStripView({
         <span className="sr-only">{t("label")} </span>
         <span className="text-query-muted">{path}</span>
         {pairs.length === 0 ? (
-          <span className="ml-2 font-sans text-query-muted">{t("empty")}</span>
+          // inline-block: wrap as a phrase, never mid-word ("Para|metre").
+          <span className="ml-2 inline-block font-sans text-query-muted [overflow-wrap:normal]">
+            {t("empty")}
+          </span>
         ) : (
           pairs.map(([key, value], index) => {
             const isChanged = changedKeys.has(key);
