@@ -58,6 +58,12 @@ export const DEPLOYMENT_LIST_QUERY_CONFIG: ListQueryConfig<
   sortValues: SORT_VALUES,
   defaultView: "list",
   filterKeys: ["status", "environment", "branch", "dateRange"],
+  filterValues: {
+    status: STATUS_VALUES,
+    environment: ENVIRONMENT_VALUES,
+    branch: BRANCHES,
+    dateRange: DATE_RANGE_VALUES,
+  },
   singleValueFilterKeys: ["status", "environment", "branch", "dateRange"],
   pageSize: DEPLOYMENT_PAGE_SIZE,
 };

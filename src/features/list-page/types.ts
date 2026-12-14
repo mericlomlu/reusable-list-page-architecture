@@ -22,6 +22,11 @@ export interface ListQueryConfig<
   readonly sortValues: readonly TSortKey[];
   readonly defaultView: ViewMode;
   readonly filterKeys: readonly TFilterKey[];
+  /**
+   * Allowed URL values per filter key. Unknown values are dropped while
+   * parsing, so a hand-edited or stale URL can't produce phantom filters.
+   */
+  readonly filterValues: Readonly<Record<TFilterKey, readonly string[]>>;
   /** Filter keys that hold at most one value; extra URL values are dropped. */
   readonly singleValueFilterKeys?: readonly TFilterKey[];
   readonly pageSize: number;

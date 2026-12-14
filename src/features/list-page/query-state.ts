@@ -51,7 +51,10 @@ export function parseListQuery<
   const page = Number.isFinite(pageParam) && pageParam > 1 ? pageParam : 1;
 
   const filters = mapFilterKeys(config.filterKeys, (key) => {
-    const values = searchParams.getAll(key);
+    const allowed = config.filterValues[key];
+    const values = [...new Set(searchParams.getAll(key))].filter((value) =>
+      allowed.includes(value),
+    );
     return config.singleValueFilterKeys?.includes(key)
       ? values.slice(0, 1)
       : values;
