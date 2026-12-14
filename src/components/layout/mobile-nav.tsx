@@ -1,11 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Suspense, useState } from "react";
+import { useState } from "react";
 import { LogoMark, MenuIcon } from "@/components/icons/nav-icons";
-import { SidebarNav } from "@/components/layout/sidebar-nav";
-import { LocaleToggle } from "@/components/locale-toggle";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { SidebarFoot, SidebarNav } from "@/components/layout/sidebar-nav";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -24,15 +22,12 @@ export function MobileNav() {
     <header className="flex items-center justify-between border-b border-border px-4 py-3 md:hidden">
       <Link
         href="/"
-        className="flex items-center gap-2"
+        className="flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring"
         onClick={() => setOpen(false)}
       >
-        <LogoMark
-          className="size-5 shrink-0 text-foreground"
-          aria-hidden="true"
-        />
-        <span className="text-wordmark font-bold tracking-tight text-foreground">
-          Reusable List
+        <LogoMark className="size-5 shrink-0 text-foreground" />
+        <span className="font-mono text-wordmark text-foreground">
+          list/arch
         </span>
       </Link>
       <Sheet open={open} onOpenChange={setOpen}>
@@ -56,15 +51,10 @@ export function MobileNav() {
           <SheetHeader className="border-b border-border">
             <SheetTitle>{t("navigationTitle")}</SheetTitle>
           </SheetHeader>
-          <div className="min-h-0 flex-1 overflow-y-auto p-4">
+          <div className="min-h-0 flex-1 overscroll-contain overflow-y-auto p-3">
             <SidebarNav onNavigate={() => setOpen(false)} />
           </div>
-          <div className="flex flex-col gap-2 border-t border-border p-4">
-            <ThemeToggle />
-            <Suspense fallback={null}>
-              <LocaleToggle />
-            </Suspense>
-          </div>
+          <SidebarFoot className="mx-3 mb-[calc(--spacing(3)+env(safe-area-inset-bottom))]" />
         </SheetContent>
       </Sheet>
     </header>

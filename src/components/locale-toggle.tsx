@@ -5,8 +5,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { cn } from "@/lib/utils";
 
-export function LocaleToggle() {
+export function LocaleToggle({ className }: { className?: string }) {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
@@ -30,13 +31,14 @@ export function LocaleToggle() {
           );
         }
       }}
-      className="w-full gap-0 rounded-md border border-border bg-card p-0.5"
+      spacing={0}
+      className={cn("gap-0", className)}
     >
       {routing.locales.map((code) => (
         <ToggleGroupItem
           key={code}
           value={code}
-          className="flex-1 rounded-sm text-xs font-medium text-muted-foreground uppercase data-[state=on]:bg-accent data-[state=on]:font-semibold data-[state=on]:text-foreground"
+          className="h-6.5 flex-1 rounded-sm px-0 font-mono uppercase group-data-[spacing=0]/toggle-group:rounded-sm group-data-[spacing=0]/toggle-group:px-0"
         >
           {code}
         </ToggleGroupItem>

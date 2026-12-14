@@ -15,6 +15,8 @@ export interface NavItem {
   readonly labelKey: string;
   readonly href: string;
   readonly icon: NavIconComponent;
+  /** Mono index (01–04) matching the page eyebrow, e.g. "02 / Issues". */
+  readonly index?: string;
 }
 
 export interface NavGroup {
@@ -26,7 +28,8 @@ export interface NavGroup {
 
 export const navigationConfig: readonly NavGroup[] = [
   {
-    id: "overview",
+    id: "start",
+    labelKey: "groups.start",
     items: [{ labelKey: "items.overview", href: "/", icon: OverviewIcon }],
   },
   {
@@ -37,17 +40,25 @@ export const navigationConfig: readonly NavGroup[] = [
         labelKey: "items.components",
         href: "/examples/components",
         icon: ComponentsIcon,
+        index: "01",
       },
-      { labelKey: "items.issues", href: "/examples/issues", icon: IssuesIcon },
+      {
+        labelKey: "items.issues",
+        href: "/examples/issues",
+        icon: IssuesIcon,
+        index: "02",
+      },
       {
         labelKey: "items.deployments",
         href: "/examples/deployments",
         icon: DeploymentsIcon,
+        index: "03",
       },
       {
         labelKey: "items.packages",
         href: "/examples/packages",
         icon: PackagesIcon,
+        index: "04",
       },
     ],
   },
