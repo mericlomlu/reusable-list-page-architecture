@@ -38,7 +38,7 @@ export function ListSkeleton({
   return (
     <div
       aria-busy="true"
-      className="overflow-x-auto rounded-lg border border-border"
+      className="relative overflow-x-auto rounded-lg border border-border"
     >
       <span className="sr-only">{label}</span>
       <div className="flex min-w-[640px] flex-col">

@@ -27,7 +27,7 @@ export function IssueTable({
   const t = useTranslations("issuesExample");
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-border">
+    <div className="relative overflow-x-auto rounded-lg border border-border">
       <table className="w-full min-w-[760px] border-collapse text-left">
         <caption className="sr-only">{t("results.listAriaLabel")}</caption>
         <thead>
