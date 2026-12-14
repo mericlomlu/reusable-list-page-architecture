@@ -8,7 +8,7 @@ const INPUT_LAYOUT_CLASS =
 const INPUT_FILE_CLASS =
   "file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground";
 const INPUT_FOCUS_CLASS =
-  "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
+  "focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-1 focus-visible:outline-ring";
 const INPUT_DISABLED_CLASS =
   "disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 dark:disabled:bg-input/80";
 const INPUT_INVALID_CLASS =

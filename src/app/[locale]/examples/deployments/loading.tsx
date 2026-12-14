@@ -1,8 +1,5 @@
 import { useTranslations } from "next-intl";
-import {
-  DEPLOYMENT_LIST_COLUMN_COUNT,
-  DEPLOYMENT_LIST_GRID_COLUMNS,
-} from "@/features/deployments-example/config";
+import { DEPLOYMENT_LIST_ROW_LAYOUT } from "@/features/deployments-example/config";
 import { ListPageShell } from "@/features/list-page/list-page-shell";
 import { ListSkeleton } from "@/features/list-page/list-states";
 
@@ -23,8 +20,7 @@ export default function DeploymentsLoading() {
       }
     >
       <ListSkeleton
-        gridTemplateColumns={DEPLOYMENT_LIST_GRID_COLUMNS}
-        columnCount={DEPLOYMENT_LIST_COLUMN_COUNT}
+        layout={DEPLOYMENT_LIST_ROW_LAYOUT}
         label={t("loadingLabel")}
       />
     </ListPageShell>

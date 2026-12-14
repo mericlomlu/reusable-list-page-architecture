@@ -117,7 +117,7 @@
       "previewLabel": "Preview: a loading skeleton bar, a no-results indicator, and a retry indicator stacked together.",
       "blocks": {
         "ListSkeleton": {
-          "summary": "Fixed-height placeholder rows shaped by a page-supplied gridTemplateColumns and columnCount, so the loading state matches the real row layout and nothing shifts when data arrives.",
+          "summary": "Fixed-height placeholder rows shaped by the page's ListRowLayout (or fixed grid columns for a table), so the loading state matches the real rows at every width and nothing shifts when data arrives.",
           "consumers": "every example's loading.tsx"
         },
         "ListEmptyState": {

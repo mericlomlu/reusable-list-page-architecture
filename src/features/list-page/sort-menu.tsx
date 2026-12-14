@@ -43,7 +43,11 @@ export function SortMenu<TSortKey extends string>({
           onValueChange={(next) => onChange(next as TSortKey)}
         >
           {options.map((option) => (
-            <DropdownMenuRadioItem key={option.value} value={option.value}>
+            <DropdownMenuRadioItem
+              key={option.value}
+              value={option.value}
+              closeOnClick
+            >
               {option.label}
             </DropdownMenuRadioItem>
           ))}

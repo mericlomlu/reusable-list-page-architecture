@@ -1,5 +1,5 @@
-import { Fragment, type ReactNode } from "react";
-import type { ViewMode } from "@/features/list-page/types";
+import { type CSSProperties, Fragment, type ReactNode } from "react";
+import type { ListRowLayout, ViewMode } from "@/features/list-page/types";
 
 /**
  * Shared by {@link ResultsView}'s grid branch and any consumer that renders
@@ -9,6 +9,34 @@ import type { ViewMode } from "@/features/list-page/types";
  */
 export const RESULTS_GRID_CLASS_NAME =
   "grid list-none grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3";
+
+/**
+ * Container for list-view rows. `@container` lets each row pick its wide or
+ * compact layout from the space the list actually has (the sidebar eats
+ * into it on tablets), not from the viewport width. `relative` keeps the
+ * rows' absolutely positioned sr-only text inside the container.
+ */
+export const LIST_CONTAINER_CLASS_NAME =
+  "@container relative overflow-hidden rounded-lg border border-border";
+
+/**
+ * Row chrome plus the grid wiring for {@link ListRowLayout}. Pair it with
+ * {@link listRowStyle}; each cell sets its own `[grid-area:<name>]`.
+ */
+export const LIST_ROW_CLASS_NAME =
+  "grid items-center gap-x-4 gap-y-1.5 border-t border-border bg-card px-[18px] py-4 first:border-t-0 [grid-template-areas:var(--row-compact-areas)] [grid-template-columns:var(--row-compact-columns)] @3xl:gap-y-0 @3xl:[grid-template-areas:var(--row-areas)] @3xl:[grid-template-columns:var(--row-columns)]";
+
+const toAreaValue = (rows: readonly string[]) =>
+  rows.map((row) => `"${row}"`).join(" ");
+
+export function listRowStyle(layout: ListRowLayout): CSSProperties {
+  return {
+    "--row-areas": toAreaValue(layout.areas),
+    "--row-columns": layout.columns,
+    "--row-compact-areas": toAreaValue(layout.compactAreas),
+    "--row-compact-columns": layout.compactColumns,
+  } as CSSProperties;
+}
 
 interface ResultsViewProps<TItem> {
   view: ViewMode;
@@ -37,15 +65,9 @@ export function ResultsView<TItem>({
     );
   }
 
-  // `relative` makes this scroll container the containing block for the
-  // rows' absolutely positioned sr-only text; without it that text escapes
-  // the container and widens the whole page on narrow screens.
   return (
-    <div className="relative overflow-x-auto rounded-lg border border-border">
-      <ul
-        aria-label={listAriaLabel}
-        className="flex min-w-[640px] list-none flex-col"
-      >
+    <div className={LIST_CONTAINER_CLASS_NAME}>
+      <ul aria-label={listAriaLabel} className="flex list-none flex-col">
         {items.map((item) => (
           <Fragment key={getItemKey(item)}>{renderListItem(item)}</Fragment>
         ))}

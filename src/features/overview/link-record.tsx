@@ -57,7 +57,7 @@ export function LinkRecord({
       </div>
       <Link
         href={href}
-        className="inline-flex w-fit shrink-0 items-center gap-1 text-body-sm font-semibold text-foreground hover:text-primary sm:pl-4"
+        className="inline-flex w-fit shrink-0 items-center gap-1 text-body-sm font-semibold text-foreground hover:text-primary-text sm:pl-4"
       >
         {linkLabel}
         <ChevronRightIcon className="size-3" />

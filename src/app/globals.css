@@ -33,6 +33,7 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-text: var(--primary-text);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -65,6 +66,9 @@
   --popover-foreground: #241c14;
   --primary: #e4572e;
   --primary-foreground: #241c14;
+  /* --primary as text is ~3.3:1 on the cream surfaces; this darker shade
+     clears 4.5:1 for small text. Fills and icons keep --primary. */
+  --primary-text: #b8401c;
   --secondary: #efe8d8;
   --secondary-foreground: #241c14;
   --muted: #efe8d8;
@@ -74,10 +78,10 @@
   --destructive: #a93f3f;
   --destructive-foreground: #fbf8f1;
   --success: #3f7a5c;
-  --warning: #b8862b;
+  --warning: #a07420;
   --border: #e2d8c3;
   --input: #e2d8c3;
-  --ring: #e4572e;
+  --ring: #241c14;
   --radius: 0.625rem;
   --sidebar: #f5f0e4;
   --sidebar-foreground: #241c14;
@@ -86,7 +90,7 @@
   --sidebar-accent: #efe8d8;
   --sidebar-accent-foreground: #241c14;
   --sidebar-border: #e2d8c3;
-  --sidebar-ring: #e4572e;
+  --sidebar-ring: #241c14;
 }
 
 .dark {
@@ -98,6 +102,7 @@
   --popover-foreground: #f3ece0;
   --primary: #f0693f;
   --primary-foreground: #211d19;
+  --primary-text: #f0693f;
   --secondary: #332d27;
   --secondary-foreground: #f3ece0;
   --muted: #332d27;
@@ -110,7 +115,7 @@
   --warning: #d1a354;
   --border: #3d362e;
   --input: #3d362e;
-  --ring: #f0693f;
+  --ring: #f3ece0;
   --sidebar: #211d19;
   --sidebar-foreground: #f3ece0;
   --sidebar-primary: #f0693f;
@@ -118,7 +123,7 @@
   --sidebar-accent: #332d27;
   --sidebar-accent-foreground: #f3ece0;
   --sidebar-border: #3d362e;
-  --sidebar-ring: #f0693f;
+  --sidebar-ring: #f3ece0;
 }
 
 @layer base {

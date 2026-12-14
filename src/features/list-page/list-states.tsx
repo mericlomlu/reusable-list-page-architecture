@@ -1,5 +1,11 @@
 import type { ReactNode } from "react";
 import { ErrorIcon, SearchIcon } from "@/components/icons/list-icons";
+import {
+  LIST_CONTAINER_CLASS_NAME,
+  LIST_ROW_CLASS_NAME,
+  listRowStyle,
+} from "@/features/list-page/results-view";
+import type { ListRowLayout } from "@/features/list-page/types";
 
 const SKELETON_ROW_KEYS = [
   "skeleton-row-a",
@@ -22,19 +28,58 @@ const SKELETON_COLUMN_KEYS = [
   "col-g",
 ] as const;
 
-interface ListSkeletonProps {
-  gridTemplateColumns: string;
-  columnCount: number;
+type ListSkeletonProps = {
   rows?: number;
   label: string;
-}
+} & (
+  | {
+      /** Responsive list rows: placeholders follow the same wide/compact areas. */
+      layout: ListRowLayout;
+    }
+  | {
+      /** Fixed-width table rows that scroll horizontally on narrow screens. */
+      gridTemplateColumns: string;
+      columnCount: number;
+    }
+);
 
-export function ListSkeleton({
-  gridTemplateColumns,
-  columnCount,
-  rows = 6,
-  label,
-}: ListSkeletonProps) {
+export function ListSkeleton(props: ListSkeletonProps) {
+  const { rows = 6, label } = props;
+
+  if ("layout" in props) {
+    // Area names in wide-layout order, so each placeholder lands in the
+    // cell its real counterpart will occupy at every container width.
+    const areaNames = [
+      ...new Set(props.layout.areas.flatMap((row) => row.split(/\s+/))),
+    ];
+    return (
+      <div aria-busy="true" className={LIST_CONTAINER_CLASS_NAME}>
+        <span className="sr-only">{label}</span>
+        <div className="flex flex-col">
+          {SKELETON_ROW_KEYS.slice(0, rows).map((key) => (
+            <div
+              key={key}
+              className={LIST_ROW_CLASS_NAME}
+              style={listRowStyle(props.layout)}
+            >
+              {areaNames.map((area, position) => (
+                <div
+                  key={`${key}-${area}`}
+                  className="h-3 rounded bg-muted"
+                  style={{
+                    gridArea: area,
+                    width: position === 0 ? "70%" : "55%",
+                    minWidth: "3rem",
+                  }}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       aria-busy="true"
@@ -46,9 +91,9 @@ export function ListSkeleton({
           <div
             key={key}
             className="grid items-center gap-4 border-t border-border bg-card px-[18px] py-4 first:border-t-0"
-            style={{ gridTemplateColumns }}
+            style={{ gridTemplateColumns: props.gridTemplateColumns }}
           >
-            {SKELETON_COLUMN_KEYS.slice(0, columnCount).map(
+            {SKELETON_COLUMN_KEYS.slice(0, props.columnCount).map(
               (columnKey, columnPosition) => (
                 <div
                   key={`${key}-${columnKey}`}

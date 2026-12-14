@@ -20,7 +20,7 @@ export function PageOwnedNote() {
           templatesLink: (chunks) => (
             <Link
               href="/reference/templates"
-              className="font-semibold text-foreground hover:text-primary"
+              className="font-semibold text-foreground hover:text-primary-text"
             >
               {chunks}
             </Link>

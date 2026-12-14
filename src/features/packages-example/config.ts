@@ -1,4 +1,7 @@
-import type { ListQueryConfig } from "@/features/list-page/types";
+import type {
+  ListQueryConfig,
+  ListRowLayout,
+} from "@/features/list-page/types";
 import type {
   PackageDependencyType,
   PackageFilterKey,
@@ -8,8 +11,12 @@ import type {
 
 export const PACKAGE_PAGE_SIZE = 8;
 
-export const PACKAGE_LIST_GRID_COLUMNS = "1fr 90px 130px 150px";
-export const PACKAGE_LIST_COLUMN_COUNT = 4;
+export const PACKAGE_LIST_ROW_LAYOUT: ListRowLayout = {
+  areas: ["package version dependency status"],
+  columns: "minmax(0,1fr) 90px 130px 150px",
+  compactAreas: ["package version", "dependency status"],
+  compactColumns: "minmax(0,1fr) auto",
+};
 
 /**
  * Filter/sort values, kept separate from their display labels: labels are

@@ -47,11 +47,15 @@ export function SingleSelectFilter({
           value={value ?? ""}
           onValueChange={(next) => onChange(next === "" ? undefined : next)}
         >
-          <DropdownMenuRadioItem value="">
+          <DropdownMenuRadioItem value="" closeOnClick>
             {resolvedAllLabel}
           </DropdownMenuRadioItem>
           {options.map((option) => (
-            <DropdownMenuRadioItem key={option.value} value={option.value}>
+            <DropdownMenuRadioItem
+              key={option.value}
+              value={option.value}
+              closeOnClick
+            >
               {option.label}
             </DropdownMenuRadioItem>
           ))}

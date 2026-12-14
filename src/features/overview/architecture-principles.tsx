@@ -23,7 +23,7 @@ export function ArchitecturePrinciples() {
           >
             <span
               aria-hidden="true"
-              className="font-mono text-label font-bold text-primary sm:w-6 sm:shrink-0"
+              className="font-mono text-label font-bold text-primary-text sm:w-6 sm:shrink-0"
             >
               {String(index + 1).padStart(2, "0")}
             </span>

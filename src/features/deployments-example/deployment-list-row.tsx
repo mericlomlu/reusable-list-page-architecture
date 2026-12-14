@@ -1,31 +1,36 @@
 import { useLocale, useTranslations } from "next-intl";
-import { DEPLOYMENT_LIST_GRID_COLUMNS } from "@/features/deployments-example/config";
+import { DEPLOYMENT_LIST_ROW_LAYOUT } from "@/features/deployments-example/config";
 import { DeploymentStatusBadge } from "@/features/deployments-example/deployment-status";
 import { formatDeploymentRelativeTime } from "@/features/deployments-example/relative-time";
 import type { DeploymentRecord } from "@/features/deployments-example/types";
+import {
+  LIST_ROW_CLASS_NAME,
+  listRowStyle,
+} from "@/features/list-page/results-view";
 
 export function DeploymentListRow({ record }: { record: DeploymentRecord }) {
   const locale = useLocale();
   const t = useTranslations("deploymentsExample");
-
   return (
     <li
-      className="grid items-center gap-4 border-t border-border bg-card px-[18px] py-4 first:border-t-0"
-      style={{ gridTemplateColumns: DEPLOYMENT_LIST_GRID_COLUMNS }}
+      className={LIST_ROW_CLASS_NAME}
+      style={listRowStyle(DEPLOYMENT_LIST_ROW_LAYOUT)}
     >
-      <p className="truncate font-mono text-meta text-muted-foreground">
+      <p className="truncate font-mono text-meta text-muted-foreground [grid-area:branch]">
         <span className="sr-only">{t("card.branchSrOnly")} </span>
         {record.branch}
       </p>
-      <p className="truncate text-body text-foreground">
+      <p className="line-clamp-2 text-body text-foreground [grid-area:message] @3xl:line-clamp-1">
         {record.commitMessage}
       </p>
-      <p className="text-body-sm text-muted-foreground">
+      <p className="text-body-sm text-muted-foreground [grid-area:environment]">
         <span className="sr-only">{t("card.environmentSrOnly")} </span>
         {t(`filters.environment.${record.environment}`)}
       </p>
-      <DeploymentStatusBadge status={record.status} />
-      <p className="font-mono text-meta text-muted-foreground">
+      <span className="[grid-area:status]">
+        <DeploymentStatusBadge status={record.status} />
+      </span>
+      <p className="font-mono text-meta text-muted-foreground [grid-area:deployed]">
         <span className="sr-only">{t("card.deployedSrOnly")} </span>
         {formatDeploymentRelativeTime(record.deployedAt, locale)}
       </p>

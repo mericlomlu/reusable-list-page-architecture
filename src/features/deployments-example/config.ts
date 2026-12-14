@@ -5,12 +5,19 @@ import type {
   DeploymentSortKey,
   DeploymentStatus,
 } from "@/features/deployments-example/types";
-import type { ListQueryConfig } from "@/features/list-page/types";
+import type {
+  ListQueryConfig,
+  ListRowLayout,
+} from "@/features/list-page/types";
 
 export const DEPLOYMENT_PAGE_SIZE = 8;
 
-export const DEPLOYMENT_LIST_GRID_COLUMNS = "150px 1fr 130px 130px 110px";
-export const DEPLOYMENT_LIST_COLUMN_COUNT = 5;
+export const DEPLOYMENT_LIST_ROW_LAYOUT: ListRowLayout = {
+  areas: ["branch message environment status deployed"],
+  columns: "150px minmax(0,1fr) 130px 130px 110px",
+  compactAreas: ["message status", "branch branch", "environment deployed"],
+  compactColumns: "minmax(0,1fr) auto",
+};
 
 /**
  * Filter/sort values, kept separate from their display labels: labels are

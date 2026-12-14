@@ -5,13 +5,19 @@ import type {
   ComponentSortKey,
   ComponentStatus,
 } from "@/features/components-example/types";
-import type { ListQueryConfig } from "@/features/list-page/types";
+import type {
+  ListQueryConfig,
+  ListRowLayout,
+} from "@/features/list-page/types";
 
 export const COMPONENT_PAGE_SIZE = 8;
 
-export const COMPONENT_LIST_GRID_COLUMNS =
-  "minmax(160px,220px) 1fr 110px 120px 90px";
-export const COMPONENT_LIST_COLUMN_COUNT = 5;
+export const COMPONENT_LIST_ROW_LAYOUT: ListRowLayout = {
+  areas: ["name description status framework updated"],
+  columns: "minmax(160px,220px) minmax(0,1fr) 110px 120px 90px",
+  compactAreas: ["name status", "description description", "framework updated"],
+  compactColumns: "minmax(0,1fr) auto",
+};
 
 /**
  * Filter/sort values, kept separate from their display labels: labels are
