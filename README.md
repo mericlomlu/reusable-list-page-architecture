@@ -2,7 +2,7 @@
 
 An interactive showcase of reusable, URL-driven list-page patterns built with Next.js, React, TypeScript, Tailwind CSS, and shadcn/ui.
 
-[Live demo](https://reusable-list-page-architecture.vercel.app) · [Architecture](https://reusable-list-page-architecture.vercel.app/reference/architecture) · [Building Blocks](https://reusable-list-page-architecture.vercel.app/reference/building-blocks) · [Templates](https://reusable-list-page-architecture.vercel.app/reference/templates)
+[Live demo](https://list.mericlomlu.com) · [Architecture](https://list.mericlomlu.com/reference/architecture) · [Building Blocks](https://list.mericlomlu.com/reference/building-blocks) · [Templates](https://list.mericlomlu.com/reference/templates)
 
 ![Reusable List Page Architecture — one list-page system, four distinct product surfaces. Built with Next.js, React, TypeScript, and Tailwind CSS.](.github/assets/og-image.png)
 
@@ -10,7 +10,7 @@ An interactive showcase of reusable, URL-driven list-page patterns built with Ne
 
 This project demonstrates how search, filters, tabs, sorting, pagination, view switching, selection, and system states can be shared across different list pages without coupling the architecture to one domain.
 
-Components, Issues, Deployments, and Packages reuse the same URL-driven core while keeping their records, query services, controls, and presentation feature-owned. Explore the [live demo](https://reusable-list-page-architecture.vercel.app) or read the [architecture reference](https://reusable-list-page-architecture.vercel.app/reference/architecture).
+Components, Issues, Deployments, and Packages reuse the same URL-driven core while keeping their records, query services, controls, and presentation feature-owned. Explore the [live demo](https://list.mericlomlu.com) or read the [architecture reference](https://list.mericlomlu.com/reference/architecture).
 
 ## Why this project exists
 
@@ -20,10 +20,10 @@ List-heavy product surfaces often duplicate URL-state and system-state logic, or
 
 | Example | What it demonstrates | Link |
 | --- | --- | --- |
-| Components | Multi-select framework filter, category and status filters, sorting, pagination, list/grid views | [/examples/components](https://reusable-list-page-architecture.vercel.app/examples/components) |
-| Issues | URL-driven status tabs, priority, label, and assignee filters, semantic selectable table (list rows on phones) and grid view, row and page-scoped select-all, indeterminate selection, demo-only bulk status actions, failure recovery that preserves selection | [/examples/issues](https://reusable-list-page-architecture.vercel.app/examples/issues) |
-| Deployments | Environment, branch, status, and date-range filters, a five-state deployment lifecycle (queued, building, ready, failed, canceled) with its own status glyphs, relative-time formatting | [/examples/deployments](https://reusable-list-page-architecture.vercel.app/examples/deployments) |
-| Packages | Dependency-type and update-status filters, package version ordering, installed vs. latest version, list/grid rendering | [/examples/packages](https://reusable-list-page-architecture.vercel.app/examples/packages) |
+| Components | Multi-select framework filter, category and status filters, sorting, pagination, list/grid views | [/examples/components](https://list.mericlomlu.com/examples/components) |
+| Issues | URL-driven status tabs, priority, label, and assignee filters, semantic selectable table (list rows on phones) and grid view, row and page-scoped select-all, indeterminate selection, demo-only bulk status actions, failure recovery that preserves selection | [/examples/issues](https://list.mericlomlu.com/examples/issues) |
+| Deployments | Environment, branch, status, and date-range filters, a five-state deployment lifecycle (queued, building, ready, failed, canceled) with its own status glyphs, relative-time formatting | [/examples/deployments](https://list.mericlomlu.com/examples/deployments) |
+| Packages | Dependency-type and update-status filters, package version ordering, installed vs. latest version, list/grid rendering | [/examples/packages](https://list.mericlomlu.com/examples/packages) |
 
 ## Architecture at a glance
 
@@ -36,7 +36,7 @@ URL search params → shared parser → page-owned query service → server-rend
 - Focused Client Components update URL state (toolbar controls) or manage temporary interaction state (selection).
 - Each example page and its matching Route Handler are separate entry points into the same page-owned query service, which reads a feature-owned in-memory dataset and applies filtering, sorting, and pagination — the page never fetches its own Route Handler.
 
-See [`/reference/architecture`](https://reusable-list-page-architecture.vercel.app/reference/architecture) for the full request-to-render walkthrough.
+See [`/reference/architecture`](https://list.mericlomlu.com/reference/architecture) for the full request-to-render walkthrough.
 
 ## Shared core vs. feature-owned code
 
@@ -97,7 +97,7 @@ A new example is a new feature folder plus a route; the shared core doesn't chan
 
    Then add an icon to `src/components/icons/nav-icons.tsx` and the route to `src/config/navigation.ts`, which also feeds the sitemap.
 
-The [Components example](src/features/components-example/) is the smallest complete reference, and [Templates](https://reusable-list-page-architecture.vercel.app/reference/templates) shows the same layers visually.
+The [Components example](src/features/components-example/) is the smallest complete reference, and [Templates](https://list.mericlomlu.com/reference/templates) shows the same layers visually.
 
 ## System states and demo parameters
 
@@ -107,9 +107,9 @@ Every example supports intentional loading, empty, and error states through the 
 - `?demoState=empty`
 - `?demoState=error`
 
-Try it: [Components — loading](https://reusable-list-page-architecture.vercel.app/examples/components?demoState=loading) · [Issues — error](https://reusable-list-page-architecture.vercel.app/examples/issues?demoState=error)
+Try it: [Components — loading](https://list.mericlomlu.com/examples/components?demoState=loading) · [Issues — error](https://list.mericlomlu.com/examples/issues?demoState=error)
 
-Issues also exposes an independent `bulkDemoState=error` parameter to simulate a failed bulk status update ([Issues — bulk failure](https://reusable-list-page-architecture.vercel.app/examples/issues?bulkDemoState=error)) without affecting the list's own demo state. Nothing here is persisted — bulk status changes return a mock response, and the underlying dataset is unchanged on the next fetch.
+Issues also exposes an independent `bulkDemoState=error` parameter to simulate a failed bulk status update ([Issues — bulk failure](https://list.mericlomlu.com/examples/issues?bulkDemoState=error)) without affecting the list's own demo state. Nothing here is persisted — bulk status changes return a mock response, and the underlying dataset is unchanged on the next fetch.
 
 ## Accessibility and responsive behavior
 
@@ -121,7 +121,7 @@ Issues also exposes an independent `bulkDemoState=error` parameter to simulate a
 - On phones, toolbar filters collapse into a bottom sheet, the Issues table becomes selectable list rows, and the bulk-action bar pins to the bottom of the viewport.
 - Reduced-motion support, and responsive light/dark/system-theme layouts at desktop, tablet, and mobile widths.
 
-This isn't a claim of formal WCAG certification — see [`/reference/building-blocks`](https://reusable-list-page-architecture.vercel.app/reference/building-blocks) for how individual primitives are built.
+This isn't a claim of formal WCAG certification — see [`/reference/building-blocks`](https://list.mericlomlu.com/reference/building-blocks) for how individual primitives are built.
 
 ## Technology
 
@@ -187,7 +187,7 @@ yarn build
 
 ## Deployment and metadata
 
-The app is deployed on [Vercel](https://vercel.com) at [reusable-list-page-architecture.vercel.app](https://reusable-list-page-architecture.vercel.app), which is also configured as the metadata fallback (`NEXT_PUBLIC_SITE_URL` remains an optional override). Every route ships the essential discovery and social metadata — a favicon, app and maskable icons, a per-locale generated Open Graph image, a web app manifest, a sitemap, robots rules, canonical URLs, and `SoftwareSourceCode` structured data on the Overview page.
+The app is deployed on [Vercel](https://vercel.com) at [list.mericlomlu.com](https://list.mericlomlu.com), which is also configured as the metadata fallback (`NEXT_PUBLIC_SITE_URL` remains an optional override). Every route ships the essential discovery and social metadata — a favicon, app and maskable icons, a per-locale generated Open Graph image, a web app manifest, a sitemap, robots rules, canonical URLs, and `SoftwareSourceCode` structured data on the Overview page.
 
 ## Trade-offs
 

@@ -1,6 +1,5 @@
-/** Confirmed permanent production origin (no custom domain is planned). */
-export const PRODUCTION_SITE_URL =
-  "https://reusable-list-page-architecture.vercel.app";
+/** Production origin: the custom domain (the old *.vercel.app URL 308-redirects here). */
+export const PRODUCTION_SITE_URL = "https://list.mericlomlu.com";
 
 function stripTrailingSlashes(url: string): string {
   return url.replace(/\/+$/, "");
