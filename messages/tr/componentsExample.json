@@ -47,7 +47,8 @@
   },
   "card": {
     "updatedSrOnly": "Güncellendi",
-    "frameworkSrOnly": "Framework:"
+    "frameworkSrOnly": "Framework:",
+    "categorySrOnly": "Kategori:"
   },
   "error": {
     "title": "Bileşenler yüklenemedi",

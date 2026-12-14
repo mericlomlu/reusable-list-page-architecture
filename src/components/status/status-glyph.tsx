@@ -87,7 +87,7 @@ const SHAPES: Record<StatusShape, ReactElement> = {
   ),
 };
 
-interface StatusGlyphProps {
+export interface StatusGlyphProps {
   shape: StatusShape;
   tone: StatusTone;
   /** The translated status word. Always rendered: visibly, or for screen readers in `compact`. */
@@ -96,6 +96,8 @@ interface StatusGlyphProps {
   compact?: boolean;
   size?: number;
   className?: string;
+  /** Classes for the word, e.g. to hide it only in narrow containers. */
+  labelClassName?: string;
 }
 
 /**
@@ -109,6 +111,7 @@ export function StatusGlyph({
   compact = false,
   size = 14,
   className,
+  labelClassName,
 }: StatusGlyphProps) {
   return (
     <span
@@ -133,7 +136,7 @@ export function StatusGlyph({
       >
         {SHAPES[shape]}
       </svg>
-      <span className={compact ? "sr-only" : undefined}>{label}</span>
+      <span className={compact ? "sr-only" : labelClassName}>{label}</span>
     </span>
   );
 }

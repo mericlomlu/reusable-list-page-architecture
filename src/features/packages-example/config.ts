@@ -1,3 +1,4 @@
+import { RECORD_ROW_LAYOUT } from "@/features/list-page/results-view";
 import type {
   ListQueryConfig,
   ListRowLayout,
@@ -11,12 +12,7 @@ import type {
 
 export const PACKAGE_PAGE_SIZE = 8;
 
-export const PACKAGE_LIST_ROW_LAYOUT: ListRowLayout = {
-  areas: ["package version dependency status"],
-  columns: "minmax(0,1fr) 90px 130px 150px",
-  compactAreas: ["package version", "dependency status"],
-  compactColumns: "minmax(0,1fr) auto",
-};
+export const PACKAGE_LIST_ROW_LAYOUT: ListRowLayout = RECORD_ROW_LAYOUT;
 
 /**
  * Filter/sort values, kept separate from their display labels: labels are

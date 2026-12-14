@@ -3,12 +3,12 @@
 import { useTranslations } from "next-intl";
 import {
   BRANCHES,
-  DATE_RANGE_VALUES,
   DEPLOYMENT_LIST_QUERY_CONFIG,
   ENVIRONMENT_VALUES,
   SORT_VALUES,
   STATUS_VALUES,
 } from "@/features/deployments-example/config";
+import { DateRangeFilter } from "@/features/deployments-example/date-range-filter";
 import type {
   DeploymentFilterKey,
   DeploymentSortKey,
@@ -39,10 +39,6 @@ export function DeploymentsToolbar() {
   const environmentOptions = ENVIRONMENT_VALUES.map((value) => ({
     value,
     label: t(`filters.environment.${value}`),
-  }));
-  const dateRangeOptions = DATE_RANGE_VALUES.map((value) => ({
-    value,
-    label: t(`filters.dateRange.${value}`),
   }));
   const sortOptions = SORT_VALUES.map((value) => ({
     value,
@@ -85,9 +81,7 @@ export function DeploymentsToolbar() {
         value={query.filters.branch[0]}
         onChange={(value) => setSingleFilter("branch", value)}
       />
-      <SingleSelectFilter
-        label={t("filters.dateLabel")}
-        options={dateRangeOptions}
+      <DateRangeFilter
         value={query.filters.dateRange[0]}
         onChange={(value) => setSingleFilter("dateRange", value)}
       />

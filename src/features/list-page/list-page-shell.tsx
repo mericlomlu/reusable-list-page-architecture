@@ -27,15 +27,15 @@ export function ListPageShell({
 }: ListPageShellProps) {
   return (
     <PageContainer>
-      <header className="mb-6 flex flex-col gap-1">
+      <header className="mb-6 flex flex-col">
         {eyebrow ? (
-          <p className="font-mono text-eyebrow text-muted-foreground uppercase">
+          <p className="mb-2 font-mono text-eyebrow text-muted-foreground uppercase">
             {eyebrow}
           </p>
         ) : null}
         <h1 className="text-page-title text-foreground">{title}</h1>
         {description ? (
-          <p className="max-w-2xl text-body text-muted-foreground">
+          <p className="mt-2 max-w-[720px] text-body text-muted-foreground">
             {description}
           </p>
         ) : null}

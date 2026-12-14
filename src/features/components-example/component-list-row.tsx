@@ -1,38 +1,61 @@
 import { useLocale, useTranslations } from "next-intl";
-import { COMPONENT_LIST_ROW_LAYOUT } from "@/features/components-example/config";
+import { Tag } from "@/components/ui/tag";
 import { StatusDot } from "@/features/components-example/status-dot";
 import type { ComponentRecord } from "@/features/components-example/types";
-import { formatRelativeTime } from "@/features/list-page/format-relative-time";
+import {
+  formatFullDate,
+  formatShortDate,
+} from "@/features/list-page/format-date";
 import {
   LIST_ROW_CLASS_NAME,
   listRowStyle,
+  RECORD_ROW_LAYOUT,
+  ROW_CELL,
 } from "@/features/list-page/results-view";
 
 export function ComponentListRow({ record }: { record: ComponentRecord }) {
   const locale = useLocale();
-  const t = useTranslations("componentsExample");
+  const t = useTranslations("componentsExample.card");
+
   return (
-    <li
-      className={LIST_ROW_CLASS_NAME}
-      style={listRowStyle(COMPONENT_LIST_ROW_LAYOUT)}
-    >
-      <p className="min-w-0 text-record-title font-bold text-foreground [grid-area:name]">
+    <li className={LIST_ROW_CLASS_NAME} style={listRowStyle(RECORD_ROW_LAYOUT)}>
+      <span className={ROW_CELL.leading}>
+        <StatusDot status={record.status} compact />
+      </span>
+      <p
+        className={`${ROW_CELL.title} truncate text-record-title text-foreground`}
+      >
         {record.name}
       </p>
-      <p className="line-clamp-2 text-body-sm text-muted-foreground [grid-area:description] @3xl:line-clamp-1">
-        {record.description}
-      </p>
-      <span className="[grid-area:status]">
-        <StatusDot status={record.status} />
-      </span>
-      <p className="font-mono text-xs text-muted-foreground [grid-area:framework]">
-        <span className="sr-only">{t("card.frameworkSrOnly")} </span>
-        {t(`filters.framework.${record.framework}`)}
-      </p>
-      <p className="font-mono text-xs text-muted-foreground [grid-area:updated]">
-        <span className="sr-only">{t("card.updatedSrOnly")} </span>
-        {formatRelativeTime(record.updatedAt, locale)}
-      </p>
+      <div className={ROW_CELL.meta}>
+        <span className="truncate font-mono text-meta">
+          {record.category}/{record.id}
+        </span>
+        <span className="hidden gap-1.5 @xl:inline-flex">
+          <Tag>
+            <span className="sr-only">{t("frameworkSrOnly")} </span>
+            {record.framework}
+          </Tag>
+          <Tag>
+            <span className="sr-only">{t("categorySrOnly")} </span>
+            {record.category}
+          </Tag>
+        </span>
+      </div>
+      <div className={ROW_CELL.trailing}>
+        {/* The leading glyph already names the status for screen readers. */}
+        <span aria-hidden="true" className="hidden @xl:inline-flex">
+          <StatusDot status={record.status} />
+        </span>
+        <time
+          dateTime={record.updatedAt}
+          title={formatFullDate(record.updatedAt, locale)}
+          className="font-mono text-meta whitespace-nowrap text-muted-foreground tabular-nums"
+        >
+          <span className="sr-only">{t("updatedSrOnly")} </span>
+          {formatShortDate(record.updatedAt, locale)}
+        </time>
+      </div>
     </li>
   );
 }

@@ -83,3 +83,22 @@ export const RefreshIcon = createStrokeIcon(
     <path d="M13 2.5v3h-3" />
   </>,
 );
+
+export const BranchIcon = createStrokeIcon(
+  <>
+    <path d="M4.5 2.5v11" />
+    <circle cx={11.5} cy={4} r={1.5} />
+    <path d="M11.5 5.5c0 3-7 2.5-7 6" />
+  </>,
+);
+
+export const CalendarIcon = createStrokeIcon(
+  <path d="M2.5 3.5h11v10h-11zM2.5 6.5h11M5.5 2v3M10.5 2v3" />,
+);
+
+export const UserIcon = createStrokeIcon(
+  <>
+    <circle cx={8} cy={5.25} r={2.75} />
+    <path d="M2.5 14c.5-2.5 2.8-4 5.5-4s5 1.5 5.5 4" />
+  </>,
+);

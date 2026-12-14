@@ -1,27 +1,45 @@
 import { useLocale, useTranslations } from "next-intl";
+import { Tag } from "@/components/ui/tag";
 import { StatusDot } from "@/features/components-example/status-dot";
 import type { ComponentRecord } from "@/features/components-example/types";
-import { formatRelativeTime } from "@/features/list-page/format-relative-time";
+import {
+  formatFullDate,
+  formatShortDate,
+} from "@/features/list-page/format-date";
+import { GridCard } from "@/features/list-page/grid-card";
 
 export function ComponentGridCard({ record }: { record: ComponentRecord }) {
   const locale = useLocale();
   const t = useTranslations("componentsExample.card");
 
   return (
-    <li className="flex flex-col gap-2.5 rounded-lg border border-border bg-card p-[18px]">
-      <p className="text-record-title font-bold text-foreground">
-        {record.name}
-      </p>
-      <p className="text-body-sm leading-relaxed text-muted-foreground">
-        {record.description}
-      </p>
-      <div className="mt-1 flex items-center justify-between">
-        <StatusDot status={record.status} />
-        <p className="font-mono text-meta text-muted-foreground">
-          <span className="sr-only">{t("updatedSrOnly")} </span>
-          {formatRelativeTime(record.updatedAt, locale)}
-        </p>
-      </div>
-    </li>
+    <GridCard
+      eyebrow={`${record.category}/${record.id}`}
+      status={<StatusDot status={record.status} compact />}
+      title={record.name}
+      description={record.description}
+      footer={
+        <>
+          <span className="flex min-w-0 flex-wrap gap-1.5">
+            <Tag>
+              <span className="sr-only">{t("frameworkSrOnly")} </span>
+              {record.framework}
+            </Tag>
+            <Tag>
+              <span className="sr-only">{t("categorySrOnly")} </span>
+              {record.category}
+            </Tag>
+          </span>
+          <time
+            dateTime={record.updatedAt}
+            title={formatFullDate(record.updatedAt, locale)}
+            className="font-mono text-meta whitespace-nowrap text-muted-foreground tabular-nums"
+          >
+            <span className="sr-only">{t("updatedSrOnly")} </span>
+            {formatShortDate(record.updatedAt, locale)}
+          </time>
+        </>
+      }
+    />
   );
 }

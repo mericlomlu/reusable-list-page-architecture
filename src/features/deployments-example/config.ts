@@ -5,6 +5,7 @@ import type {
   DeploymentSortKey,
   DeploymentStatus,
 } from "@/features/deployments-example/types";
+import { RECORD_ROW_LAYOUT } from "@/features/list-page/results-view";
 import type {
   ListQueryConfig,
   ListRowLayout,
@@ -12,12 +13,7 @@ import type {
 
 export const DEPLOYMENT_PAGE_SIZE = 8;
 
-export const DEPLOYMENT_LIST_ROW_LAYOUT: ListRowLayout = {
-  areas: ["branch message environment status deployed"],
-  columns: "150px minmax(0,1fr) 130px 130px 110px",
-  compactAreas: ["message status", "branch branch", "environment deployed"],
-  compactColumns: "minmax(0,1fr) auto",
-};
+export const DEPLOYMENT_LIST_ROW_LAYOUT: ListRowLayout = RECORD_ROW_LAYOUT;
 
 /**
  * Filter/sort values, kept separate from their display labels: labels are

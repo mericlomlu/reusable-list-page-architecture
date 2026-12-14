@@ -2,11 +2,14 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Tag } from "@/components/ui/tag";
 import { AssigneeAvatar } from "@/features/issues-example/assignee-avatar";
 import { PriorityLabel } from "@/features/issues-example/priority-label";
 import { StatusBadge } from "@/features/issues-example/status-badge";
 import type { IssueRecord } from "@/features/issues-example/types";
+import { formatFullDate } from "@/features/list-page/format-date";
 import { formatRelativeTime } from "@/features/list-page/format-relative-time";
+import { GridCard } from "@/features/list-page/grid-card";
 
 interface IssueGridCardProps {
   record: IssueRecord;
@@ -25,11 +28,10 @@ export function IssueGridCard({
   const t = useTranslations("issuesExample");
 
   return (
-    <li className="flex flex-col gap-2.5 rounded-lg border border-border bg-card p-[18px]">
-      <div className="flex items-start justify-between gap-2">
-        <p className="text-record-title font-bold text-foreground">
-          {record.title}
-        </p>
+    <GridCard
+      selected={selected}
+      eyebrow={`#${record.number}`}
+      status={
         <Checkbox
           checked={selected}
           onCheckedChange={onToggle}
@@ -38,26 +40,30 @@ export function IssueGridCard({
             number: record.number,
             title: record.title,
           })}
-          className="mt-0.5 shrink-0"
         />
-      </div>
-      <p className="font-mono text-meta text-muted-foreground">
-        #{record.number}
-      </p>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+      }
+      title={record.title}
+      footer={
+        <>
+          <span className="flex min-w-0 items-center gap-2">
+            <Tag>{record.label}</Tag>
+            <AssigneeAvatar assignee={record.assignee} size="sm" />
+          </span>
+          <time
+            dateTime={record.updatedAt}
+            title={formatFullDate(record.updatedAt, locale)}
+            className="font-mono text-meta whitespace-nowrap text-muted-foreground tabular-nums"
+          >
+            <span className="sr-only">{t("card.updatedSrOnly")} </span>
+            {formatRelativeTime(record.updatedAt, locale)}
+          </time>
+        </>
+      }
+    >
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <StatusBadge status={record.status} />
         <PriorityLabel priority={record.priority} />
-        <span className="inline-flex rounded-md border border-border px-2 py-0.5 font-mono text-label text-muted-foreground">
-          {record.label}
-        </span>
       </div>
-      <div className="mt-1 flex items-center justify-between">
-        <AssigneeAvatar assignee={record.assignee} />
-        <p className="font-mono text-meta text-muted-foreground">
-          <span className="sr-only">{t("card.updatedSrOnly")} </span>
-          {formatRelativeTime(record.updatedAt, locale)}
-        </p>
-      </div>
-    </li>
+    </GridCard>
   );
 }

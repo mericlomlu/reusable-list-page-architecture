@@ -17,10 +17,14 @@ import {
 } from "@/features/issues-example/bulk-actions";
 import { BULK_STATUS_VALUES } from "@/features/issues-example/config";
 import { IssueGridCard } from "@/features/issues-example/issue-grid-card";
+import { IssueListRow } from "@/features/issues-example/issue-list-row";
 import { IssueTable } from "@/features/issues-example/issue-table";
 import type { IssueRecord, IssueStatus } from "@/features/issues-example/types";
 import { parseDemoState } from "@/features/list-page/demo-state";
-import { RESULTS_GRID_CLASS_NAME } from "@/features/list-page/results-view";
+import {
+  LIST_CONTAINER_CLASS_NAME,
+  RESULTS_GRID_CLASS_NAME,
+} from "@/features/list-page/results-view";
 import { SelectionToolbar } from "@/features/list-page/selection-toolbar";
 import type { ViewMode } from "@/features/list-page/types";
 import { useSelection } from "@/features/list-page/use-selection";
@@ -192,21 +196,43 @@ export function IssueBoard({ records, view }: IssueBoardProps) {
           ))}
         </ul>
       ) : (
-        <IssueTable
-          records={effectiveRecords}
-          isSelected={selection.isSelected}
-          onToggle={selection.toggle}
-          allSelected={allSelected}
-          someSelected={someSelected}
-          onToggleAll={() => {
-            if (allSelected) {
-              selection.clear();
-            } else {
-              selection.selectAll(visibleIds);
-            }
-          }}
-          disabled={pending}
-        />
+        <>
+          <IssueTable
+            className="hidden md:block"
+            records={effectiveRecords}
+            isSelected={selection.isSelected}
+            onToggle={selection.toggle}
+            allSelected={allSelected}
+            someSelected={someSelected}
+            onToggleAll={() => {
+              if (allSelected) {
+                selection.clear();
+              } else {
+                selection.selectAll(visibleIds);
+              }
+            }}
+            disabled={pending}
+          />
+          {/* Below 768px the table becomes list rows: never scroll a table
+              sideways on a phone. The bulk bar's "Select all" covers the
+              header checkbox. */}
+          <div className={`${LIST_CONTAINER_CLASS_NAME} md:hidden`}>
+            <ul
+              aria-label={t("results.listAriaLabel")}
+              className="flex list-none flex-col"
+            >
+              {effectiveRecords.map((record) => (
+                <IssueListRow
+                  key={record.id}
+                  record={record}
+                  selected={selection.isSelected(record.id)}
+                  onToggle={() => selection.toggle(record.id)}
+                  disabled={pending}
+                />
+              ))}
+            </ul>
+          </div>
+        </>
       )}
     </>
   );

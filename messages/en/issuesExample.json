@@ -50,7 +50,8 @@
     "selectAllOnPage": "Select all issues on this page",
     "deselectAllOnPage": "Deselect all issues on this page",
     "columns": {
-      "issue": "Issue",
+      "number": "#",
+      "title": "Title",
       "status": "Status",
       "priority": "Priority",
       "label": "Label",

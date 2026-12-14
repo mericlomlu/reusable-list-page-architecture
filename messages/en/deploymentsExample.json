@@ -22,6 +22,8 @@
       "preview": "Preview",
       "staging": "Staging"
     },
+    "dateRangeHeading": "Date range",
+    "clearDateRange": "Clear",
     "dateRange": {
       "24h": "Last 24 hours",
       "7d": "Last 7 days",

@@ -22,6 +22,8 @@
       "preview": "Preview",
       "staging": "Staging"
     },
+    "dateRangeHeading": "Tarih aralığı",
+    "clearDateRange": "Temizle",
     "dateRange": {
       "24h": "Son 24 saat",
       "7d": "Son 7 gün",

@@ -5,6 +5,7 @@ import type {
   ComponentSortKey,
   ComponentStatus,
 } from "@/features/components-example/types";
+import { RECORD_ROW_LAYOUT } from "@/features/list-page/results-view";
 import type {
   ListQueryConfig,
   ListRowLayout,
@@ -12,12 +13,7 @@ import type {
 
 export const COMPONENT_PAGE_SIZE = 8;
 
-export const COMPONENT_LIST_ROW_LAYOUT: ListRowLayout = {
-  areas: ["name description status framework updated"],
-  columns: "minmax(160px,220px) minmax(0,1fr) 110px 120px 90px",
-  compactAreas: ["name status", "description description", "framework updated"],
-  compactColumns: "minmax(0,1fr) auto",
-};
+export const COMPONENT_LIST_ROW_LAYOUT: ListRowLayout = RECORD_ROW_LAYOUT;
 
 /**
  * Filter/sort values, kept separate from their display labels: labels are
