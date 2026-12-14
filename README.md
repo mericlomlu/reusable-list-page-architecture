@@ -21,7 +21,7 @@ List-heavy product surfaces often duplicate URL-state and system-state logic, or
 | Example | What it demonstrates | Link |
 | --- | --- | --- |
 | Components | Multi-select framework filter, category and status filters, sorting, pagination, list/grid views | [/examples/components](https://reusable-list-page-architecture.vercel.app/examples/components) |
-| Issues | URL-driven status tabs, semantic selectable table, row and page-scoped select-all, indeterminate selection, demo-only bulk status actions, failure recovery that preserves selection | [/examples/issues](https://reusable-list-page-architecture.vercel.app/examples/issues) |
+| Issues | URL-driven status tabs, priority, label, and assignee filters, semantic selectable table and grid view, row and page-scoped select-all, indeterminate selection, demo-only bulk status actions, failure recovery that preserves selection | [/examples/issues](https://reusable-list-page-architecture.vercel.app/examples/issues) |
 | Deployments | Environment, branch, status, and date-range filters, deployment-specific status presentation, domain-specific relative-time formatting | [/examples/deployments](https://reusable-list-page-architecture.vercel.app/examples/deployments) |
 | Packages | Dependency-type and update-status filters, package version ordering, list/grid rendering | [/examples/packages](https://reusable-list-page-architecture.vercel.app/examples/packages) |
 
@@ -48,6 +48,7 @@ See [`/reference/architecture`](https://reusable-list-page-architecture.vercel.a
 | Pagination, active-filter links, and tabs (`buildFilterLinks`, `buildTabLinks`) | Toolbar composition and filter labels |
 | Selection primitives (`use-selection`) | Rows, cards, and domain presentation |
 | Loading, empty, and error states | Bulk behavior, where applicable |
+| Page shell, including the live URL query strip | Route Handler, where applicable |
 
 Features compose the shared core without modifying it.
 
@@ -60,6 +61,25 @@ Features compose the shared core without modifying it.
 - Tabs are a presentation of one single-value filter (Issues uses `?status=open`), not a separate query key, so they share the same parsing, validation, and links as every other filter. Switching tabs keeps search, other filters, sort, and view.
 - Demo states are explicit, opt-in query parameters — normal URLs stay clean.
 - Selection is deliberately kept out of the URL: it's ephemeral, per-view interaction state, not shareable list state.
+- Every list page shows its live query string under the toolbar. Parameters that just changed are briefly highlighted, and **Copy link** copies the exact URL, so you can see that each search, filter, sort, view, and page change is a URL change.
+
+## Localization
+
+The app is available in English and Turkish through [next-intl](https://next-intl.dev). Every route has a locale prefix (`/en/...`, `/tr/...`). Unprefixed URLs redirect to a locale, and the language toggle in the navigation switches between them.
+
+- Locales and routing live in `src/i18n/routing.ts`; `src/proxy.ts` handles locale detection and redirects.
+- Messages are split per feature under `messages/<locale>/` and loaded in `src/i18n/request.ts`.
+- Filter and sort *values* in the URL are locale-independent; only their display labels are translated, so a shared link works in either language.
+
+## Mock API
+
+Each example also has a JSON Route Handler that calls the same query service as its page and accepts the same query parameters, including `demoState`:
+
+```bash
+curl "http://localhost:3000/api/components?search=button&sort=name"
+```
+
+Endpoints: `/api/components`, `/api/issues`, `/api/deployments`, and `/api/packages`. Issues also has `POST /api/issues/bulk`, which accepts `{ "ids": [...], "status": "..." }` and returns a mock response without saving anything.
 
 ## Adding a list page
 
@@ -70,7 +90,12 @@ A new example is a new feature folder plus a route; the shared core doesn't chan
 3. **Compose the toolbar.** Build a Client Component from `SearchField`, `SingleSelectFilter` / `MultiSelectFilter` (wrapped in `FilterGroup`), `SortMenu`, and `ViewSwitcher`, wired through `useListQueryState(config)`.
 4. **Render results.** Use `buildFilterLinks` with `ActiveFilters`, `ResultsView` with your own row and card renderers, and `ListEmptyState` for empty results. Add `buildTabLinks` with `ListTabs` if a single-value filter reads better as tabs.
 5. **Add the route.** In `src/app/[locale]/examples/<name>/`, `page.tsx` parses the URL, calls the query service, redirects when the served page differs from the requested one, and renders `ListPageShell` with `PaginationControls`. `loading.tsx` uses `ListSkeleton`, and `error.tsx` uses `ListErrorState` with `useDemoErrorRecovery`. Optionally add `src/app/api/<name>/route.ts`, calling the same query service.
-6. **Register it.** Add English and Turkish messages under `messages/`, load them in `src/i18n/request.ts`, and add the route to `src/config/navigation.ts`, which also feeds the sitemap.
+6. **Register it.** For both `en` and `tr`:
+   - add a `messages/<locale>/<name>Example.json` file and import it in `src/i18n/request.ts`, which loads each namespace explicitly;
+   - add the page's title, description, and eyebrow to `metadata.json` (pages read them from there);
+   - add the nav label to `nav.json`.
+
+   Then add an icon to `src/components/icons/nav-icons.tsx` and the route to `src/config/navigation.ts`, which also feeds the sitemap.
 
 The [Components example](src/features/components-example/) is the smallest complete reference, and [Templates](https://reusable-list-page-architecture.vercel.app/reference/templates) shows the same layers visually.
 
@@ -99,8 +124,9 @@ This isn't a claim of formal WCAG certification — see [`/reference/building-bl
 
 ## Technology
 
-- [Next.js](https://nextjs.org) App Router
-- [React](https://react.dev) 19
+- [Next.js](https://nextjs.org) 16 App Router
+- [React](https://react.dev) 19 with the [React Compiler](https://react.dev/learn/react-compiler)
+- [next-intl](https://next-intl.dev) for English and Turkish localization
 - [TypeScript](https://www.typescriptlang.org)
 - [Tailwind CSS v4](https://tailwindcss.com)
 - [shadcn/ui](https://ui.shadcn.com) on [Base UI](https://base-ui.com) primitives
@@ -112,29 +138,38 @@ This isn't a claim of formal WCAG certification — see [`/reference/building-bl
 ## Project structure
 
 ```
+messages/
+  en/, tr/                      Translations, one file per feature namespace
 src/
-  app/                    Routes, Route Handlers, and file-based metadata
-  components/             Shared layout shell and owned shadcn/ui primitives
+  app/                          Routes (under [locale]/), Route Handlers, and file-based metadata
+  components/                   Shared layout shell, icons, and owned shadcn/ui primitives
+  config/                       Navigation config (also feeds the sitemap)
   features/
-    list-page/            Shared, reusable list-page core
-    components-example/    Components vertical slice
-    issues-example/        Issues vertical slice (status tabs, selection, bulk actions)
-    deployments-example/   Deployments vertical slice
-    packages-example/      Packages vertical slice
-    reference-ui/          Shared building blocks for the reference pages
-  lib/                    Site config, metadata helpers, fonts, utilities
+    list-page/                  Shared, reusable list-page core
+    components-example/         Components vertical slice
+    issues-example/             Issues vertical slice (status tabs, selection, bulk actions)
+    deployments-example/        Deployments vertical slice
+    packages-example/           Packages vertical slice
+    overview/                   Overview page sections
+    architecture-reference/     Architecture reference page
+    building-blocks-reference/  Building Blocks reference page and block catalog
+    templates-reference/        Templates reference page
+    reference-ui/               Shared building blocks for the reference pages
+  i18n/                         Locale routing, navigation helpers, and message loading
+  lib/                          Site config, metadata helpers, fonts, utilities
+  proxy.ts                      next-intl locale detection and redirects
 ```
 
 ## Local development
 
-This project uses Yarn.
+Requires Node.js 22.18 or later (the test runner relies on Node's built-in TypeScript support) and Yarn 1.
 
 ```bash
 yarn install
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). No database, authentication, or external service is required — each page queries its feature-owned mock dataset through the same query service described above.
+Open [http://localhost:3000](http://localhost:3000), which redirects to a locale (`/en` by default). No database, authentication, or external service is required — each page queries its feature-owned mock dataset through the same query service described above.
 
 Quality checks:
 
