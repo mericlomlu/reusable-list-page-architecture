@@ -39,6 +39,8 @@
     "eyebrow": "Referans / Yapı Taşları"
   },
   "ogImage": {
-    "headline": "Tek bir liste sayfası sistemi. Dört farklı kullanım alanı."
+    "headline": "Tek bir liste sayfası sistemi. Dört farklı kullanım alanı.",
+    "copyLink": "Bağlantıyı kopyala",
+    "tagline": "URL, tek doğruluk kaynağıdır."
   }
 }

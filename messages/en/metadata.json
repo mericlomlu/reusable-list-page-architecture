@@ -39,6 +39,8 @@
     "eyebrow": "Reference / Building Blocks"
   },
   "ogImage": {
-    "headline": "One list-page system. Four distinct product surfaces."
+    "headline": "One list-page system. Four distinct product surfaces.",
+    "copyLink": "Copy link",
+    "tagline": "The URL is the source of truth."
   }
 }
