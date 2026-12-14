@@ -10,6 +10,12 @@ export interface FilterOption {
   readonly label: string;
 }
 
+export interface ActiveFilterPill {
+  readonly key: string;
+  readonly label: string;
+  readonly href: string;
+}
+
 export type FilterValues<TFilterKey extends string> = Readonly<
   Record<TFilterKey, readonly string[]>
 >;

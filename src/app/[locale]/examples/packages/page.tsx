@@ -5,7 +5,7 @@ import { parseDemoState } from "@/features/list-page/demo-state";
 import { ListPageShell } from "@/features/list-page/list-page-shell";
 import { PaginationControls } from "@/features/list-page/pagination-controls";
 import {
-  buildListQueryString,
+  buildListHref,
   parseListQuery,
   toSearchParams,
 } from "@/features/list-page/query-state";
@@ -51,10 +51,11 @@ export default async function PackagesPage(
   const { records, total, page } = await queryPackages(query, demoState);
 
   const buildHref = (targetPage: number) =>
-    `/examples/packages${buildListQueryString(
+    buildListHref(
+      "/examples/packages",
       { ...query, page: targetPage },
       PACKAGE_LIST_QUERY_CONFIG,
-    )}`;
+    );
 
   if (page !== query.page) {
     redirect(buildHref(page));

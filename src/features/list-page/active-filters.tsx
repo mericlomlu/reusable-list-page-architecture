@@ -1,12 +1,7 @@
 import { useTranslations } from "next-intl";
 import { CloseIcon } from "@/components/icons/nav-icons";
+import type { ActiveFilterPill } from "@/features/list-page/types";
 import { Link } from "@/i18n/navigation";
-
-export interface ActiveFilterPill {
-  readonly key: string;
-  readonly label: string;
-  readonly href: string;
-}
 
 interface ActiveFiltersProps {
   pills: readonly ActiveFilterPill[];

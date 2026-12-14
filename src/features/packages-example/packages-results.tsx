@@ -1,21 +1,11 @@
 import { useTranslations } from "next-intl";
 import { buttonVariants } from "@/components/ui/button";
-import {
-  type ActiveFilterPill,
-  ActiveFilters,
-} from "@/features/list-page/active-filters";
+import { ActiveFilters } from "@/features/list-page/active-filters";
+import { buildFilterLinks } from "@/features/list-page/filter-links";
 import { ListEmptyState } from "@/features/list-page/list-states";
-import {
-  buildListQueryString,
-  emptyFilterValues,
-} from "@/features/list-page/query-state";
 import { ResultsView } from "@/features/list-page/results-view";
 import type { ParsedListQuery } from "@/features/list-page/types";
-import {
-  DEPENDENCY_TYPE_VALUES,
-  PACKAGE_LIST_QUERY_CONFIG,
-  UPDATE_STATUS_VALUES,
-} from "@/features/packages-example/config";
+import { PACKAGE_LIST_QUERY_CONFIG } from "@/features/packages-example/config";
 import { PackageGridCard } from "@/features/packages-example/package-grid-card";
 import { PackageListRow } from "@/features/packages-example/package-list-row";
 import type {
@@ -28,11 +18,6 @@ import { cn } from "@/lib/utils";
 
 const PACKAGES_PATH = "/examples/packages";
 
-const FILTER_VALUES: Record<PackageFilterKey, readonly string[]> = {
-  dependencyType: DEPENDENCY_TYPE_VALUES,
-  updateStatus: UPDATE_STATUS_VALUES,
-};
-
 interface PackagesResultsProps {
   records: readonly PackageRecord[];
   query: ParsedListQuery<PackageSortKey, PackageFilterKey>;
@@ -40,46 +25,13 @@ interface PackagesResultsProps {
 
 export function PackagesResults({ records, query }: PackagesResultsProps) {
   const t = useTranslations("packagesExample");
-  const pills: ActiveFilterPill[] = [];
-  for (const key of PACKAGE_LIST_QUERY_CONFIG.filterKeys) {
-    for (const value of query.filters[key]) {
-      const label = FILTER_VALUES[key].includes(value)
-        ? t(`filters.${key}.${value}`)
-        : value;
-      const nextFilters = {
-        ...query.filters,
-        [key]: query.filters[key].filter((entry) => entry !== value),
-      };
-      pills.push({
-        key: `${key}:${value}`,
-        label,
-        href: `${PACKAGES_PATH}${buildListQueryString(
-          { ...query, filters: nextFilters, page: 1 },
-          PACKAGE_LIST_QUERY_CONFIG,
-        )}`,
-      });
-    }
-  }
-
-  const hasActiveFilters = pills.length > 0;
-  const isFiltered = hasActiveFilters || query.search.length > 0;
-  const resetAllHref = `${PACKAGES_PATH}${buildListQueryString(
-    {
-      ...query,
-      search: "",
-      filters: emptyFilterValues(PACKAGE_LIST_QUERY_CONFIG.filterKeys),
-      page: 1,
-    },
-    PACKAGE_LIST_QUERY_CONFIG,
-  )}`;
-  const clearFiltersHref = `${PACKAGES_PATH}${buildListQueryString(
-    {
-      ...query,
-      filters: emptyFilterValues(PACKAGE_LIST_QUERY_CONFIG.filterKeys),
-      page: 1,
-    },
-    PACKAGE_LIST_QUERY_CONFIG,
-  )}`;
+  const { pills, clearFiltersHref, resetAllHref, isFiltered } =
+    buildFilterLinks({
+      path: PACKAGES_PATH,
+      query,
+      config: PACKAGE_LIST_QUERY_CONFIG,
+      resolveLabel: (key, value) => t(`filters.${key}.${value}`),
+    });
 
   return (
     <>

@@ -1,11 +1,6 @@
 import { useTranslations } from "next-intl";
 import { buttonVariants } from "@/components/ui/button";
-import {
-  DATE_RANGE_VALUES,
-  DEPLOYMENT_LIST_QUERY_CONFIG,
-  ENVIRONMENT_VALUES,
-  STATUS_VALUES,
-} from "@/features/deployments-example/config";
+import { DEPLOYMENT_LIST_QUERY_CONFIG } from "@/features/deployments-example/config";
 import { DeploymentGridCard } from "@/features/deployments-example/deployment-grid-card";
 import { DeploymentListRow } from "@/features/deployments-example/deployment-list-row";
 import type {
@@ -13,30 +8,15 @@ import type {
   DeploymentRecord,
   DeploymentSortKey,
 } from "@/features/deployments-example/types";
-import {
-  type ActiveFilterPill,
-  ActiveFilters,
-} from "@/features/list-page/active-filters";
+import { ActiveFilters } from "@/features/list-page/active-filters";
+import { buildFilterLinks } from "@/features/list-page/filter-links";
 import { ListEmptyState } from "@/features/list-page/list-states";
-import {
-  buildListQueryString,
-  emptyFilterValues,
-} from "@/features/list-page/query-state";
 import { ResultsView } from "@/features/list-page/results-view";
 import type { ParsedListQuery } from "@/features/list-page/types";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 const DEPLOYMENTS_PATH = "/examples/deployments";
-
-const TRANSLATABLE_FILTER_VALUES: Record<
-  Exclude<DeploymentFilterKey, "branch">,
-  readonly string[]
-> = {
-  status: STATUS_VALUES,
-  environment: ENVIRONMENT_VALUES,
-  dateRange: DATE_RANGE_VALUES,
-};
 
 interface DeploymentsResultsProps {
   records: readonly DeploymentRecord[];
@@ -50,50 +30,17 @@ export function DeploymentsResults({
   const t = useTranslations("deploymentsExample");
 
   function resolveFilterLabel(key: DeploymentFilterKey, value: string): string {
-    if (key === "branch") return value;
-    return TRANSLATABLE_FILTER_VALUES[key].includes(value)
-      ? t(`filters.${key}.${value}`)
-      : value;
+    // Branch names are technical identifiers, shown untranslated.
+    return key === "branch" ? value : t(`filters.${key}.${value}`);
   }
 
-  const pills: ActiveFilterPill[] = [];
-  for (const key of DEPLOYMENT_LIST_QUERY_CONFIG.filterKeys) {
-    for (const value of query.filters[key]) {
-      const label = resolveFilterLabel(key, value);
-      const nextFilters = {
-        ...query.filters,
-        [key]: query.filters[key].filter((entry) => entry !== value),
-      };
-      pills.push({
-        key: `${key}:${value}`,
-        label,
-        href: `${DEPLOYMENTS_PATH}${buildListQueryString(
-          { ...query, filters: nextFilters, page: 1 },
-          DEPLOYMENT_LIST_QUERY_CONFIG,
-        )}`,
-      });
-    }
-  }
-
-  const hasActiveFilters = pills.length > 0;
-  const isFiltered = hasActiveFilters || query.search.length > 0;
-  const resetAllHref = `${DEPLOYMENTS_PATH}${buildListQueryString(
-    {
-      ...query,
-      search: "",
-      filters: emptyFilterValues(DEPLOYMENT_LIST_QUERY_CONFIG.filterKeys),
-      page: 1,
-    },
-    DEPLOYMENT_LIST_QUERY_CONFIG,
-  )}`;
-  const clearFiltersHref = `${DEPLOYMENTS_PATH}${buildListQueryString(
-    {
-      ...query,
-      filters: emptyFilterValues(DEPLOYMENT_LIST_QUERY_CONFIG.filterKeys),
-      page: 1,
-    },
-    DEPLOYMENT_LIST_QUERY_CONFIG,
-  )}`;
+  const { pills, clearFiltersHref, resetAllHref, isFiltered } =
+    buildFilterLinks({
+      path: DEPLOYMENTS_PATH,
+      query,
+      config: DEPLOYMENT_LIST_QUERY_CONFIG,
+      resolveLabel: resolveFilterLabel,
+    });
 
   return (
     <>

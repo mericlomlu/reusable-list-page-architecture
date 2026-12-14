@@ -9,14 +9,10 @@ import {
   type DemoState,
   simulateLatency,
 } from "@/features/list-page/demo-state";
+import { type PaginatedResult, paginate } from "@/features/list-page/paginate";
 import type { ParsedListQuery } from "@/features/list-page/types";
 
-export interface ComponentsQueryResult {
-  readonly records: readonly ComponentRecord[];
-  readonly total: number;
-  /** The page actually served, clamped to the last valid page. */
-  readonly page: number;
-}
+export type ComponentsQueryResult = PaginatedResult<ComponentRecord>;
 
 const BASE_LATENCY_MS = 250;
 const LOADING_DEMO_LATENCY_MS = 1600;
@@ -68,19 +64,7 @@ export async function queryComponents(
 
   const sorted = sortComponents(filtered, query.sort);
 
-  const pageCount = Math.max(
-    1,
-    Math.ceil(sorted.length / COMPONENT_LIST_QUERY_CONFIG.pageSize),
-  );
-  const page = Math.min(query.page, pageCount);
-
-  const start = (page - 1) * COMPONENT_LIST_QUERY_CONFIG.pageSize;
-  const pageRecords = sorted.slice(
-    start,
-    start + COMPONENT_LIST_QUERY_CONFIG.pageSize,
-  );
-
-  return { records: pageRecords, total: sorted.length, page };
+  return paginate(sorted, query.page, COMPONENT_LIST_QUERY_CONFIG.pageSize);
 }
 
 function sortComponents(
