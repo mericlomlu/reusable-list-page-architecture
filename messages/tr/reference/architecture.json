@@ -1,0 +1,54 @@
+{
+  "intro": "Bir liste isteğinin URL'den sunucuda işlenen sonuçlara nasıl aktığı, ortak çekirdeğin nerede bittiği ve sayfa ile API'nin neden aynı satırları döndürdüğü.",
+  "ownership": {
+    "legendLabel": "Gösterim",
+    "shared": "Ortak çekirdek",
+    "page": "Sayfaya özgü"
+  },
+  "primaryFlow": {
+    "eyebrow": "01 / İstekten görüntüye",
+    "heading": "Ana akış",
+    "resultsSample": "{total} sonuçtan {shown} · sayfa {page}",
+    "nodes": {
+      "url": {
+        "title": "URL",
+        "description": "Liste durumunun tek kaynağı. Her kontrol buraya yazar."
+      },
+      "parser": {
+        "title": "Ayrıştırıcı",
+        "description": "Sayfa yapılandırmasına göre doğrular; bilinmeyen değerler varsayılana döner."
+      },
+      "queryService": {
+        "title": "Sorgu servisi",
+        "description": "Sayfaya özgü. Aynı fonksiyon hem sayfaya hem API'ye hizmet eder."
+      },
+      "results": {
+        "title": "Sunucuda işlenen sonuçlar",
+        "description": "Sayfanın satırları veya kartları etrafında ortak iskelet ve sayfalama; seçimi view= yapar."
+      }
+    }
+  },
+  "apiParity": {
+    "eyebrow": "02 / API eşliği",
+    "heading": "Sayfa ve API aynı satırları döndürür",
+    "description": "İki giriş noktası da aynı sorgu dizesini ayrıştırır ve aynı sayfaya özgü servisi çağırır.",
+    "page": {
+      "kind": "Server Component",
+      "title": "Sayfa isteği"
+    },
+    "api": {
+      "kind": "Route Handler",
+      "title": "API isteği"
+    },
+    "service": {
+      "kind": "Sayfaya özgü",
+      "description": "Tek fonksiyon, iki çağıran. Aynı girdi, aynı satırlar."
+    }
+  },
+  "selectionException": {
+    "eyebrow": "03 / Sınırlar",
+    "heading": "URL'de olmayan",
+    "title": "Tek istisna: seçim",
+    "description": "Satır seçimi URL durumu değil, sayfaya özgü yerel durumdur. Arama, filtreler, sıralama veya sayfa değiştiğinde temizlenir; bu yüzden paylaşılan bir bağlantı başkasının seçimini taşımaz."
+  }
+}

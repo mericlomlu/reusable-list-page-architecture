@@ -1,0 +1,54 @@
+{
+  "intro": "How a list request flows from the URL to server-rendered results, where the shared core ends, and why the page and the API return the same rows.",
+  "ownership": {
+    "legendLabel": "Legend",
+    "shared": "Shared core",
+    "page": "Page-owned"
+  },
+  "primaryFlow": {
+    "eyebrow": "01 / Request to render",
+    "heading": "Primary flow",
+    "resultsSample": "{shown} of {total} · page {page}",
+    "nodes": {
+      "url": {
+        "title": "URL",
+        "description": "The only source of list state. Every control writes here."
+      },
+      "parser": {
+        "title": "Parser",
+        "description": "Validates against the page config; unknown values fall back to defaults."
+      },
+      "queryService": {
+        "title": "Query service",
+        "description": "Page-owned. The same function serves the page and the API."
+      },
+      "results": {
+        "title": "Server-rendered results",
+        "description": "Shared shell and pagination around the page's rows or cards, chosen by view=."
+      }
+    }
+  },
+  "apiParity": {
+    "eyebrow": "02 / API parity",
+    "heading": "The page and the API return the same rows",
+    "description": "Both entry points parse the same query string and call the same page-owned service.",
+    "page": {
+      "kind": "Server Component",
+      "title": "Page request"
+    },
+    "api": {
+      "kind": "Route Handler",
+      "title": "API request"
+    },
+    "service": {
+      "kind": "Page-owned",
+      "description": "One function, two callers. Same input, same rows."
+    }
+  },
+  "selectionException": {
+    "eyebrow": "03 / Boundaries",
+    "heading": "What is not in the URL",
+    "title": "The one exception: selection",
+    "description": "Row selection is page-local state, not URL state. It is cleared when the search, filters, sort or page change, so a shared link never carries someone else's selection."
+  }
+}
