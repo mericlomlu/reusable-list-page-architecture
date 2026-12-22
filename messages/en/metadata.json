@@ -6,21 +6,29 @@
   "componentsPage": {
     "title": "Components",
     "description": "Every UI primitive in the workspace's library, searchable and filterable by category, framework and status.",
+    "seoTitle": "Components List Example",
+    "seoDescription": "A Next.js component catalog demo with URL-driven search, multi-select filters, sorting and list or grid views, built on a reusable list page.",
     "eyebrow": "01 / Examples"
   },
   "issuesPage": {
     "title": "Issues",
     "description": "Track and triage work across the workspace. Select rows to change status on several issues at once.",
+    "seoTitle": "Issues List Example",
+    "seoDescription": "A Next.js issue tracker demo with URL-driven filters, sorting, row selection and bulk actions, built on a reusable list page.",
     "eyebrow": "02 / Examples"
   },
   "deploymentsPage": {
     "title": "Deployments",
     "description": "Every build across environments, with status shown as icon and label — never color alone.",
+    "seoTitle": "Deployments List Example",
+    "seoDescription": "A Next.js deployment history demo with URL-driven status, environment, branch and date range filters, built on a reusable list page.",
     "eyebrow": "03 / Examples"
   },
   "packagesPage": {
     "title": "Packages",
     "description": "Dependencies tracked across the workspace, with update status surfaced before it becomes a problem.",
+    "seoTitle": "Packages List Example",
+    "seoDescription": "A Next.js dependency inventory demo with URL-driven filters, version sorting and update status, built on a reusable list page.",
     "eyebrow": "04 / Examples"
   },
   "architecturePage": {
