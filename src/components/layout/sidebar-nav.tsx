@@ -12,6 +12,7 @@ interface SidebarNavProps {
   onNavigate?: () => void;
 }
 
+// Below lg this nav only appears in the touch drawer, so rows are 44px there.
 export function SidebarNav({ onNavigate }: SidebarNavProps) {
   const pathname = usePathname();
   const t = useTranslations("nav");
@@ -42,7 +43,7 @@ export function SidebarNav({ onNavigate }: SidebarNavProps) {
                     aria-current={active ? "page" : undefined}
                     onClick={onNavigate}
                     className={cn(
-                      "flex min-h-8 items-center gap-2 rounded-sm px-2 text-label text-sidebar-foreground transition-colors duration-120 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sidebar-ring",
+                      "flex min-h-11 items-center gap-2 rounded-sm px-2 text-label text-sidebar-foreground transition-colors duration-120 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sidebar-ring lg:min-h-8",
                       active &&
                         "bg-sidebar-accent text-sidebar-accent-foreground hover:bg-sidebar-accent",
                     )}
@@ -77,17 +78,12 @@ export function SidebarNav({ onNavigate }: SidebarNavProps) {
 }
 
 /**
- * Sidebar foot: ThemeToggle and LocaleToggle share one row and fill it.
+ * Desktop sidebar foot: ThemeToggle and LocaleToggle share one row and fill it.
  * Theme takes three parts and locale two, so all five segments match.
  */
-export function SidebarFoot({ className }: { className?: string }) {
+export function SidebarFoot() {
   return (
-    <div
-      className={cn(
-        "flex shrink-0 items-center gap-2 border-t border-sidebar-border pt-3",
-        className,
-      )}
-    >
+    <div className="flex shrink-0 items-center gap-2 border-t border-sidebar-border pt-3">
       <ThemeToggle className="min-w-0 flex-[3_1_0]" />
       <Suspense fallback={<div className="min-w-0 flex-[2_1_0]" />}>
         <LocaleToggle className="min-w-0 flex-[2_1_0]" />
