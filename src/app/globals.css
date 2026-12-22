@@ -36,6 +36,8 @@
   --query-value: #a9bdff;
   --query-muted: #8b96a7;
   --query-changed: #2b468f;
+  /* Dims the page behind a sheet, so it stays dark in both themes. */
+  --scrim: rgba(14, 22, 34, 0.45);
   --elevation-popover:
     0 1px 0 rgba(14, 22, 34, 0.04), 0 8px 24px -8px rgba(14, 22, 34, 0.18);
   --elevation-sheet: 0 -8px 32px -12px rgba(14, 22, 34, 0.24);
@@ -77,6 +79,7 @@
   --query-value: #a9bdff;
   --query-muted: #8b96a7;
   --query-changed: #2b468f;
+  --scrim: rgba(0, 0, 0, 0.6);
   --elevation-popover:
     0 0 0 1px rgba(0, 0, 0, 0.4), 0 12px 28px -8px rgba(0, 0, 0, 0.6);
   --elevation-sheet: 0 -8px 32px -12px rgba(0, 0, 0, 0.7);
@@ -114,6 +117,7 @@
   --color-query-value: var(--query-value);
   --color-query-muted: var(--query-muted);
   --color-query-changed: var(--query-changed);
+  --color-scrim: var(--scrim);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
