@@ -6,21 +6,29 @@
   "componentsPage": {
     "title": "Bileşenler",
     "description": "Çalışma alanındaki UI bileşenleri; kategori, framework ve duruma göre aranabilir ve filtrelenebilir.",
+    "seoTitle": "Bileşenler Listesi Örneği",
+    "seoDescription": "URL tabanlı arama, çoklu seçim filtreleri, sıralama, liste ve grid görünümleri içeren, yeniden kullanılabilir liste sayfası üzerine kurulu bir Next.js demosu.",
     "eyebrow": "01 / Örnekler"
   },
   "issuesPage": {
     "title": "Sorunlar",
     "description": "Çalışma alanındaki işleri takip edin ve önceliklendirin. Birden fazla sorunun durumunu aynı anda değiştirmek için satırları seçin.",
+    "seoTitle": "Sorunlar Listesi Örneği",
+    "seoDescription": "URL tabanlı filtreler, sıralama, satır seçimi ve toplu işlemler içeren, yeniden kullanılabilir liste sayfası üzerine kurulu bir Next.js demosu.",
     "eyebrow": "02 / Örnekler"
   },
   "deploymentsPage": {
     "title": "Dağıtımlar",
     "description": "Farklı ortamlardaki build'leri inceleyin; durum bilgileri yalnızca renkle değil, simge ve etiketlerle de gösterilir.",
+    "seoTitle": "Dağıtımlar Listesi Örneği",
+    "seoDescription": "URL tabanlı durum, ortam, branch ve tarih aralığı filtreleri içeren, yeniden kullanılabilir liste sayfası üzerine kurulu bir Next.js demosu.",
     "eyebrow": "03 / Örnekler"
   },
   "packagesPage": {
     "title": "Paketler",
     "description": "Çalışma alanında kullanılan bağımlılıkları ve güncelleme durumlarını tek yerde takip edin.",
+    "seoTitle": "Paketler Listesi Örneği",
+    "seoDescription": "URL tabanlı filtreler, sürüme göre sıralama ve güncelleme durumu içeren, yeniden kullanılabilir liste sayfası üzerine kurulu bir Next.js demosu.",
     "eyebrow": "04 / Örnekler"
   },
   "architecturePage": {

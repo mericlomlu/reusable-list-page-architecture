@@ -14,7 +14,7 @@ const OPEN_GRAPH_LOCALE: Record<string, string> = {
 };
 
 interface RouteMetadataInput {
-  /** Route title, e.g. "Components" — the root layout's title template adds the site name suffix. */
+  /** Route title, e.g. "Components List Example" — the root layout's title template adds the site name suffix. */
   title: string;
   description: string;
   /** Site-relative canonical path, e.g. "/examples/components". */

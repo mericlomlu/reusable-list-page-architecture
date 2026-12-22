@@ -25,8 +25,8 @@ export async function generateMetadata(
   const { locale } = await props.params;
   const t = await getTranslations({ locale, namespace: "metadata" });
   return buildRouteMetadata({
-    title: t("packagesPage.title"),
-    description: t("packagesPage.description"),
+    title: t("packagesPage.seoTitle"),
+    description: t("packagesPage.seoDescription"),
     path: "/examples/packages",
     locale,
     socialImageAlt: t("site.socialImageAlt"),
