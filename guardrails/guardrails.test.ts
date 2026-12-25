@@ -2,8 +2,12 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { lintFixtures } from "./biome-sandbox.ts";
 import { hexColorViolations, viewportViolations } from "./design-tokens.ts";
+import { environmentViolations } from "./environment.ts";
 import { messageParityViolations } from "./messages.ts";
-import { reExportViolations } from "./module-boundaries.ts";
+import {
+  moduleBoundaryViolations,
+  reExportViolations,
+} from "./module-boundaries.ts";
 import {
   filesBelow,
   gitVisibleFiles,
@@ -203,6 +207,307 @@ describe("ARCH-03 barrels and re-exports", () => {
       "const a = 1; export default a;",
       '// export * from "./config"',
       "const a = 'export * from \"./config\"';",
+    ]);
+  });
+});
+
+describe("ARCH-03 and ARCH-04 module references", () => {
+  const issues = "src/features/issues-example/x.ts";
+  const service = "src/features/issues-example/query-service.ts";
+  // A placeholder for the fixtures' own templates, not for these.
+  const hole = "$" + "{name}";
+  const forms: ((specifier: string) => string)[] = [
+    (from) => `import { a } from ${from};`,
+    (from) => `import type { A } from ${from};`,
+    (from) => `import ${from};`,
+    (from) => `export { a } from ${from};`,
+    (from) => `export * from ${from};`,
+    (from) => `import a = require(${from});`,
+    (from) => `type A = typeof import(${from});`,
+    (from) => `type A = import(${from}).A;`,
+    (from) => `const a = import(${from});`,
+    (from) => `const a = import((${from} as string));`,
+    (from) => `const a = require(${from});`,
+    (from) => `const a = (require as Load)?.(${from});`,
+    (from) => `const a = globalThis.require(${from});`,
+    (from) => `const a = globalThis["require"](${from});`,
+    (from) => `const a = module.require(${from});`,
+  ];
+  const inEveryForm = (specifier: string): string[] =>
+    forms.map((form) => form(JSON.stringify(specifier)));
+
+  test("the repository complies", () => {
+    assert.deepEqual(moduleBoundaryViolations(SOURCE_FILES), []);
+  });
+
+  test("rejects a forbidden target in every form and spelling", () => {
+    for (const specifier of [
+      "@/features/packages-example/config",
+      "../packages-example/config",
+      "..\\packages-example\\config",
+      "@\\features\\packages-example\\config",
+      "@/features/list-page/../packages-example/config",
+      "./../../features/packages-example",
+      "@/lib/server/backend-client",
+      "../../lib/server/backend-client.ts",
+      "@/lib/../lib/server/backend-client/http",
+    ]) {
+      assertRejects(moduleBoundaryViolations, issues, inEveryForm(specifier));
+    }
+    assertRejects(moduleBoundaryViolations, issues, [
+      "const a = import(`../packages-example/config`);",
+      "const a = require(`../packages-example/config`);",
+    ]);
+  });
+
+  // [importer, specifier, allowed]
+  const targets: [string, string, boolean][] = [
+    ...["components", "issues", "deployments", "packages"].flatMap(
+      (domain, index, all): [string, string, boolean][] => {
+        const folder = `src/features/${domain}-example`;
+        const other = all[(index + 1) % all.length];
+        return [
+          [`${folder}/query-service.ts`, "@/lib/server/backend-client", true],
+          [
+            `${folder}/query-service.ts`,
+            "../../lib/server/backend-client.ts",
+            true,
+          ],
+          [`${folder}/query-service.ts`, `../${other}-example/config`, false],
+          [
+            `${folder}/a/query-service.ts`,
+            "@/lib/server/backend-client",
+            false,
+          ],
+          [`${folder}/x.ts`, "@/lib/server/backend-client", false],
+          [`${folder}/x.ts`, `../${other}-example/config`, false],
+          [`${folder}/x.ts`, "@/features/overview/hero", false],
+          [`${folder}/x.ts`, "../templates-reference/layer-previews", false],
+          [`${folder}/x.ts`, "@/features/reference-ui/code-figure", false],
+          [`${folder}/x.ts`, "@/features/list-page/paginate", true],
+          [`${folder}/x.ts`, `../${domain}-example/config`, true],
+        ];
+      },
+    ),
+    ...["components/ui", "lib", "config", "i18n"].flatMap(
+      (layer): [string, string, boolean][] => [
+        [`src/${layer}/x.ts`, "@/app/manifest", false],
+        [`src/${layer}/x.ts`, "@/features/list-page/types", false],
+        [`src/${layer}/x.ts`, "@/i18n/routing", true],
+      ],
+    ),
+    ["src/features/list-page/x.ts", "../a-new-feature/x", false],
+    ["src/features/list-page/x.ts", "../overview/hero", false],
+    ["src/features/list-page/x.ts", "..", false],
+    ["src/features/list-page/x.ts", "./types", true],
+    ["src/features/list-page/a/x.ts", "../types", true],
+    ["src/features/list-page/x.ts", "@/lib/utils", true],
+    ["src/features/overview/x.ts", "../issues-example/config", true],
+    ["src/features/overview/x.ts", "@/lib/server/backend-client", false],
+    ["src/app/api/issues/route.ts", "@/lib/server/backend-client", false],
+    ["src/app/x.tsx", "@/features/issues-example/query-service", true],
+    ["src/lib/x.ts", "@/lib/server/backend-clients", true],
+    ["src/lib/x.ts", "some-package/features/overview", true],
+    ["src/lib/x.ts", "next/server", true],
+  ];
+
+  test("applies each layer's rule to the resolved target", () => {
+    for (const [importer, specifier, allowed] of targets) {
+      const found = moduleBoundaryViolations([
+        file(importer, `require(${JSON.stringify(specifier)});`),
+      ]);
+      assert.equal(found.length, allowed ? 0 : 1, `${importer} ${specifier}`);
+    }
+    assertAccepts(
+      moduleBoundaryViolations,
+      service,
+      inEveryForm("@/lib/server/backend-client").filter(
+        (content) => !content.includes("module.require"),
+      ),
+    );
+  });
+
+  test("rejects loaders and targets that cannot be traced", () => {
+    assertRejects(moduleBoundaryViolations, issues, [
+      "require(name);",
+      'require("@/features/" + name);',
+      `require(\`../../messages/${hole}\`);`,
+      "const load = require;",
+      'require.resolve("./config");',
+      'require.call(null, "./config");',
+      '(0, require)("./config");',
+      "const a = { require };",
+      "globalThis.require(name);",
+      'import { createRequire } from "node:module"; createRequire(import.meta.url)("./config");',
+      'import * as loader from "module"; loader["createRequire"](import.meta.url);',
+      'const { createRequire } = await import("node:module");',
+      "createRequire(import.meta.url);",
+      "module.createRequire(import.meta.url);",
+      "import(name);",
+      `import(\`@/features/${hole}/config\`);`,
+      `import(\`../${hole}/config\`);`,
+      `import(\`../../../${hole}/config\`);`,
+      `import(\`../../../messages/${hole}/../../src/features/overview/hero\`);`,
+    ]);
+  });
+
+  test("accepts message templates, lookalikes and shadowed names", () => {
+    assertAccepts(moduleBoundaryViolations, "src/i18n/request.ts", [
+      `import(\`../../messages/${hole}/nav.json\`);`,
+    ]);
+    assertAccepts(moduleBoundaryViolations, issues, [
+      '// require("@/features/packages-example/config")',
+      "const a = 'import(\"@/features/packages-example/config\")';",
+      'item.require("@/features/packages-example/config");',
+      "const required = { require: true };",
+      "const f = (module: Step) => module.id;",
+      "const a = item.module;",
+    ]);
+  });
+});
+
+describe("QUAL-05 environment access", () => {
+  const path = "src/lib/x.tsx";
+  const access = "export const a = process.env.A;";
+
+  test("the repository complies", () => {
+    assert.deepEqual(
+      environmentViolations([...SOURCE_FILES, ...filesBelow("guardrails")]),
+      [],
+    );
+  });
+
+  test("rejects every module form of process", () => {
+    for (const name of ["process", "node:process"]) {
+      assertRejects(environmentViolations, path, [
+        `import process from "${name}"; process.env.A;`,
+        `import { env } from "${name}"; env.A;`,
+        `import { cwd } from "${name}";`,
+        `import * as p from "${name}"; p.env.A;`,
+        `import type { env } from "${name}";`,
+        `import p = require("${name}");`,
+        `export { env } from "${name}";`,
+        `export * from "${name}";`,
+        `type A = typeof import("${name}");`,
+        `import("${name}");`,
+        `import(\`${name}\`);`,
+        `require("${name}").env;`,
+        `require(\`${name}\`).env;`,
+        `globalThis.require("${name}").env;`,
+      ]);
+    }
+  });
+
+  test("rejects direct, aliased, destructured and computed access", () => {
+    assertRejects(environmentViolations, path, [
+      access,
+      "process.env?.A;",
+      "process?.env.A;",
+      "(process).env.A;",
+      "(process as any).env.A;",
+      "process!.env.A;",
+      'process["env"].A;',
+      "process[`env`].A;",
+      'process[("env")].A;',
+      'process["e" + "nv"].A;',
+      "process[key];",
+      "\\u0070rocess.env.A;",
+      "const proc = process; proc.env.A;",
+      "let proc; proc = process;",
+      "const { env } = process;",
+      "const { env: e } = process;",
+      'const { ["env"]: e } = process;',
+      "const f = ({ env } = process) => env;",
+      "const a = { process };",
+      "const a = { ...process };",
+      "export { process };",
+      "export default process;",
+      "(0, process).env.A;",
+      "read(process);",
+      'Reflect.get(process, "env");',
+      "import p = process;",
+      'process.getBuiltinModule("node:process").env;',
+      "const a = <p>{process.env.A}</p>;",
+      "const a = `$" + "{process.env.A}`;",
+    ]);
+  });
+
+  test("rejects process reached through a global object", () => {
+    assertRejects(environmentViolations, path, [
+      "globalThis.process.env.A;",
+      "globalThis?.process?.env.A;",
+      'globalThis["process"].env.A;',
+      "globalThis[`process`].env.A;",
+      "(globalThis as any).process.env.A;",
+      "globalThis[key];",
+      "globalThis.globalThis.process.env.A;",
+      "const g = globalThis; g.process.env.A;",
+      "const { process: p } = globalThis;",
+      'Reflect.get(globalThis, "process");',
+      "global.process.env.A;",
+      "self.process.env.A;",
+      "window.process.env.A;",
+    ]);
+  });
+
+  test("a declaration without run-time output hides nothing", () => {
+    assertRejects(environmentViolations, path, [
+      "declare const process: any; process.env.A;",
+      "declare global { var process: any; } process.env.A;",
+      'import type process from "./x"; process.env.A;',
+      "interface process {} process.env.A;",
+      "function f(process: Step) {} process.env.A;",
+    ]);
+  });
+
+  test("covers every other script under src/ and guardrails/", () => {
+    for (const other of [
+      "src/proxy.ts",
+      "src/lib/x.test.ts",
+      "src/lib/x.mjs",
+      "src/lib/server/log.ts",
+      "src/features/overview/site-url.ts",
+      "guardrails/contract/check.ts",
+    ]) {
+      assertRejects(environmentViolations, other, [access]);
+    }
+  });
+
+  test("accepts the environment readers", () => {
+    for (const reader of [
+      "src/lib/site-url.ts",
+      "src/lib/server/env.ts",
+      "guardrails/guardrail-change.ts",
+      "guardrails/guardrails.test.ts",
+    ]) {
+      assertAccepts(environmentViolations, reader, [access]);
+    }
+  });
+
+  test("accepts lookalikes, shadowing locals and harmless members", () => {
+    assertAccepts(environmentViolations, path, [
+      "// process.env.A",
+      'const a = "process.env.A";',
+      "const a = <p>process.env.A</p>;",
+      "item.process.env;",
+      "item?.process;",
+      "const processOrder = 1;",
+      "const a = { process: 1 };",
+      "interface A { process: string }",
+      "const { process: step } = item;",
+      "const f = (process: Step) => process.env;",
+      "const { process } = item; const a = { process };",
+      "function process() {} process();",
+      "const self = item; self.process();",
+      "globalThis.crypto.randomUUID();",
+      "(globalThis as typeof globalThis & { a: number }).a;",
+      "window.matchMedia(query); listen(window);",
+      'import { spawn } from "node:child_process";',
+      "process.cwd();",
+    ]);
+    assertAccepts(environmentViolations, "guardrails/x.ts", [
+      'process.stdout.write("a"); process.stderr.write("b");',
+      "process.exitCode = 1; run(process.cwd(), process.argv, process.execPath);",
     ]);
   });
 });

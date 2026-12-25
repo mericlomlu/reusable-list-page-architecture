@@ -52,5 +52,8 @@ export function gitVisibleFiles(): RepositoryFile[] {
         throwIfNoEntry: false,
       })?.isFile(),
     )
-    .map((file) => ({ path: file, content: readRepositoryFile(file) }));
+    .map((file) => ({
+      path: toPosixPath(file),
+      content: readRepositoryFile(file),
+    }));
 }

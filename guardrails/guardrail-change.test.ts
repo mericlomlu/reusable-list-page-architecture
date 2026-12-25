@@ -30,6 +30,7 @@ describe("GATE-04 protected paths", () => {
       "package.json",
       "yarn.lock",
       ".nvmrc",
+      ".gitattributes",
     ]) {
       for (const status of ["A", "M", "D", "T"]) {
         assert.deepEqual(protectedChanges(`${status}\0${file}\0`), [

@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 
 /** Any change to these counts, additions included. */
 const PROTECTED_PATH =
-  /^(?:(?:\.github|guardrails|contract)\/|(?:biome\.json|tsconfig\.json|next\.config\.ts|playwright\.config\.ts|package\.json|yarn\.lock|\.nvmrc)$)/;
+  /^(?:(?:\.github|guardrails|contract)\/|(?:biome\.json|tsconfig\.json|next\.config\.ts|playwright\.config\.ts|package\.json|yarn\.lock|\.nvmrc|\.gitattributes)$)/;
 /** New tests are welcome; changing, renaming or deleting one counts. */
 const EXISTING_TEST = /^(?:src\/.*\.test\.ts$|e2e\/)/;
 const EMPTY_ANSWERS: ReadonlySet<string> = new Set([
