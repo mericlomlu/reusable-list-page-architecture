@@ -1,0 +1,1289 @@
+{
+  "domain": "components",
+  "sourceCommit": "deb9724ae99332fef1cc8e32fa9ad3daac410de8",
+  "records": [
+    {
+      "id": "command-palette",
+      "name": "Command Palette",
+      "description": "Keyboard-first action launcher with fuzzy match and recent commands.",
+      "category": "overlays",
+      "framework": "react",
+      "status": "stable",
+      "updatedAt": "2026-08-28"
+    },
+    {
+      "id": "toast-stack",
+      "name": "Toast Stack",
+      "description": "Queued, auto-dismissing notifications with a pause-on-hover affordance.",
+      "category": "feedback",
+      "framework": "react",
+      "status": "stable",
+      "updatedAt": "2026-08-25"
+    },
+    {
+      "id": "modal-dialog",
+      "name": "Modal Dialog",
+      "description": "Focus-trapped dialog with Escape-to-close and scroll locking.",
+      "category": "overlays",
+      "framework": "react",
+      "status": "stable",
+      "updatedAt": "2026-08-21"
+    },
+    {
+      "id": "breadcrumb-trail",
+      "name": "Breadcrumb Trail",
+      "description": "Truncating breadcrumb path with an overflow menu for deep routes.",
+      "category": "navigation",
+      "framework": "react",
+      "status": "stable",
+      "updatedAt": "2026-08-27"
+    },
+    {
+      "id": "tab-group",
+      "name": "Tab Group",
+      "description": "Roving-tabindex tab list with automatic and manual activation modes.",
+      "category": "navigation",
+      "framework": "vue",
+      "status": "beta",
+      "updatedAt": "2026-08-20"
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "description": "Hover and focus tooltip with configurable delay and collision avoidance.",
+      "category": "overlays",
+      "framework": "react",
+      "status": "stable",
+      "updatedAt": "2026-08-14"
+    },
+    {
+      "id": "avatar-stack",
+      "name": "Avatar Stack",
+      "description": "Overlapping avatar group with an overflow count badge.",
+      "category": "data-display",
+      "framework": "react",
+      "status": "beta",
+      "updatedAt": "2026-08-23"
+    },
+    {
+      "id": "progress-ring",
+      "name": "Progress Ring",
+      "description": "Circular progress indicator with determinate and indeterminate modes.",
+      "category": "feedback",
+      "framework": "svelte",
+      "status": "beta",
+      "updatedAt": "2026-08-10"
+    },
+    {
+      "id": "skeleton-block",
+      "name": "Skeleton Block",
+      "description": "Shimmering placeholder block that respects reduced-motion preferences.",
+      "category": "feedback",
+      "framework": "react",
+      "status": "stable",
+      "updatedAt": "2026-08-26"
+    },
+    {
+      "id": "date-range-picker",
+      "name": "Date Range Picker",
+      "description": "Two-month calendar picker with keyboard range selection.",
+      "category": "forms",
+      "framework": "react",
+      "status": "beta",
+      "updatedAt": "2026-08-18"
+    },
+    {
+      "id": "combobox",
+      "name": "Combobox",
+      "description": "Filterable, single-select combobox with async option loading.",
+      "category": "forms",
+      "framework": "vue",
+      "status": "stable",
+      "updatedAt": "2026-08-12"
+    },
+    {
+      "id": "range-slider",
+      "name": "Range Slider",
+      "description": "Dual-handle range slider with step snapping and value tooltip.",
+      "category": "forms",
+      "framework": "react",
+      "status": "stable",
+      "updatedAt": "2026-08-05"
+    },
+    {
+      "id": "switch-control",
+      "name": "Switch Control",
+      "description": "Binary toggle switch superseded by the new Checkbox Group variant.",
+      "category": "forms",
+      "framework": "angular",
+      "status": "deprecated",
+      "updatedAt": "2026-07-15"
+    },
+    {
+      "id": "radio-group",
+      "name": "Radio Group",
+      "description": "Accessible radio group with arrow-key roving focus.",
+      "category": "forms",
+      "framework": "react",
+      "status": "stable",
+      "updatedAt": "2026-08-22"
+    },
+    {
+      "id": "checkbox-group",
+      "name": "Checkbox Group",
+      "description": "Composable checkbox group with an indeterminate parent state.",
+      "category": "forms",
+      "framework": "vue",
+      "status": "stable",
+      "updatedAt": "2026-08-16"
+    },
+    {
+      "id": "disclosure-panel",
+      "name": "Disclosure Panel",
+      "description": "Single or multi-open accordion with animated height transitions.",
+      "category": "overlays",
+      "framework": "svelte",
+      "status": "beta",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "split-button",
+      "name": "Split Button",
+      "description": "Primary action button paired with a secondary dropdown menu.",
+      "category": "forms",
+      "framework": "react",
+      "status": "beta",
+      "updatedAt": "2026-08-19"
+    },
+    {
+      "id": "segmented-control",
+      "name": "Segmented Control",
+      "description": "Single-select segmented control for compact view or mode switches.",
+      "category": "navigation",
+      "framework": "react",
+      "status": "stable",
+      "updatedAt": "2026-08-24"
+    },
+    {
+      "id": "rating-input",
+      "name": "Rating Input",
+      "description": "Star rating input replaced by the numeric feedback scale.",
+      "category": "forms",
+      "framework": "vue",
+      "status": "deprecated",
+      "updatedAt": "2026-07-02"
+    },
+    {
+      "id": "file-dropzone",
+      "name": "File Dropzone",
+      "description": "Drag-and-drop upload zone with per-file progress and retry.",
+      "category": "forms",
+      "framework": "react",
+      "status": "beta",
+      "updatedAt": "2026-08-11"
+    },
+    {
+      "id": "color-swatch-picker",
+      "name": "Color Swatch Picker",
+      "description": "Preset swatch picker retired in favor of the token-aware theme picker.",
+      "category": "forms",
+      "framework": "svelte",
+      "status": "deprecated",
+      "updatedAt": "2026-07-20"
+    },
+    {
+      "id": "step-indicator",
+      "name": "Step Indicator",
+      "description": "Linear step indicator for multi-page forms with completed-state markers.",
+      "category": "navigation",
+      "framework": "angular",
+      "status": "stable",
+      "updatedAt": "2026-08-06"
+    },
+    {
+      "id": "timeline-list",
+      "name": "Timeline List",
+      "description": "Vertical timeline for activity history with collapsible entries.",
+      "category": "data-display",
+      "framework": "react",
+      "status": "stable",
+      "updatedAt": "2026-08-17"
+    },
+    {
+      "id": "banner-alert",
+      "name": "Banner Alert",
+      "description": "Page-level banner for announcements with a dismiss affordance.",
+      "category": "feedback",
+      "framework": "react",
+      "status": "stable",
+      "updatedAt": "2026-08-29"
+    },
+    {
+      "id": "context-menu",
+      "name": "Context Menu",
+      "description": "Right-click context menu with nested submenus and keyboard support.",
+      "category": "overlays",
+      "framework": "vue",
+      "status": "beta",
+      "updatedAt": "2026-08-09"
+    },
+    {
+      "id": "resizable-split-view",
+      "name": "Resizable Split View",
+      "description": "Draggable split panes with a minimum-width collapse threshold.",
+      "category": "data-display",
+      "framework": "angular",
+      "status": "beta",
+      "updatedAt": "2026-07-28"
+    },
+    {
+      "id": "virtualized-table",
+      "name": "Virtualized Table",
+      "description": "Windowed table renderer for large datasets with sticky headers.",
+      "category": "data-display",
+      "framework": "react",
+      "status": "stable",
+      "updatedAt": "2026-08-13"
+    },
+    {
+      "id": "multi-select",
+      "name": "Multi Select",
+      "description": "Tag-style multi-select input with keyboard removal and paste support.",
+      "category": "forms",
+      "framework": "svelte",
+      "status": "beta",
+      "updatedAt": "2026-08-04"
+    },
+    {
+      "id": "inline-editor",
+      "name": "Inline Editor",
+      "description": "Click-to-edit inline text field superseded by the form drawer pattern.",
+      "category": "data-display",
+      "framework": "vue",
+      "status": "deprecated",
+      "updatedAt": "2026-07-10"
+    },
+    {
+      "id": "keyboard-shortcut-hint",
+      "name": "Keyboard Shortcut Hint",
+      "description": "Inline key-combo badge that adapts to the detected operating system.",
+      "category": "overlays",
+      "framework": "react",
+      "status": "stable",
+      "updatedAt": "2026-08-30"
+    }
+  ],
+  "cases": [
+    {
+      "id": "sort-updated-page-1",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "keyboard-shortcut-hint",
+        "banner-alert",
+        "command-palette",
+        "breadcrumb-trail",
+        "skeleton-block",
+        "toast-stack",
+        "segmented-control",
+        "avatar-stack"
+      ],
+      "total": 30,
+      "page": 1
+    },
+    {
+      "id": "sort-updated-page-2",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 2
+      },
+      "recordIds": [
+        "radio-group",
+        "modal-dialog",
+        "tab-group",
+        "split-button",
+        "date-range-picker",
+        "timeline-list",
+        "checkbox-group",
+        "tooltip"
+      ],
+      "total": 30,
+      "page": 2
+    },
+    {
+      "id": "sort-updated-page-3",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 3
+      },
+      "recordIds": [
+        "virtualized-table",
+        "combobox",
+        "file-dropzone",
+        "progress-ring",
+        "context-menu",
+        "disclosure-panel",
+        "step-indicator",
+        "range-slider"
+      ],
+      "total": 30,
+      "page": 3
+    },
+    {
+      "id": "sort-updated-page-4",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 4
+      },
+      "recordIds": [
+        "multi-select",
+        "resizable-split-view",
+        "color-swatch-picker",
+        "switch-control",
+        "inline-editor",
+        "rating-input"
+      ],
+      "total": 30,
+      "page": 4
+    },
+    {
+      "id": "sort-name-page-1",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "name",
+        "page": 1
+      },
+      "recordIds": [
+        "avatar-stack",
+        "banner-alert",
+        "breadcrumb-trail",
+        "checkbox-group",
+        "color-swatch-picker",
+        "combobox",
+        "command-palette",
+        "context-menu"
+      ],
+      "total": 30,
+      "page": 1
+    },
+    {
+      "id": "sort-name-page-2",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "name",
+        "page": 2
+      },
+      "recordIds": [
+        "date-range-picker",
+        "disclosure-panel",
+        "file-dropzone",
+        "inline-editor",
+        "keyboard-shortcut-hint",
+        "modal-dialog",
+        "multi-select",
+        "progress-ring"
+      ],
+      "total": 30,
+      "page": 2
+    },
+    {
+      "id": "sort-name-page-3",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "name",
+        "page": 3
+      },
+      "recordIds": [
+        "radio-group",
+        "range-slider",
+        "rating-input",
+        "resizable-split-view",
+        "segmented-control",
+        "skeleton-block",
+        "split-button",
+        "step-indicator"
+      ],
+      "total": 30,
+      "page": 3
+    },
+    {
+      "id": "sort-name-page-4",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "name",
+        "page": 4
+      },
+      "recordIds": [
+        "switch-control",
+        "tab-group",
+        "timeline-list",
+        "toast-stack",
+        "tooltip",
+        "virtualized-table"
+      ],
+      "total": 30,
+      "page": 4
+    },
+    {
+      "id": "sort-status-page-1",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "status",
+        "page": 1
+      },
+      "recordIds": [
+        "avatar-stack",
+        "context-menu",
+        "date-range-picker",
+        "disclosure-panel",
+        "file-dropzone",
+        "multi-select",
+        "progress-ring",
+        "resizable-split-view"
+      ],
+      "total": 30,
+      "page": 1
+    },
+    {
+      "id": "sort-status-page-2",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "status",
+        "page": 2
+      },
+      "recordIds": [
+        "split-button",
+        "tab-group",
+        "color-swatch-picker",
+        "inline-editor",
+        "rating-input",
+        "switch-control",
+        "banner-alert",
+        "breadcrumb-trail"
+      ],
+      "total": 30,
+      "page": 2
+    },
+    {
+      "id": "sort-status-page-3",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "status",
+        "page": 3
+      },
+      "recordIds": [
+        "checkbox-group",
+        "combobox",
+        "command-palette",
+        "keyboard-shortcut-hint",
+        "modal-dialog",
+        "radio-group",
+        "range-slider",
+        "segmented-control"
+      ],
+      "total": 30,
+      "page": 3
+    },
+    {
+      "id": "sort-status-page-4",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "status",
+        "page": 4
+      },
+      "recordIds": [
+        "skeleton-block",
+        "step-indicator",
+        "timeline-list",
+        "toast-stack",
+        "tooltip",
+        "virtualized-table"
+      ],
+      "total": 30,
+      "page": 4
+    },
+    {
+      "id": "filter-category-forms",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [
+            "forms"
+          ],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "radio-group",
+        "split-button",
+        "date-range-picker",
+        "checkbox-group",
+        "combobox",
+        "file-dropzone",
+        "range-slider",
+        "multi-select"
+      ],
+      "total": 11,
+      "page": 1
+    },
+    {
+      "id": "filter-category-navigation",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [
+            "navigation"
+          ],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "breadcrumb-trail",
+        "segmented-control",
+        "tab-group",
+        "step-indicator"
+      ],
+      "total": 4,
+      "page": 1
+    },
+    {
+      "id": "filter-category-feedback",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [
+            "feedback"
+          ],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "banner-alert",
+        "skeleton-block",
+        "toast-stack",
+        "progress-ring"
+      ],
+      "total": 4,
+      "page": 1
+    },
+    {
+      "id": "filter-category-data-display",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [
+            "data-display"
+          ],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "avatar-stack",
+        "timeline-list",
+        "virtualized-table",
+        "resizable-split-view",
+        "inline-editor"
+      ],
+      "total": 5,
+      "page": 1
+    },
+    {
+      "id": "filter-category-overlays",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [
+            "overlays"
+          ],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "keyboard-shortcut-hint",
+        "command-palette",
+        "modal-dialog",
+        "tooltip",
+        "context-menu",
+        "disclosure-panel"
+      ],
+      "total": 6,
+      "page": 1
+    },
+    {
+      "id": "filter-framework-react",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [
+            "react"
+          ],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "keyboard-shortcut-hint",
+        "banner-alert",
+        "command-palette",
+        "breadcrumb-trail",
+        "skeleton-block",
+        "toast-stack",
+        "segmented-control",
+        "avatar-stack"
+      ],
+      "total": 17,
+      "page": 1
+    },
+    {
+      "id": "filter-framework-vue",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [
+            "vue"
+          ],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "tab-group",
+        "checkbox-group",
+        "combobox",
+        "context-menu",
+        "inline-editor",
+        "rating-input"
+      ],
+      "total": 6,
+      "page": 1
+    },
+    {
+      "id": "filter-framework-svelte",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [
+            "svelte"
+          ],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "progress-ring",
+        "disclosure-panel",
+        "multi-select",
+        "color-swatch-picker"
+      ],
+      "total": 4,
+      "page": 1
+    },
+    {
+      "id": "filter-framework-angular",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [
+            "angular"
+          ],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "step-indicator",
+        "resizable-split-view",
+        "switch-control"
+      ],
+      "total": 3,
+      "page": 1
+    },
+    {
+      "id": "filter-status-stable",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": [
+            "stable"
+          ]
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "keyboard-shortcut-hint",
+        "banner-alert",
+        "command-palette",
+        "breadcrumb-trail",
+        "skeleton-block",
+        "toast-stack",
+        "segmented-control",
+        "radio-group"
+      ],
+      "total": 16,
+      "page": 1
+    },
+    {
+      "id": "filter-status-beta",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": [
+            "beta"
+          ]
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "avatar-stack",
+        "tab-group",
+        "split-button",
+        "date-range-picker",
+        "file-dropzone",
+        "progress-ring",
+        "context-menu",
+        "disclosure-panel"
+      ],
+      "total": 10,
+      "page": 1
+    },
+    {
+      "id": "filter-status-deprecated",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": [
+            "deprecated"
+          ]
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "color-swatch-picker",
+        "switch-control",
+        "inline-editor",
+        "rating-input"
+      ],
+      "total": 4,
+      "page": 1
+    },
+    {
+      "id": "search-percent",
+      "query": {
+        "search": "%",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "search-underscore",
+      "query": {
+        "search": "_",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "search-without-match",
+      "query": {
+        "search": "zzz-no-match",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "search-without-match-overflow",
+      "query": {
+        "search": "zzz-no-match",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 5
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "overflow-by-one",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 5
+      },
+      "recordIds": [
+        "multi-select",
+        "resizable-split-view",
+        "color-swatch-picker",
+        "switch-control",
+        "inline-editor",
+        "rating-input"
+      ],
+      "total": 30,
+      "page": 4
+    },
+    {
+      "id": "overflow-far",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1000000
+      },
+      "recordIds": [
+        "multi-select",
+        "resizable-split-view",
+        "color-swatch-picker",
+        "switch-control",
+        "inline-editor",
+        "rating-input"
+      ],
+      "total": 30,
+      "page": 4
+    },
+    {
+      "id": "search-name-only",
+      "query": {
+        "search": "palette",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "command-palette"
+      ],
+      "total": 1,
+      "page": 1
+    },
+    {
+      "id": "search-description-only",
+      "query": {
+        "search": "focus",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "radio-group",
+        "modal-dialog",
+        "tooltip"
+      ],
+      "total": 3,
+      "page": 1
+    },
+    {
+      "id": "search-mixed-case",
+      "query": {
+        "search": "cOmBoBoX",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "combobox"
+      ],
+      "total": 1,
+      "page": 1
+    },
+    {
+      "id": "search-across-columns",
+      "query": {
+        "search": "menu",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "breadcrumb-trail",
+        "split-button",
+        "context-menu"
+      ],
+      "total": 3,
+      "page": 1
+    },
+    {
+      "id": "search-literal-underscore",
+      "query": {
+        "search": "tab_group",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "search-literal-percent",
+      "query": {
+        "search": "tab%group",
+        "filters": {
+          "category": [],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "framework-two-values",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [
+            "vue",
+            "svelte"
+          ],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "tab-group",
+        "checkbox-group",
+        "combobox",
+        "progress-ring",
+        "context-menu",
+        "disclosure-panel",
+        "multi-select",
+        "color-swatch-picker"
+      ],
+      "total": 10,
+      "page": 1
+    },
+    {
+      "id": "framework-two-values-by-status",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [
+            "vue",
+            "svelte"
+          ],
+          "status": []
+        },
+        "sort": "status",
+        "page": 1
+      },
+      "recordIds": [
+        "context-menu",
+        "disclosure-panel",
+        "multi-select",
+        "progress-ring",
+        "tab-group",
+        "color-swatch-picker",
+        "inline-editor",
+        "rating-input"
+      ],
+      "total": 10,
+      "page": 1
+    },
+    {
+      "id": "framework-all-values-by-status-page-3",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [],
+          "framework": [
+            "react",
+            "vue",
+            "svelte",
+            "angular"
+          ],
+          "status": []
+        },
+        "sort": "status",
+        "page": 3
+      },
+      "recordIds": [
+        "checkbox-group",
+        "combobox",
+        "command-palette",
+        "keyboard-shortcut-hint",
+        "modal-dialog",
+        "radio-group",
+        "range-slider",
+        "segmented-control"
+      ],
+      "total": 30,
+      "page": 3
+    },
+    {
+      "id": "category-and-status",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [
+            "forms"
+          ],
+          "framework": [],
+          "status": [
+            "stable"
+          ]
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "radio-group",
+        "checkbox-group",
+        "combobox",
+        "range-slider"
+      ],
+      "total": 4,
+      "page": 1
+    },
+    {
+      "id": "all-filters-by-name",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [
+            "forms"
+          ],
+          "framework": [
+            "react",
+            "vue"
+          ],
+          "status": [
+            "stable"
+          ]
+        },
+        "sort": "name",
+        "page": 1
+      },
+      "recordIds": [
+        "checkbox-group",
+        "combobox",
+        "radio-group",
+        "range-slider"
+      ],
+      "total": 4,
+      "page": 1
+    },
+    {
+      "id": "search-and-filters-by-status",
+      "query": {
+        "search": "select",
+        "filters": {
+          "category": [
+            "forms"
+          ],
+          "framework": [],
+          "status": []
+        },
+        "sort": "status",
+        "page": 1
+      },
+      "recordIds": [
+        "date-range-picker",
+        "multi-select",
+        "combobox"
+      ],
+      "total": 3,
+      "page": 1
+    },
+    {
+      "id": "filters-without-match",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [
+            "feedback"
+          ],
+          "framework": [],
+          "status": [
+            "deprecated"
+          ]
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "filtered-overflow",
+      "query": {
+        "search": "",
+        "filters": {
+          "category": [
+            "forms"
+          ],
+          "framework": [],
+          "status": []
+        },
+        "sort": "updated",
+        "page": 9
+      },
+      "recordIds": [
+        "color-swatch-picker",
+        "switch-control",
+        "rating-input"
+      ],
+      "total": 11,
+      "page": 2
+    }
+  ]
+}

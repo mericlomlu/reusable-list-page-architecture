@@ -12,11 +12,18 @@
 
 ## Verification
 
-- [ ] Biome passes
-- [ ] TypeScript passes
-- [ ] Production build passes
+- [ ] `yarn verify` passes
 - [ ] Relevant routes inspected in the browser
 - [ ] Keyboard and responsive behavior checked when applicable
+
+## Guardrail change
+
+<!--
+Required when this PR touches .github/, guardrails/, contract/, biome.json, tsconfig.json, next.config.ts,
+playwright.config.ts, package.json, yarn.lock or .nvmrc, or modifies, renames or deletes an existing
+src/**/*.test.ts or e2e/ file.
+State what changed, why, and which bad case still fails. Otherwise leave this section empty.
+-->
 
 ## Screenshots
 

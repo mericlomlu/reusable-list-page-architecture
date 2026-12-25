@@ -1,0 +1,1449 @@
+{
+  "domain": "issues",
+  "sourceCommit": "deb9724ae99332fef1cc8e32fa9ad3daac410de8",
+  "records": [
+    {
+      "id": "issue-201",
+      "number": 201,
+      "title": "Pagination controls jump to page 1 after a filter change",
+      "status": "open",
+      "priority": "high",
+      "label": "bug",
+      "assignee": {
+        "id": "nora-vance",
+        "name": "Nora Vance",
+        "initials": "NV"
+      },
+      "createdAt": "2026-08-29",
+      "updatedAt": "2026-08-31"
+    },
+    {
+      "id": "issue-200",
+      "number": 200,
+      "title": "Add a keyboard shortcut to focus the search field",
+      "status": "in_progress",
+      "priority": "medium",
+      "label": "enhancement",
+      "assignee": {
+        "id": "idris-cole",
+        "name": "Idris Cole",
+        "initials": "IC"
+      },
+      "createdAt": "2026-08-27",
+      "updatedAt": "2026-08-30"
+    },
+    {
+      "id": "issue-199",
+      "number": 199,
+      "title": "Sort menu keeps the previous label after selecting a new option",
+      "status": "open",
+      "priority": "high",
+      "label": "bug",
+      "assignee": {
+        "id": "priya-shah",
+        "name": "Priya Shah",
+        "initials": "PS"
+      },
+      "createdAt": "2026-08-25",
+      "updatedAt": "2026-08-30"
+    },
+    {
+      "id": "issue-198",
+      "number": 198,
+      "title": "Bulk close should ask for confirmation before applying",
+      "status": "open",
+      "priority": "medium",
+      "label": "ux",
+      "assignee": {
+        "id": "nora-vance",
+        "name": "Nora Vance",
+        "initials": "NV"
+      },
+      "createdAt": "2026-08-24",
+      "updatedAt": "2026-08-29"
+    },
+    {
+      "id": "issue-197",
+      "number": 197,
+      "title": "Empty state copy reads the same across every example page",
+      "status": "closed",
+      "priority": "low",
+      "label": "content",
+      "assignee": null,
+      "createdAt": "2026-08-20",
+      "updatedAt": "2026-08-28"
+    },
+    {
+      "id": "issue-196",
+      "number": 196,
+      "title": "Assignee filter has no option for unassigned issues",
+      "status": "in_progress",
+      "priority": "medium",
+      "label": "enhancement",
+      "assignee": {
+        "id": "owen-baxter",
+        "name": "Owen Baxter",
+        "initials": "OB"
+      },
+      "createdAt": "2026-08-19",
+      "updatedAt": "2026-08-27"
+    },
+    {
+      "id": "issue-195",
+      "number": 195,
+      "title": "Selected count is off by one right after select-all",
+      "status": "closed",
+      "priority": "high",
+      "label": "bug",
+      "assignee": {
+        "id": "priya-shah",
+        "name": "Priya Shah",
+        "initials": "PS"
+      },
+      "createdAt": "2026-08-18",
+      "updatedAt": "2026-08-26"
+    },
+    {
+      "id": "issue-194",
+      "number": 194,
+      "title": "Row hover state is invisible in dark mode",
+      "status": "open",
+      "priority": "low",
+      "label": "bug",
+      "assignee": null,
+      "createdAt": "2026-08-17",
+      "updatedAt": "2026-08-25"
+    },
+    {
+      "id": "issue-193",
+      "number": 193,
+      "title": "Document the query-state flow for a new list page",
+      "status": "in_progress",
+      "priority": "low",
+      "label": "docs",
+      "assignee": {
+        "id": "idris-cole",
+        "name": "Idris Cole",
+        "initials": "IC"
+      },
+      "createdAt": "2026-08-15",
+      "updatedAt": "2026-08-24"
+    },
+    {
+      "id": "issue-192",
+      "number": 192,
+      "title": "Large result sets cause a noticeable scroll jank",
+      "status": "open",
+      "priority": "medium",
+      "label": "performance",
+      "assignee": {
+        "id": "owen-baxter",
+        "name": "Owen Baxter",
+        "initials": "OB"
+      },
+      "createdAt": "2026-08-14",
+      "updatedAt": "2026-08-23"
+    },
+    {
+      "id": "issue-191",
+      "number": 191,
+      "title": "Filter chips wrap awkwardly at the tablet breakpoint",
+      "status": "closed",
+      "priority": "low",
+      "label": "ux",
+      "assignee": {
+        "id": "nora-vance",
+        "name": "Nora Vance",
+        "initials": "NV"
+      },
+      "createdAt": "2026-08-13",
+      "updatedAt": "2026-08-22"
+    },
+    {
+      "id": "issue-190",
+      "number": 190,
+      "title": "Add optimistic feedback while a bulk action is pending",
+      "status": "in_progress",
+      "priority": "medium",
+      "label": "enhancement",
+      "assignee": {
+        "id": "priya-shah",
+        "name": "Priya Shah",
+        "initials": "PS"
+      },
+      "createdAt": "2026-08-12",
+      "updatedAt": "2026-08-21"
+    },
+    {
+      "id": "issue-189",
+      "number": 189,
+      "title": "Retry button on the error state does not clear the old message",
+      "status": "open",
+      "priority": "high",
+      "label": "bug",
+      "assignee": {
+        "id": "idris-cole",
+        "name": "Idris Cole",
+        "initials": "IC"
+      },
+      "createdAt": "2026-08-11",
+      "updatedAt": "2026-08-20"
+    },
+    {
+      "id": "issue-188",
+      "number": 188,
+      "title": "Explain the difference between search and filters in the docs",
+      "status": "closed",
+      "priority": "low",
+      "label": "docs",
+      "assignee": null,
+      "createdAt": "2026-08-10",
+      "updatedAt": "2026-08-19"
+    },
+    {
+      "id": "issue-187",
+      "number": 187,
+      "title": "Priority label is unreadable against the warning background",
+      "status": "open",
+      "priority": "medium",
+      "label": "bug",
+      "assignee": {
+        "id": "owen-baxter",
+        "name": "Owen Baxter",
+        "initials": "OB"
+      },
+      "createdAt": "2026-08-09",
+      "updatedAt": "2026-08-18"
+    },
+    {
+      "id": "issue-186",
+      "number": 186,
+      "title": "Selection banner should announce updates for screen readers",
+      "status": "in_progress",
+      "priority": "high",
+      "label": "ux",
+      "assignee": {
+        "id": "nora-vance",
+        "name": "Nora Vance",
+        "initials": "NV"
+      },
+      "createdAt": "2026-08-08",
+      "updatedAt": "2026-08-17"
+    },
+    {
+      "id": "issue-185",
+      "number": 185,
+      "title": "Long issue titles overflow the label column on narrow screens",
+      "status": "closed",
+      "priority": "low",
+      "label": "bug",
+      "assignee": {
+        "id": "priya-shah",
+        "name": "Priya Shah",
+        "initials": "PS"
+      },
+      "createdAt": "2026-08-07",
+      "updatedAt": "2026-08-16"
+    },
+    {
+      "id": "issue-184",
+      "number": 184,
+      "title": "Support clearing a single filter without resetting the others",
+      "status": "open",
+      "priority": "medium",
+      "label": "enhancement",
+      "assignee": {
+        "id": "idris-cole",
+        "name": "Idris Cole",
+        "initials": "IC"
+      },
+      "createdAt": "2026-08-06",
+      "updatedAt": "2026-08-15"
+    },
+    {
+      "id": "issue-183",
+      "number": 183,
+      "title": "Table header checkbox does not reach indeterminate state",
+      "status": "closed",
+      "priority": "high",
+      "label": "bug",
+      "assignee": {
+        "id": "owen-baxter",
+        "name": "Owen Baxter",
+        "initials": "OB"
+      },
+      "createdAt": "2026-08-05",
+      "updatedAt": "2026-08-14"
+    },
+    {
+      "id": "issue-182",
+      "number": 182,
+      "title": "Add a compact card layout for narrower viewports",
+      "status": "in_progress",
+      "priority": "low",
+      "label": "enhancement",
+      "assignee": null,
+      "createdAt": "2026-08-04",
+      "updatedAt": "2026-08-13"
+    },
+    {
+      "id": "issue-181",
+      "number": 181,
+      "title": "Loading skeleton column widths drift from the loaded table",
+      "status": "open",
+      "priority": "low",
+      "label": "bug",
+      "assignee": {
+        "id": "nora-vance",
+        "name": "Nora Vance",
+        "initials": "NV"
+      },
+      "createdAt": "2026-08-03",
+      "updatedAt": "2026-08-12"
+    },
+    {
+      "id": "issue-180",
+      "number": 180,
+      "title": "Consider a performance budget for the results view",
+      "status": "closed",
+      "priority": "medium",
+      "label": "performance",
+      "assignee": {
+        "id": "priya-shah",
+        "name": "Priya Shah",
+        "initials": "PS"
+      },
+      "createdAt": "2026-08-02",
+      "updatedAt": "2026-08-11"
+    },
+    {
+      "id": "issue-179",
+      "number": 179,
+      "title": "Updated-time labels do not refresh without a page reload",
+      "status": "open",
+      "priority": "low",
+      "label": "bug",
+      "assignee": {
+        "id": "idris-cole",
+        "name": "Idris Cole",
+        "initials": "IC"
+      },
+      "createdAt": "2026-08-01",
+      "updatedAt": "2026-08-10"
+    },
+    {
+      "id": "issue-178",
+      "number": 178,
+      "title": "Rename the Label filter to something less ambiguous",
+      "status": "closed",
+      "priority": "low",
+      "label": "content",
+      "assignee": null,
+      "createdAt": "2026-07-30",
+      "updatedAt": "2026-08-09"
+    },
+    {
+      "id": "issue-177",
+      "number": 177,
+      "title": "Focus outline is clipped on the first row after scrolling",
+      "status": "open",
+      "priority": "high",
+      "label": "bug",
+      "assignee": {
+        "id": "owen-baxter",
+        "name": "Owen Baxter",
+        "initials": "OB"
+      },
+      "createdAt": "2026-07-29",
+      "updatedAt": "2026-08-08"
+    },
+    {
+      "id": "issue-176",
+      "number": 176,
+      "title": "Add a Templates link from the empty results state",
+      "status": "in_progress",
+      "priority": "low",
+      "label": "ux",
+      "assignee": {
+        "id": "nora-vance",
+        "name": "Nora Vance",
+        "initials": "NV"
+      },
+      "createdAt": "2026-07-28",
+      "updatedAt": "2026-08-07"
+    }
+  ],
+  "cases": [
+    {
+      "id": "sort-updated-page-1",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-201",
+        "issue-200",
+        "issue-199",
+        "issue-198",
+        "issue-197",
+        "issue-196",
+        "issue-195",
+        "issue-194"
+      ],
+      "total": 26,
+      "page": 1
+    },
+    {
+      "id": "sort-updated-page-2",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 2
+      },
+      "recordIds": [
+        "issue-193",
+        "issue-192",
+        "issue-191",
+        "issue-190",
+        "issue-189",
+        "issue-188",
+        "issue-187",
+        "issue-186"
+      ],
+      "total": 26,
+      "page": 2
+    },
+    {
+      "id": "sort-updated-page-3",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 3
+      },
+      "recordIds": [
+        "issue-185",
+        "issue-184",
+        "issue-183",
+        "issue-182",
+        "issue-181",
+        "issue-180",
+        "issue-179",
+        "issue-178"
+      ],
+      "total": 26,
+      "page": 3
+    },
+    {
+      "id": "sort-updated-page-4",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 4
+      },
+      "recordIds": [
+        "issue-177",
+        "issue-176"
+      ],
+      "total": 26,
+      "page": 4
+    },
+    {
+      "id": "sort-created-page-1",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "created",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-201",
+        "issue-200",
+        "issue-199",
+        "issue-198",
+        "issue-197",
+        "issue-196",
+        "issue-195",
+        "issue-194"
+      ],
+      "total": 26,
+      "page": 1
+    },
+    {
+      "id": "sort-created-page-2",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "created",
+        "page": 2
+      },
+      "recordIds": [
+        "issue-193",
+        "issue-192",
+        "issue-191",
+        "issue-190",
+        "issue-189",
+        "issue-188",
+        "issue-187",
+        "issue-186"
+      ],
+      "total": 26,
+      "page": 2
+    },
+    {
+      "id": "sort-created-page-3",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "created",
+        "page": 3
+      },
+      "recordIds": [
+        "issue-185",
+        "issue-184",
+        "issue-183",
+        "issue-182",
+        "issue-181",
+        "issue-180",
+        "issue-179",
+        "issue-178"
+      ],
+      "total": 26,
+      "page": 3
+    },
+    {
+      "id": "sort-created-page-4",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "created",
+        "page": 4
+      },
+      "recordIds": [
+        "issue-177",
+        "issue-176"
+      ],
+      "total": 26,
+      "page": 4
+    },
+    {
+      "id": "filter-status-open",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [
+            "open"
+          ],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-201",
+        "issue-199",
+        "issue-198",
+        "issue-194",
+        "issue-192",
+        "issue-189",
+        "issue-187",
+        "issue-184"
+      ],
+      "total": 11,
+      "page": 1
+    },
+    {
+      "id": "filter-status-in_progress",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [
+            "in_progress"
+          ],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-200",
+        "issue-196",
+        "issue-193",
+        "issue-190",
+        "issue-186",
+        "issue-182",
+        "issue-176"
+      ],
+      "total": 7,
+      "page": 1
+    },
+    {
+      "id": "filter-status-closed",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [
+            "closed"
+          ],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-197",
+        "issue-195",
+        "issue-191",
+        "issue-188",
+        "issue-185",
+        "issue-183",
+        "issue-180",
+        "issue-178"
+      ],
+      "total": 8,
+      "page": 1
+    },
+    {
+      "id": "filter-priority-high",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [
+            "high"
+          ],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-201",
+        "issue-199",
+        "issue-195",
+        "issue-189",
+        "issue-186",
+        "issue-183",
+        "issue-177"
+      ],
+      "total": 7,
+      "page": 1
+    },
+    {
+      "id": "filter-priority-medium",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [
+            "medium"
+          ],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-200",
+        "issue-198",
+        "issue-196",
+        "issue-192",
+        "issue-190",
+        "issue-187",
+        "issue-184",
+        "issue-180"
+      ],
+      "total": 8,
+      "page": 1
+    },
+    {
+      "id": "filter-priority-low",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [
+            "low"
+          ],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-197",
+        "issue-194",
+        "issue-193",
+        "issue-191",
+        "issue-188",
+        "issue-185",
+        "issue-182",
+        "issue-181"
+      ],
+      "total": 11,
+      "page": 1
+    },
+    {
+      "id": "filter-label-bug",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [
+            "bug"
+          ],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-201",
+        "issue-199",
+        "issue-195",
+        "issue-194",
+        "issue-189",
+        "issue-187",
+        "issue-185",
+        "issue-183"
+      ],
+      "total": 11,
+      "page": 1
+    },
+    {
+      "id": "filter-label-enhancement",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [
+            "enhancement"
+          ],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-200",
+        "issue-196",
+        "issue-190",
+        "issue-184",
+        "issue-182"
+      ],
+      "total": 5,
+      "page": 1
+    },
+    {
+      "id": "filter-label-ux",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [
+            "ux"
+          ],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-198",
+        "issue-191",
+        "issue-186",
+        "issue-176"
+      ],
+      "total": 4,
+      "page": 1
+    },
+    {
+      "id": "filter-label-content",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [
+            "content"
+          ],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-197",
+        "issue-178"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "filter-label-docs",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [
+            "docs"
+          ],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-193",
+        "issue-188"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "filter-label-performance",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [
+            "performance"
+          ],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-192",
+        "issue-180"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "filter-assignee-unassigned",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": [
+            "unassigned"
+          ]
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-197",
+        "issue-194",
+        "issue-188",
+        "issue-182",
+        "issue-178"
+      ],
+      "total": 5,
+      "page": 1
+    },
+    {
+      "id": "filter-assignee-nora-vance",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": [
+            "nora-vance"
+          ]
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-201",
+        "issue-198",
+        "issue-191",
+        "issue-186",
+        "issue-181",
+        "issue-176"
+      ],
+      "total": 6,
+      "page": 1
+    },
+    {
+      "id": "filter-assignee-idris-cole",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": [
+            "idris-cole"
+          ]
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-200",
+        "issue-193",
+        "issue-189",
+        "issue-184",
+        "issue-179"
+      ],
+      "total": 5,
+      "page": 1
+    },
+    {
+      "id": "filter-assignee-priya-shah",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": [
+            "priya-shah"
+          ]
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-199",
+        "issue-195",
+        "issue-190",
+        "issue-185",
+        "issue-180"
+      ],
+      "total": 5,
+      "page": 1
+    },
+    {
+      "id": "filter-assignee-owen-baxter",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": [
+            "owen-baxter"
+          ]
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-196",
+        "issue-192",
+        "issue-187",
+        "issue-183",
+        "issue-177"
+      ],
+      "total": 5,
+      "page": 1
+    },
+    {
+      "id": "search-percent",
+      "query": {
+        "search": "%",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "search-underscore",
+      "query": {
+        "search": "_",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "search-without-match",
+      "query": {
+        "search": "zzz-no-match",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "search-without-match-overflow",
+      "query": {
+        "search": "zzz-no-match",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 5
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "overflow-by-one",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 5
+      },
+      "recordIds": [
+        "issue-177",
+        "issue-176"
+      ],
+      "total": 26,
+      "page": 4
+    },
+    {
+      "id": "overflow-far",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1000000
+      },
+      "recordIds": [
+        "issue-177",
+        "issue-176"
+      ],
+      "total": 26,
+      "page": 4
+    },
+    {
+      "id": "search-title-only",
+      "query": {
+        "search": "filter",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-201",
+        "issue-196",
+        "issue-191",
+        "issue-188",
+        "issue-184",
+        "issue-178"
+      ],
+      "total": 6,
+      "page": 1
+    },
+    {
+      "id": "search-number-only-partial",
+      "query": {
+        "search": "20",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-201",
+        "issue-200"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "search-number-only-suffix",
+      "query": {
+        "search": "86",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-186"
+      ],
+      "total": 1,
+      "page": 1
+    },
+    {
+      "id": "search-number-only-full",
+      "query": {
+        "search": "186",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-186"
+      ],
+      "total": 1,
+      "page": 1
+    },
+    {
+      "id": "search-mixed-case",
+      "query": {
+        "search": "EmPtY",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-197",
+        "issue-176"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "search-across-columns",
+      "query": {
+        "search": "1",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-201",
+        "issue-199",
+        "issue-198",
+        "issue-197",
+        "issue-196",
+        "issue-195",
+        "issue-194",
+        "issue-193"
+      ],
+      "total": 25,
+      "page": 1
+    },
+    {
+      "id": "search-literal-underscore",
+      "query": {
+        "search": "select_all",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "search-literal-percent",
+      "query": {
+        "search": "page%filter",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "unassigned-and-closed",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [
+            "closed"
+          ],
+          "priority": [],
+          "label": [],
+          "assignee": [
+            "unassigned"
+          ]
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-197",
+        "issue-188",
+        "issue-178"
+      ],
+      "total": 3,
+      "page": 1
+    },
+    {
+      "id": "assignee-by-created",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [],
+          "assignee": [
+            "nora-vance"
+          ]
+        },
+        "sort": "created",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-201",
+        "issue-198",
+        "issue-191",
+        "issue-186",
+        "issue-181",
+        "issue-176"
+      ],
+      "total": 6,
+      "page": 1
+    },
+    {
+      "id": "status-and-priority",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [
+            "open"
+          ],
+          "priority": [
+            "high"
+          ],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-201",
+        "issue-199",
+        "issue-189",
+        "issue-177"
+      ],
+      "total": 4,
+      "page": 1
+    },
+    {
+      "id": "all-filters",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [
+            "open"
+          ],
+          "priority": [
+            "high"
+          ],
+          "label": [
+            "bug"
+          ],
+          "assignee": [
+            "priya-shah"
+          ]
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-199"
+      ],
+      "total": 1,
+      "page": 1
+    },
+    {
+      "id": "search-and-filters-by-created",
+      "query": {
+        "search": "filter",
+        "filters": {
+          "status": [
+            "open"
+          ],
+          "priority": [],
+          "label": [],
+          "assignee": []
+        },
+        "sort": "created",
+        "page": 1
+      },
+      "recordIds": [
+        "issue-201",
+        "issue-184"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "filters-without-match",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [
+            "closed"
+          ],
+          "priority": [],
+          "label": [
+            "enhancement"
+          ],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "filtered-overflow",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "priority": [],
+          "label": [
+            "bug"
+          ],
+          "assignee": []
+        },
+        "sort": "updated",
+        "page": 9
+      },
+      "recordIds": [
+        "issue-181",
+        "issue-179",
+        "issue-177"
+      ],
+      "total": 11,
+      "page": 2
+    }
+  ]
+}

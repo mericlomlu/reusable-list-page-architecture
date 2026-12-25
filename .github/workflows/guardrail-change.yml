@@ -1,0 +1,29 @@
+name: guardrail-change
+
+on:
+  pull_request:
+    # "edited" lets the author fix the description without pushing a commit.
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  guardrail-change:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Guardrail changes are described
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          # Untrusted text: read from the environment, never interpolated.
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node guardrails/guardrail-change.ts "$BASE_SHA" "$HEAD_SHA"

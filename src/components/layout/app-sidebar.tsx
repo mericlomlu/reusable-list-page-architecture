@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 
 export function AppSidebar() {
   return (
-    <aside className="hidden h-screen w-58 shrink-0 flex-col gap-4 overflow-hidden border-r border-sidebar-border bg-sidebar px-3 py-4 text-sidebar-foreground lg:sticky lg:top-0 lg:flex lg:h-dvh">
+    <aside className="hidden w-58 shrink-0 flex-col gap-4 overflow-hidden border-r border-sidebar-border bg-sidebar px-3 py-4 text-sidebar-foreground lg:sticky lg:top-0 lg:flex lg:h-dvh">
       <Link
         href="/"
         className="flex items-center gap-2 rounded-sm px-2 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sidebar-ring"

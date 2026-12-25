@@ -1,0 +1,1379 @@
+{
+  "domain": "deployments",
+  "sourceCommit": "deb9724ae99332fef1cc8e32fa9ad3daac410de8",
+  "records": [
+    {
+      "id": "deploy-226",
+      "branch": "main",
+      "commitMessage": "Fix pagination edge case on last page",
+      "environment": "production",
+      "status": "queued",
+      "ageMinutes": 12
+    },
+    {
+      "id": "deploy-225",
+      "branch": "feat/bulk-actions",
+      "commitMessage": "Add bulk status change to issues list",
+      "environment": "preview",
+      "status": "building",
+      "ageMinutes": 18
+    },
+    {
+      "id": "deploy-224",
+      "branch": "feat/filter-panel-mobile",
+      "commitMessage": "Collapse secondary filters behind More filters on mobile",
+      "environment": "preview",
+      "status": "ready",
+      "ageMinutes": 47
+    },
+    {
+      "id": "deploy-223",
+      "branch": "main",
+      "commitMessage": "Update filter panel accessibility labels",
+      "environment": "production",
+      "status": "ready",
+      "ageMinutes": 60
+    },
+    {
+      "id": "deploy-222",
+      "branch": "fix/sort-menu",
+      "commitMessage": "Sort menu now reflects active field",
+      "environment": "staging",
+      "status": "failed",
+      "ageMinutes": 120
+    },
+    {
+      "id": "deploy-221",
+      "branch": "feat/view-switcher",
+      "commitMessage": "Add grid view to components list",
+      "environment": "preview",
+      "status": "canceled",
+      "ageMinutes": 180
+    },
+    {
+      "id": "deploy-220",
+      "branch": "main",
+      "commitMessage": "Deploy mock data route handlers",
+      "environment": "production",
+      "status": "ready",
+      "ageMinutes": 240
+    },
+    {
+      "id": "deploy-219",
+      "branch": "chore/deps",
+      "commitMessage": "Bump Tailwind CSS to v4.0",
+      "environment": "staging",
+      "status": "queued",
+      "ageMinutes": 360
+    },
+    {
+      "id": "deploy-218",
+      "branch": "fix/pagination-edge-case",
+      "commitMessage": "Clamp requested page to the last valid page",
+      "environment": "production",
+      "status": "ready",
+      "ageMinutes": 540
+    },
+    {
+      "id": "deploy-217",
+      "branch": "docs/query-state-guide",
+      "commitMessage": "Document the query-state flow for a new list page",
+      "environment": "preview",
+      "status": "ready",
+      "ageMinutes": 840
+    },
+    {
+      "id": "deploy-216",
+      "branch": "main",
+      "commitMessage": "Add SelectionToolbar to the shared list architecture",
+      "environment": "production",
+      "status": "ready",
+      "ageMinutes": 1200
+    },
+    {
+      "id": "deploy-215",
+      "branch": "fix/sort-menu",
+      "commitMessage": "Fix sort menu keyboard focus trap",
+      "environment": "staging",
+      "status": "failed",
+      "ageMinutes": 1440
+    },
+    {
+      "id": "deploy-214",
+      "branch": "feat/bulk-actions",
+      "commitMessage": "Disable selection controls while a bulk action is pending",
+      "environment": "preview",
+      "status": "ready",
+      "ageMinutes": 1800
+    },
+    {
+      "id": "deploy-213",
+      "branch": "main",
+      "commitMessage": "Narrow the client boundary around the search field",
+      "environment": "production",
+      "status": "ready",
+      "ageMinutes": 2880
+    },
+    {
+      "id": "deploy-212",
+      "branch": "feat/view-switcher",
+      "commitMessage": "Persist view mode in the URL instead of local state",
+      "environment": "preview",
+      "status": "building",
+      "ageMinutes": 3720
+    },
+    {
+      "id": "deploy-211",
+      "branch": "feat/filter-panel-mobile",
+      "commitMessage": "Trap focus inside the mobile filter drawer",
+      "environment": "staging",
+      "status": "ready",
+      "ageMinutes": 4320
+    },
+    {
+      "id": "deploy-210",
+      "branch": "main",
+      "commitMessage": "Reset pagination when a filter changes the result set",
+      "environment": "production",
+      "status": "canceled",
+      "ageMinutes": 5760
+    },
+    {
+      "id": "deploy-209",
+      "branch": "chore/deps",
+      "commitMessage": "Upgrade to Next.js 16 and React 19",
+      "environment": "preview",
+      "status": "failed",
+      "ageMinutes": 7200
+    },
+    {
+      "id": "deploy-208",
+      "branch": "fix/pagination-edge-case",
+      "commitMessage": "Show ellipses in pagination for large page counts",
+      "environment": "production",
+      "status": "ready",
+      "ageMinutes": 8640
+    },
+    {
+      "id": "deploy-207",
+      "branch": "main",
+      "commitMessage": "Introduce demoState for loading, empty and error previews",
+      "environment": "production",
+      "status": "ready",
+      "ageMinutes": 9840
+    },
+    {
+      "id": "deploy-206",
+      "branch": "docs/query-state-guide",
+      "commitMessage": "Rewrite the reusable list-page architecture overview",
+      "environment": "preview",
+      "status": "ready",
+      "ageMinutes": 12960
+    },
+    {
+      "id": "deploy-205",
+      "branch": "fix/sort-menu",
+      "commitMessage": "Add a status sort option to the components example",
+      "environment": "staging",
+      "status": "ready",
+      "ageMinutes": 20160
+    },
+    {
+      "id": "deploy-204",
+      "branch": "main",
+      "commitMessage": "Ship the components example and its Route Handler",
+      "environment": "production",
+      "status": "ready",
+      "ageMinutes": 30240
+    },
+    {
+      "id": "deploy-203",
+      "branch": "feat/bulk-actions",
+      "commitMessage": "Add the issues example with row selection",
+      "environment": "production",
+      "status": "ready",
+      "ageMinutes": 40320
+    },
+    {
+      "id": "deploy-202",
+      "branch": "main",
+      "commitMessage": "Set up the application shell and responsive navigation",
+      "environment": "production",
+      "status": "ready",
+      "ageMinutes": 50400
+    },
+    {
+      "id": "deploy-201",
+      "branch": "main",
+      "commitMessage": "Initialize the project with Tailwind CSS 4 and shadcn/ui",
+      "environment": "production",
+      "status": "ready",
+      "ageMinutes": 64800
+    }
+  ],
+  "cases": [
+    {
+      "id": "sort-newest-page-1",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-226",
+        "deploy-225",
+        "deploy-224",
+        "deploy-223",
+        "deploy-222",
+        "deploy-221",
+        "deploy-220",
+        "deploy-219"
+      ],
+      "total": 26,
+      "page": 1
+    },
+    {
+      "id": "sort-newest-page-2",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 2
+      },
+      "recordIds": [
+        "deploy-218",
+        "deploy-217",
+        "deploy-216",
+        "deploy-215",
+        "deploy-214",
+        "deploy-213",
+        "deploy-212",
+        "deploy-211"
+      ],
+      "total": 26,
+      "page": 2
+    },
+    {
+      "id": "sort-newest-page-3",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 3
+      },
+      "recordIds": [
+        "deploy-210",
+        "deploy-209",
+        "deploy-208",
+        "deploy-207",
+        "deploy-206",
+        "deploy-205",
+        "deploy-204",
+        "deploy-203"
+      ],
+      "total": 26,
+      "page": 3
+    },
+    {
+      "id": "sort-newest-page-4",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 4
+      },
+      "recordIds": [
+        "deploy-202",
+        "deploy-201"
+      ],
+      "total": 26,
+      "page": 4
+    },
+    {
+      "id": "sort-oldest-page-1",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "oldest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-201",
+        "deploy-202",
+        "deploy-203",
+        "deploy-204",
+        "deploy-205",
+        "deploy-206",
+        "deploy-207",
+        "deploy-208"
+      ],
+      "total": 26,
+      "page": 1
+    },
+    {
+      "id": "sort-oldest-page-2",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "oldest",
+        "page": 2
+      },
+      "recordIds": [
+        "deploy-209",
+        "deploy-210",
+        "deploy-211",
+        "deploy-212",
+        "deploy-213",
+        "deploy-214",
+        "deploy-215",
+        "deploy-216"
+      ],
+      "total": 26,
+      "page": 2
+    },
+    {
+      "id": "sort-oldest-page-3",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "oldest",
+        "page": 3
+      },
+      "recordIds": [
+        "deploy-217",
+        "deploy-218",
+        "deploy-219",
+        "deploy-220",
+        "deploy-221",
+        "deploy-222",
+        "deploy-223",
+        "deploy-224"
+      ],
+      "total": 26,
+      "page": 3
+    },
+    {
+      "id": "sort-oldest-page-4",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "oldest",
+        "page": 4
+      },
+      "recordIds": [
+        "deploy-225",
+        "deploy-226"
+      ],
+      "total": 26,
+      "page": 4
+    },
+    {
+      "id": "filter-status-queued",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [
+            "queued"
+          ],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-226",
+        "deploy-219"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "filter-status-building",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [
+            "building"
+          ],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-225",
+        "deploy-212"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "filter-status-ready",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [
+            "ready"
+          ],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-224",
+        "deploy-223",
+        "deploy-220",
+        "deploy-218",
+        "deploy-217",
+        "deploy-216",
+        "deploy-214",
+        "deploy-213"
+      ],
+      "total": 17,
+      "page": 1
+    },
+    {
+      "id": "filter-status-failed",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [
+            "failed"
+          ],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-222",
+        "deploy-215",
+        "deploy-209"
+      ],
+      "total": 3,
+      "page": 1
+    },
+    {
+      "id": "filter-status-canceled",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [
+            "canceled"
+          ],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-221",
+        "deploy-210"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "filter-environment-production",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [
+            "production"
+          ],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-226",
+        "deploy-223",
+        "deploy-220",
+        "deploy-218",
+        "deploy-216",
+        "deploy-213",
+        "deploy-210",
+        "deploy-208"
+      ],
+      "total": 13,
+      "page": 1
+    },
+    {
+      "id": "filter-environment-preview",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [
+            "preview"
+          ],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-225",
+        "deploy-224",
+        "deploy-221",
+        "deploy-217",
+        "deploy-214",
+        "deploy-212",
+        "deploy-209",
+        "deploy-206"
+      ],
+      "total": 8,
+      "page": 1
+    },
+    {
+      "id": "filter-environment-staging",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [
+            "staging"
+          ],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-222",
+        "deploy-219",
+        "deploy-215",
+        "deploy-211",
+        "deploy-205"
+      ],
+      "total": 5,
+      "page": 1
+    },
+    {
+      "id": "filter-branch-main",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [
+            "main"
+          ],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-226",
+        "deploy-223",
+        "deploy-220",
+        "deploy-216",
+        "deploy-213",
+        "deploy-210",
+        "deploy-207",
+        "deploy-204"
+      ],
+      "total": 10,
+      "page": 1
+    },
+    {
+      "id": "filter-branch-feat/bulk-actions",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [
+            "feat/bulk-actions"
+          ],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-225",
+        "deploy-214",
+        "deploy-203"
+      ],
+      "total": 3,
+      "page": 1
+    },
+    {
+      "id": "filter-branch-fix/sort-menu",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [
+            "fix/sort-menu"
+          ],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-222",
+        "deploy-215",
+        "deploy-205"
+      ],
+      "total": 3,
+      "page": 1
+    },
+    {
+      "id": "filter-branch-feat/view-switcher",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [
+            "feat/view-switcher"
+          ],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-221",
+        "deploy-212"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "filter-branch-chore/deps",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [
+            "chore/deps"
+          ],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-219",
+        "deploy-209"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "filter-branch-fix/pagination-edge-case",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [
+            "fix/pagination-edge-case"
+          ],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-218",
+        "deploy-208"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "filter-branch-feat/filter-panel-mobile",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [
+            "feat/filter-panel-mobile"
+          ],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-224",
+        "deploy-211"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "filter-branch-docs/query-state-guide",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [
+            "docs/query-state-guide"
+          ],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-217",
+        "deploy-206"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "filter-dateRange-24h",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": [
+            "24h"
+          ]
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-226",
+        "deploy-225",
+        "deploy-224",
+        "deploy-223",
+        "deploy-222",
+        "deploy-221",
+        "deploy-220",
+        "deploy-219"
+      ],
+      "total": 11,
+      "page": 1
+    },
+    {
+      "id": "filter-dateRange-7d",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": [
+            "7d"
+          ]
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-226",
+        "deploy-225",
+        "deploy-224",
+        "deploy-223",
+        "deploy-222",
+        "deploy-221",
+        "deploy-220",
+        "deploy-219"
+      ],
+      "total": 20,
+      "page": 1
+    },
+    {
+      "id": "filter-dateRange-30d",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": [
+            "30d"
+          ]
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-226",
+        "deploy-225",
+        "deploy-224",
+        "deploy-223",
+        "deploy-222",
+        "deploy-221",
+        "deploy-220",
+        "deploy-219"
+      ],
+      "total": 24,
+      "page": 1
+    },
+    {
+      "id": "search-percent",
+      "query": {
+        "search": "%",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "search-underscore",
+      "query": {
+        "search": "_",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "search-without-match",
+      "query": {
+        "search": "zzz-no-match",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "search-without-match-overflow",
+      "query": {
+        "search": "zzz-no-match",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 5
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "overflow-by-one",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 5
+      },
+      "recordIds": [
+        "deploy-202",
+        "deploy-201"
+      ],
+      "total": 26,
+      "page": 4
+    },
+    {
+      "id": "overflow-far",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1000000
+      },
+      "recordIds": [
+        "deploy-202",
+        "deploy-201"
+      ],
+      "total": 26,
+      "page": 4
+    },
+    {
+      "id": "search-branch-only",
+      "query": {
+        "search": "chore/",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-219",
+        "deploy-209"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "search-commit-message-only",
+      "query": {
+        "search": "keyboard",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-215"
+      ],
+      "total": 1,
+      "page": 1
+    },
+    {
+      "id": "search-mixed-case",
+      "query": {
+        "search": "TaIlWiNd",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-219",
+        "deploy-201"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "search-across-columns",
+      "query": {
+        "search": "pagination",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-226",
+        "deploy-218",
+        "deploy-210",
+        "deploy-208"
+      ],
+      "total": 4,
+      "page": 1
+    },
+    {
+      "id": "search-literal-underscore",
+      "query": {
+        "search": "sort_menu",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "search-literal-percent",
+      "query": {
+        "search": "sort%menu",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "date-range-24h-page-2",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": [
+            "24h"
+          ]
+        },
+        "sort": "newest",
+        "page": 2
+      },
+      "recordIds": [
+        "deploy-218",
+        "deploy-217",
+        "deploy-216"
+      ],
+      "total": 11,
+      "page": 2
+    },
+    {
+      "id": "date-range-24h-oldest",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": [
+            "24h"
+          ]
+        },
+        "sort": "oldest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-216",
+        "deploy-217",
+        "deploy-218",
+        "deploy-219",
+        "deploy-220",
+        "deploy-221",
+        "deploy-222",
+        "deploy-223"
+      ],
+      "total": 11,
+      "page": 1
+    },
+    {
+      "id": "date-range-7d-oldest",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": [
+            "7d"
+          ]
+        },
+        "sort": "oldest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-207",
+        "deploy-208",
+        "deploy-209",
+        "deploy-210",
+        "deploy-211",
+        "deploy-212",
+        "deploy-213",
+        "deploy-214"
+      ],
+      "total": 20,
+      "page": 1
+    },
+    {
+      "id": "date-range-30d-oldest",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [],
+          "dateRange": [
+            "30d"
+          ]
+        },
+        "sort": "oldest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-203",
+        "deploy-204",
+        "deploy-205",
+        "deploy-206",
+        "deploy-207",
+        "deploy-208",
+        "deploy-209",
+        "deploy-210"
+      ],
+      "total": 24,
+      "page": 1
+    },
+    {
+      "id": "date-range-24h-boundary-branch",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [
+            "fix/sort-menu"
+          ],
+          "dateRange": [
+            "24h"
+          ]
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-222"
+      ],
+      "total": 1,
+      "page": 1
+    },
+    {
+      "id": "date-range-7d-boundary-branch",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [],
+          "environment": [],
+          "branch": [
+            "fix/sort-menu"
+          ],
+          "dateRange": [
+            "7d"
+          ]
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-222",
+        "deploy-215"
+      ],
+      "total": 2,
+      "page": 1
+    },
+    {
+      "id": "status-and-environment",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [
+            "ready"
+          ],
+          "environment": [
+            "production"
+          ],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-223",
+        "deploy-220",
+        "deploy-218",
+        "deploy-216",
+        "deploy-213",
+        "deploy-208",
+        "deploy-207",
+        "deploy-204"
+      ],
+      "total": 11,
+      "page": 1
+    },
+    {
+      "id": "all-filters",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [
+            "ready"
+          ],
+          "environment": [
+            "production"
+          ],
+          "branch": [
+            "main"
+          ],
+          "dateRange": [
+            "7d"
+          ]
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-223",
+        "deploy-220",
+        "deploy-216",
+        "deploy-213",
+        "deploy-207"
+      ],
+      "total": 5,
+      "page": 1
+    },
+    {
+      "id": "search-and-filters-oldest",
+      "query": {
+        "search": "filter",
+        "filters": {
+          "status": [],
+          "environment": [
+            "preview"
+          ],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "oldest",
+        "page": 1
+      },
+      "recordIds": [
+        "deploy-224"
+      ],
+      "total": 1,
+      "page": 1
+    },
+    {
+      "id": "filters-without-match",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [
+            "queued"
+          ],
+          "environment": [
+            "preview"
+          ],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 1
+      },
+      "recordIds": [],
+      "total": 0,
+      "page": 1
+    },
+    {
+      "id": "filtered-overflow",
+      "query": {
+        "search": "",
+        "filters": {
+          "status": [
+            "ready"
+          ],
+          "environment": [],
+          "branch": [],
+          "dateRange": []
+        },
+        "sort": "newest",
+        "page": 9
+      },
+      "recordIds": [
+        "deploy-201"
+      ],
+      "total": 17,
+      "page": 3
+    }
+  ]
+}

@@ -165,7 +165,7 @@ src/
 
 ## Local development
 
-Requires Node.js 22.18 or later (the test runner relies on Node's built-in TypeScript support) and Yarn 1.
+Requires Node.js 24 (pinned in `.nvmrc`; the test runner relies on Node's built-in TypeScript support) and Yarn 1.
 
 ```bash
 yarn install
@@ -174,16 +174,15 @@ yarn dev
 
 Open [http://localhost:3000](http://localhost:3000), which redirects to a locale (`/en` by default). No database, authentication, or external service is required — each page queries its feature-owned mock dataset through the same query service described above.
 
-Quality checks:
+Quality checks, the same command CI runs:
 
 ```bash
-yarn lint
-yarn test
-npx tsc --noEmit
-yarn build
+yarn verify
 ```
 
-`yarn test` runs the shared core's unit tests (`src/features/list-page/*.test.ts`: URL parsing, pagination, filter and tab links) with Node's built-in test runner, which executes TypeScript directly (Node 22.18+), so no test framework is installed.
+It runs `yarn lint`, `yarn typecheck`, `yarn test`, `yarn contract:check` and `yarn build` in turn.
+
+`yarn test` runs the shared core's unit tests (`src/features/list-page/*.test.ts`: URL parsing, pagination, filter and tab links) and the repository rules in `guardrails/` with Node's built-in test runner, which executes TypeScript directly, so no test framework is installed. `yarn contract:check` verifies the pinned backend contract, its generated types and the captured query behavior in `contract/`.
 
 ## Deployment and metadata
 

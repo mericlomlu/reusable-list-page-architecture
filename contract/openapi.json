@@ -1,0 +1,14 @@
+{
+  "components" : { },
+  "info" : {
+    "description" : "Public, read-only API for the Reusable List Page Architecture showcase. All data is synthetic.",
+    "title" : "Reusable List Page API",
+    "version" : "v1"
+  },
+  "openapi" : "3.0.1",
+  "paths" : { },
+  "servers" : [ {
+    "description" : "Same origin",
+    "url" : "/"
+  } ]
+}
