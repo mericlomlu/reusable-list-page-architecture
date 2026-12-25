@@ -13,7 +13,10 @@
       "!.next",
       "!dist",
       "!build",
-      "!docs/design/datum"
+      "!docs/design/datum",
+      "!contract/openapi.json",
+      "!contract/parity",
+      "!src/lib/api-contract/schema.d.ts"
     ]
   },
   "formatter": {
@@ -29,7 +32,36 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true
+      "recommended": true,
+      "complexity": {
+        "noExcessiveCognitiveComplexity": {
+          "level": "error",
+          "options": {
+            "maxAllowedComplexity": 15
+          }
+        }
+      },
+      "nursery": {
+        "noFloatingPromises": "error"
+      },
+      "style": {
+        "noNonNullAssertion": "error",
+        "noProcessEnv": "error",
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "filenameCases": ["kebab-case"]
+          }
+        }
+      },
+      "suspicious": {
+        "noConsole": "error",
+        "noExplicitAny": "error",
+        "noFocusedTests": "error",
+        "noImportCycles": "error",
+        "noSkippedTests": "error",
+        "noTsIgnore": "error"
+      }
     },
     "domains": {
       "next": "recommended",
@@ -42,5 +74,429 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/backend-client",
+                      "**/backend-client.*",
+                      "**/backend-client/**"
+                    ],
+                    "message": "Only src/features/*-example/query-service.ts may import the backend client (ARCH-04)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/components/**",
+        "src/lib/**",
+        "src/config/**",
+        "src/i18n/**"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/backend-client",
+                      "**/backend-client.*",
+                      "**/backend-client/**"
+                    ],
+                    "message": "Only src/features/*-example/query-service.ts may import the backend client (ARCH-04)."
+                  },
+                  {
+                    "group": [
+                      "@/app/**",
+                      "@/features/**",
+                      "**/../app/**",
+                      "**/../features/**",
+                      "**/src/app/**",
+                      "**/src/features/**"
+                    ],
+                    "message": "components/, lib/, config/ and i18n/ import neither app/ nor features/ (ARCH-03)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/list-page/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/backend-client",
+                      "**/backend-client.*",
+                      "**/backend-client/**"
+                    ],
+                    "message": "Only src/features/*-example/query-service.ts may import the backend client (ARCH-04)."
+                  },
+                  {
+                    "group": [
+                      "@/features/**",
+                      "!@/features/list-page/**",
+                      "../*/**",
+                      "!../../**",
+                      "**/../features/**",
+                      "**/*-example",
+                      "**/*-example/**",
+                      "**/overview",
+                      "**/overview/**",
+                      "**/*-reference",
+                      "**/*-reference/**",
+                      "**/reference-ui",
+                      "**/reference-ui/**"
+                    ],
+                    "message": "list-page imports no other feature (ARCH-03)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/components-example/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/backend-client",
+                      "**/backend-client.*",
+                      "**/backend-client/**"
+                    ],
+                    "message": "Only src/features/*-example/query-service.ts may import the backend client (ARCH-04)."
+                  },
+                  {
+                    "group": [
+                      "**/issues-example",
+                      "**/issues-example/**",
+                      "**/deployments-example",
+                      "**/deployments-example/**",
+                      "**/packages-example",
+                      "**/packages-example/**",
+                      "**/overview",
+                      "**/overview/**",
+                      "**/*-reference",
+                      "**/*-reference/**",
+                      "**/reference-ui",
+                      "**/reference-ui/**"
+                    ],
+                    "message": "A domain feature never imports another domain, overview or a reference feature (ARCH-03)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/issues-example/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/backend-client",
+                      "**/backend-client.*",
+                      "**/backend-client/**"
+                    ],
+                    "message": "Only src/features/*-example/query-service.ts may import the backend client (ARCH-04)."
+                  },
+                  {
+                    "group": [
+                      "**/components-example",
+                      "**/components-example/**",
+                      "**/deployments-example",
+                      "**/deployments-example/**",
+                      "**/packages-example",
+                      "**/packages-example/**",
+                      "**/overview",
+                      "**/overview/**",
+                      "**/*-reference",
+                      "**/*-reference/**",
+                      "**/reference-ui",
+                      "**/reference-ui/**"
+                    ],
+                    "message": "A domain feature never imports another domain, overview or a reference feature (ARCH-03)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/deployments-example/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/backend-client",
+                      "**/backend-client.*",
+                      "**/backend-client/**"
+                    ],
+                    "message": "Only src/features/*-example/query-service.ts may import the backend client (ARCH-04)."
+                  },
+                  {
+                    "group": [
+                      "**/components-example",
+                      "**/components-example/**",
+                      "**/issues-example",
+                      "**/issues-example/**",
+                      "**/packages-example",
+                      "**/packages-example/**",
+                      "**/overview",
+                      "**/overview/**",
+                      "**/*-reference",
+                      "**/*-reference/**",
+                      "**/reference-ui",
+                      "**/reference-ui/**"
+                    ],
+                    "message": "A domain feature never imports another domain, overview or a reference feature (ARCH-03)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/packages-example/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/backend-client",
+                      "**/backend-client.*",
+                      "**/backend-client/**"
+                    ],
+                    "message": "Only src/features/*-example/query-service.ts may import the backend client (ARCH-04)."
+                  },
+                  {
+                    "group": [
+                      "**/components-example",
+                      "**/components-example/**",
+                      "**/issues-example",
+                      "**/issues-example/**",
+                      "**/deployments-example",
+                      "**/deployments-example/**",
+                      "**/overview",
+                      "**/overview/**",
+                      "**/*-reference",
+                      "**/*-reference/**",
+                      "**/reference-ui",
+                      "**/reference-ui/**"
+                    ],
+                    "message": "A domain feature never imports another domain, overview or a reference feature (ARCH-03)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/components-example/query-service.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/issues-example",
+                      "**/issues-example/**",
+                      "**/deployments-example",
+                      "**/deployments-example/**",
+                      "**/packages-example",
+                      "**/packages-example/**",
+                      "**/overview",
+                      "**/overview/**",
+                      "**/*-reference",
+                      "**/*-reference/**",
+                      "**/reference-ui",
+                      "**/reference-ui/**"
+                    ],
+                    "message": "A domain feature never imports another domain, overview or a reference feature (ARCH-03)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/issues-example/query-service.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/components-example",
+                      "**/components-example/**",
+                      "**/deployments-example",
+                      "**/deployments-example/**",
+                      "**/packages-example",
+                      "**/packages-example/**",
+                      "**/overview",
+                      "**/overview/**",
+                      "**/*-reference",
+                      "**/*-reference/**",
+                      "**/reference-ui",
+                      "**/reference-ui/**"
+                    ],
+                    "message": "A domain feature never imports another domain, overview or a reference feature (ARCH-03)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/deployments-example/query-service.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/components-example",
+                      "**/components-example/**",
+                      "**/issues-example",
+                      "**/issues-example/**",
+                      "**/packages-example",
+                      "**/packages-example/**",
+                      "**/overview",
+                      "**/overview/**",
+                      "**/*-reference",
+                      "**/*-reference/**",
+                      "**/reference-ui",
+                      "**/reference-ui/**"
+                    ],
+                    "message": "A domain feature never imports another domain, overview or a reference feature (ARCH-03)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/features/packages-example/query-service.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/components-example",
+                      "**/components-example/**",
+                      "**/issues-example",
+                      "**/issues-example/**",
+                      "**/deployments-example",
+                      "**/deployments-example/**",
+                      "**/overview",
+                      "**/overview/**",
+                      "**/*-reference",
+                      "**/*-reference/**",
+                      "**/reference-ui",
+                      "**/reference-ui/**"
+                    ],
+                    "message": "A domain feature never imports another domain, overview or a reference feature (ARCH-03)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/lib/site-url.ts", "src/lib/server/env.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noProcessEnv": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["guardrails/guardrail-change.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noProcessEnv": "off"
+          }
+        }
+      }
+    }
+  ]
 }

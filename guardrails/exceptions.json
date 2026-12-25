@@ -1,0 +1,34 @@
+[
+  {
+    "standard": "QUAL-01",
+    "file": "src/app/globals.css",
+    "rule": "lint/complexity/noImportantStyles",
+    "reason": "The reduced-motion override of animation-duration must beat every component's own duration.",
+    "removeWhen": "No component sets its own animation duration outside the motion tokens.",
+    "pullRequest": "https://github.com/mericlomlu/reusable-list-page-architecture/pull/28"
+  },
+  {
+    "standard": "QUAL-01",
+    "file": "src/app/globals.css",
+    "rule": "lint/complexity/noImportantStyles",
+    "reason": "The reduced-motion override of transition-duration must beat every component's own duration.",
+    "removeWhen": "No component sets its own transition duration outside the motion tokens.",
+    "pullRequest": "https://github.com/mericlomlu/reusable-list-page-architecture/pull/28"
+  },
+  {
+    "standard": "QUAL-01",
+    "file": "src/features/overview/structured-data.tsx",
+    "rule": "lint/security/noDangerouslySetInnerHtml",
+    "reason": "JSON-LD needs a raw script tag; the payload is static and escaped per Next.js guidance.",
+    "removeWhen": "Next.js offers a structured-data API that needs no raw HTML.",
+    "pullRequest": "https://github.com/mericlomlu/reusable-list-page-architecture/pull/14"
+  },
+  {
+    "standard": "QUAL-01",
+    "file": "src/features/reference-ui/code-figure.tsx",
+    "rule": "lint/a11y/noNoninteractiveTabindex",
+    "reason": "The scrollable code sample must be keyboard-focusable so its overflow is reachable (WCAG 2.1.1).",
+    "removeWhen": "Code samples no longer scroll horizontally.",
+    "pullRequest": "https://github.com/mericlomlu/reusable-list-page-architecture/pull/10"
+  }
+]
