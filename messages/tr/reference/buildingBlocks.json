@@ -125,9 +125,9 @@
     },
 
     "selection-bulk-actions": {
-      "title": "Seçim ve Toplu İşlemler",
+      "title": "Seçim ve İşlemler",
       "description": "Yalnızca client tarafında tutulan seçim durumu ve bunu kullanan araç çubuğu. Bu durum bilinçli olarak paylaşılabilir URL durumunun dışında tutulur.",
-      "previewLabel": "Önizleme: \"2 seçildi\" bilgisinin ve sayfaya özgü işlemin yer aldığı seçim araç çubuğu.",
+      "previewLabel": "Önizleme: \"2 seçildi\" bilgisinin ve sayfaya özgü JSON olarak dışa aktar işleminin yer aldığı seçim araç çubuğu.",
 
       "blocks": {
         "useSelection": {
@@ -136,7 +136,7 @@
         },
 
         "SelectionToolbar": {
-          "summary": "selectedCount sıfırdan büyük olduğunda görünür. Seçili kayıt sayısını, gerektiğinde \"Bu sayfadaki N öğenin tümünü seç\" işlemini ve sayfaya özgü toplu işlemler için bir actions alanını gösterir. Bir toplu işlem sürerken pending durumu seçim değişikliklerini devre dışı bırakır.",
+          "summary": "selectedCount sıfırdan büyük olduğunda görünür. Seçili kayıt sayısını, gerektiğinde \"Bu sayfadaki N öğenin tümünü seç\" işlemini ve sayfaya özgü seçim işlemleri için bir actions alanını gösterir; Sorunlar bu alanı JSON olarak dışa aktar işlemi için kullanır. Asenkron işlemleri olan sayfalar için isteğe bağlı pending prop'u, işlem sürerken araç çubuğundaki seçim kontrollerini devre dışı bırakır.",
           "consumers": "Sorunlar"
         },
 
@@ -183,7 +183,7 @@
 
   "pageOwnedNote": {
     "heading": "Sayfaya özgü neler kalır?",
-    "description": "Liste satırları ve grid kartları gibi render bileşenleri, sorgu servisleri, veri kaynakları (backend eşlemesi veya mock kayıtlar), filtre seçenekleri ve ortak kontrolleri bir araya getiren araç çubuğu her örneğin kendi feature klasöründe tutulur. Örneğin <code>src/features/components-example/</code>. Bunlar hiçbir zaman ortak <code>src/features/list-page/</code> çekirdeğinin içine taşınmaz. Bu sayfa yapı taşlarını tek tek gösterir; bir sayfada nasıl bir araya geldiklerini görmek için <templatesLink>Şablonlar</templatesLink> bölümüne bakabilirsiniz."
+    "description": "Liste satırları ve grid kartları gibi render bileşenleri, sorgu servisleri, veri kaynakları, filtre seçenekleri ve ortak kontrolleri bir araya getiren araç çubuğu her örneğin kendi feature klasöründe tutulur; hiçbir zaman ortak <code>src/features/list-page/</code> çekirdeğinin içine taşınmaz. Bileşenler ve Sorunlar backend yanıtlarını eşler (örneğin <code>src/features/components-example/</code>), Dağıtımlar ve Paketler ise mock kayıtları okur (örneğin <code>src/features/deployments-example/</code>). Bu sayfa yapı taşlarını tek tek gösterir; bir sayfada nasıl bir araya geldiklerini görmek için <templatesLink>Şablonlar</templatesLink> bölümüne bakabilirsiniz."
   },
 
   "queryBoundaryExample": {

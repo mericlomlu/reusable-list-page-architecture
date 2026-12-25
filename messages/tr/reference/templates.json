@@ -25,10 +25,10 @@
     },
 
     "selection": {
-      "title": "Seçim ve Toplu İşlemler",
-      "description": "Satır seçimi bilinçli olarak URL dışında tutulur; çünkü paylaşılabilir liste durumunun değil, geçici sayfa durumunun bir parçasıdır. Bir veya daha fazla satır seçildiğinde SelectionToolbar görünür ve sayfaya özgü toplu işlemleri sunar. ResultsView tablo başlıklarını, tümünü seçme davranışını ve indeterminate seçim durumunu modellemediği için bu örnek kendi seçilebilir tablosunu render eder.",
+      "title": "Seçim ve İşlemler",
+      "description": "Satır seçimi bilinçli olarak URL dışında tutulur; çünkü paylaşılabilir liste durumunun değil, geçici sayfa durumunun bir parçasıdır. Bir veya daha fazla satır seçildiğinde SelectionToolbar görünür ve seçili kayıtları JSON olarak dışa aktarma gibi sayfaya özgü seçim işlemlerini sunar. ResultsView tablo başlıklarını, tümünü seçme davranışını ve indeterminate seçim durumunu modellemediği için bu örnek kendi seçilebilir tablosunu render eder.",
       "exampleLabel": "Bu yapıya ihtiyaç duyan tek örnek Sorunlar'dır",
-      "previewLabel": "Önizleme: iki seçili sorun satırının üzerinde, \"2 seçildi\" bilgisi ve Durumu değiştir işlemi bulunan araç çubuğu."
+      "previewLabel": "Önizleme: iki seçili sorun satırının üzerinde, \"2 seçildi\" bilgisi ve JSON olarak dışa aktar işlemi bulunan araç çubuğu."
     },
 
     "systemStates": {

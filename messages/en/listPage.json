@@ -46,7 +46,7 @@
     "page": "Page {page}"
   },
   "selectionToolbar": {
-    "ariaLabel": "Bulk actions",
+    "ariaLabel": "Selection actions",
     "selectedCount": "{count} selected",
     "pendingLabel": "Updating…",
     "selectAllOnPage": "Select all {count} {itemLabel} on this page",

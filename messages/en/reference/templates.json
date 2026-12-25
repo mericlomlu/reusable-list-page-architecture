@@ -18,10 +18,10 @@
       "previewLabel": "Preview: a search field, an applied category filter, and two component rows each showing a status dot and label."
     },
     "selection": {
-      "title": "Selection & Bulk Actions",
-      "description": "Adds row-level selection that is deliberately kept out of the URL — it's page state, not shareable list state. SelectionToolbar appears once anything is checked and exposes page-owned bulk actions; the page renders its own selectable table because ResultsView doesn't model table headers, select-all, or indeterminate selection.",
+      "title": "Selection & Actions",
+      "description": "Adds row-level selection that is deliberately kept out of the URL — it's page state, not shareable list state. SelectionToolbar appears once anything is checked and exposes page-owned selection actions, such as exporting the selected records as JSON; the page renders its own selectable table because ResultsView doesn't model table headers, select-all, or indeterminate selection.",
       "exampleLabel": "Issues is the only example that needs it",
-      "previewLabel": "Preview: a selection toolbar reading 2 selected with a Change status action, above two checked issue rows."
+      "previewLabel": "Preview: a selection toolbar reading 2 selected with an Export JSON action, above two checked issue rows."
     },
     "systemStates": {
       "title": "System States",

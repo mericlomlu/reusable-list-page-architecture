@@ -101,16 +101,16 @@
       }
     },
     "selection-bulk-actions": {
-      "title": "Selection & Bulk Actions",
+      "title": "Selection & Actions",
       "description": "Client-only selection state and the toolbar that surfaces it, kept deliberately outside the shareable URL state above.",
-      "previewLabel": "Preview: a selection header reading \"2 selected\" with a page-owned action next to it.",
+      "previewLabel": "Preview: a selection header reading \"2 selected\" with a page-owned Export JSON action next to it.",
       "blocks": {
         "useSelection": {
           "summary": "Client-only selection state keyed by record id — selectedIds, selectedCount, isSelected, toggle, selectAll, removeMany, clear. A page remounts it, typically via a key derived from the active query, to reset selection when the result set changes.",
           "consumers": "Issues, currently the only example with row selection"
         },
         "SelectionToolbar": {
-          "summary": "Appears once selectedCount is above zero; shows the count, a \"Select all N on this page\" action while some visible rows are unchecked, and a page-owned actions slot for the actual bulk operations. A pending flag disables selection changes while a bulk action is in flight.",
+          "summary": "Appears once selectedCount is above zero; shows the count, a \"Select all N on this page\" action while some visible rows are unchecked, and a slot for page-owned selection actions, which Issues uses for Export JSON. An optional pending flag, for pages whose actions are asynchronous, disables the toolbar's selection controls while one is in flight.",
           "consumers": "Issues"
         },
         "JSON export helpers": {
@@ -149,7 +149,7 @@
   },
   "pageOwnedNote": {
     "heading": "What stays page-owned",
-    "description": "Item renderers (list rows, grid cards), query services, data sources (a backend mapping or mock records), filter option lists, and the toolbar that wires the controls above together all live in each example's own feature folder — for instance <code>src/features/components-example/</code> — never in the shared <code>src/features/list-page/</code> core. This page catalogs the primitives on their own; how they compose into a page is <templatesLink>Templates</templatesLink>."
+    "description": "Item renderers (list rows, grid cards), query services, data sources, filter option lists, and the toolbar that wires the controls above together all live in each example's own feature folder, never in the shared <code>src/features/list-page/</code> core. Components and Issues map backend responses (for instance in <code>src/features/components-example/</code>), while Deployments and Packages read mock records (for instance in <code>src/features/deployments-example/</code>). This page catalogs the primitives on their own; how they compose into a page is <templatesLink>Templates</templatesLink>."
   },
   "queryBoundaryExample": {
     "heading": "One config, three call sites",
