@@ -135,6 +135,16 @@ describe("TEST-03 parity captures", () => {
     assert.throws(() => frozenParityProblems(frozen, "{}"));
   });
 
+  test("the frozen Issues capture passes, and an edited record fails", () => {
+    const text = readRepositoryFile("contract/parity/issues.json");
+    const frozen = FROZEN_PARITY.find(({ domain }) => domain === "issues");
+    assert.ok(frozen);
+    assert.deepEqual(frozenParityProblems(frozen, text), []);
+    const edited = text.replace('"assignee": null', '"assignee": "none"');
+    assert.notEqual(edited, text);
+    assert.equal(frozenParityProblems(frozen, edited).length, 1);
+  });
+
   test("Issues keeps the source order of its updatedAt tie", () => {
     const { recordIds } = findCase(committed("issues"), "sort-updated-page-1");
     assert.deepEqual(recordIds.slice(1, 3), ["issue-200", "issue-199"]);

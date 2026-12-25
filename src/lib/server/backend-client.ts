@@ -1,5 +1,5 @@
 import "server-only";
-import createClient from "openapi-fetch";
+import createClient, { type Client } from "openapi-fetch";
 import type {
   components,
   operations,
@@ -9,13 +9,25 @@ import { getBackendApiUrl } from "./env.ts";
 import { type BackendErrorCode, type LogWriter, logRequest } from "./log.ts";
 
 const COMPONENTS_ROUTE = "/api/v1/components";
+const ISSUES_ROUTE = "/api/v1/issues";
 const TIMEOUT_MS = 5000;
 
-export type ComponentsPage =
-  components["schemas"]["PageResponseComponentResponse"];
+type ComponentResponse = components["schemas"]["ComponentResponse"];
+type IssueResponse = components["schemas"]["IssueResponse"];
+
 export type ComponentsPageQuery = NonNullable<
   operations["listComponents"]["parameters"]["query"]
 >;
+export type IssuesPageQuery = NonNullable<
+  operations["listIssues"]["parameters"]["query"]
+>;
+
+/** The backend's page envelope (API-01). */
+export interface BackendPage<TRecord> {
+  readonly records: TRecord[];
+  readonly total: number;
+  readonly page: number;
+}
 
 /** Replaceable in unit tests; production code passes none of these. */
 export interface BackendClientOptions {
@@ -39,8 +51,28 @@ export class BackendError extends Error {
   }
 }
 
-/** Checks the envelope only; `backend-mapping.ts` checks each record. */
-function isPageEnvelope(value: unknown): value is ComponentsPage {
+/** What every request shares; each domain adds its route and query. */
+interface RequestInitBase {
+  readonly headers: { readonly "X-Request-Id": string };
+  readonly cache: "no-store";
+  readonly redirect: "manual";
+  readonly signal: AbortSignal;
+}
+
+interface PageRequest<TResponse, TRecord> {
+  readonly route: keyof paths;
+  readonly get: (
+    client: Client<paths>,
+    init: RequestInitBase,
+  ) => Promise<{
+    readonly data?: BackendPage<TResponse>;
+    readonly response: Response;
+  }>;
+  readonly toRecord: (response: TResponse) => TRecord;
+}
+
+/** Checks the envelope only; `toRecord` checks each record. */
+function isPageEnvelope(value: unknown): boolean {
   if (typeof value !== "object" || value === null) return false;
   const { records, total, page } = value as Record<string, unknown>;
   return (
@@ -63,13 +95,14 @@ function transportErrorCode(
 }
 
 /**
- * Loads one page of components. Every failure is logged and thrown: there is
- * no retry, no cached copy and no substitute result (API-07).
+ * Loads and maps one page. Every request writes one log entry, after its
+ * records are mapped, and every failure is thrown: there is no retry, no
+ * cached copy and no substitute result (API-07).
  */
-export async function fetchComponentsPage(
-  query: ComponentsPageQuery,
-  options: BackendClientOptions = {},
-): Promise<ComponentsPage> {
+async function fetchPage<TResponse, TRecord>(
+  { route, get, toRecord }: PageRequest<TResponse, TRecord>,
+  options: BackendClientOptions,
+): Promise<BackendPage<TRecord>> {
   const {
     getBaseUrl = getBackendApiUrl,
     fetch: send = globalThis.fetch,
@@ -85,7 +118,7 @@ export async function fetchComponentsPage(
       {
         requestId,
         method: "GET",
-        routeTemplate: COMPONENTS_ROUTE,
+        routeTemplate: route,
         status,
         durationMs: Math.round(performance.now() - startedAt),
         errorCode,
@@ -114,21 +147,60 @@ export async function fetchComponentsPage(
     },
   });
   const signal = AbortSignal.timeout(timeoutMs);
-  const result = await client
-    .GET(COMPONENTS_ROUTE, {
-      params: { query },
-      headers: { "X-Request-Id": requestId },
-      cache: "no-store",
-      // A redirect is a non-2xx answer, not a reason to call another address.
-      redirect: "manual",
-      signal,
-    })
-    .catch((error: unknown) => {
-      throw fail(transportErrorCode(error, signal));
-    });
+  const { data, response } = await get(client, {
+    headers: { "X-Request-Id": requestId },
+    cache: "no-store",
+    // A redirect is a non-2xx answer, not a reason to call another address.
+    redirect: "manual",
+    signal,
+  }).catch((error: unknown) => {
+    throw fail(transportErrorCode(error, signal));
+  });
 
-  if (!result.response.ok) throw fail("BACKEND_STATUS");
-  if (!isPageEnvelope(result.data)) throw fail("BACKEND_INVALID_ENVELOPE");
+  if (!response.ok) throw fail("BACKEND_STATUS");
+  if (!data || !isPageEnvelope(data)) throw fail("BACKEND_INVALID_ENVELOPE");
+
+  let records: TRecord[];
+  try {
+    records = data.records.map((record) => toRecord(record));
+  } catch {
+    // The mapper's error is never read: it could quote the record (API-08).
+    throw fail("BACKEND_INVALID_RECORD");
+  }
   log();
-  return result.data;
+  return { records, total: data.total, page: data.page };
+}
+
+/** Loads one page of components; `toRecord` throws on a malformed one. */
+export function fetchComponentsPage<TRecord>(
+  query: ComponentsPageQuery,
+  toRecord: (response: ComponentResponse) => TRecord,
+  options: BackendClientOptions = {},
+): Promise<BackendPage<TRecord>> {
+  return fetchPage(
+    {
+      route: COMPONENTS_ROUTE,
+      get: (client, init) =>
+        client.GET(COMPONENTS_ROUTE, { ...init, params: { query } }),
+      toRecord,
+    },
+    options,
+  );
+}
+
+/** Loads one page of issues; `toRecord` throws on a malformed one. */
+export function fetchIssuesPage<TRecord>(
+  query: IssuesPageQuery,
+  toRecord: (response: IssueResponse) => TRecord,
+  options: BackendClientOptions = {},
+): Promise<BackendPage<TRecord>> {
+  return fetchPage(
+    {
+      route: ISSUES_ROUTE,
+      get: (client, init) =>
+        client.GET(ISSUES_ROUTE, { ...init, params: { query } }),
+      toRecord,
+    },
+    options,
+  );
 }

@@ -3,7 +3,8 @@ import type { RepositoryFile } from "./repository.ts";
 import { descendants, lineOf, parseScript } from "./source-text.ts";
 
 const MAP_FILE = /^e2e\/feature-maps\/[^/]+\.md$/;
-const SPEC_FILE = /^e2e\/.+\.(?:spec|test)\.[cm]?[jt]sx?$/;
+/** The same files as `testMatch` in playwright.config.ts; others never run. */
+const SPEC_FILE = /^e2e\/.+\.spec\.ts$/;
 const ROW_ID = /^[A-Z]{2,}-\d{2,}$/;
 const TITLE_ID = /\b[A-Z]{2,}-\d{2,}\b/g;
 
@@ -79,9 +80,15 @@ function readSpec(file: RepositoryFile): Findings {
   return { ids, problems };
 }
 
+function repeated(entries: readonly Located[]): string[] {
+  return entries
+    .filter(({ id }, index) => entries.findIndex((e) => e.id === id) !== index)
+    .map(({ id, at }) => `${at} repeats ${id}`);
+}
+
 /**
- * TEST-06: every Feature Map row has a Playwright test whose literal title
- * names its ID, and every Playwright test names one existing row.
+ * TEST-06: Feature Map rows and Playwright tests match one to one, by the ID
+ * that a test's literal title names.
  */
 export function featureMapViolations(
   files: readonly RepositoryFile[],
@@ -94,9 +101,8 @@ export function featureMapViolations(
   const tested = new Set(tests.map(({ id }) => id));
   return [
     ...[...maps, ...specs].flatMap(({ problems }) => problems),
-    ...rows
-      .filter(({ id }, index) => rows.findIndex((r) => r.id === id) !== index)
-      .map(({ id, at }) => `${at} repeats ${id}`),
+    ...repeated(rows),
+    ...repeated(tests),
     ...rows
       .filter(({ id }) => !tested.has(id))
       .map(({ id, at }) => `${at} ${id} has no test`),

@@ -32,6 +32,58 @@
         "required" : [ "category", "description", "framework", "id", "name", "status", "updatedAt" ],
         "type" : "object"
       },
+      "IssueResponse" : {
+        "properties" : {
+          "assignee" : {
+            "nullable" : true,
+            "properties" : {
+              "id" : {
+                "type" : "string"
+              },
+              "initials" : {
+                "type" : "string"
+              },
+              "name" : {
+                "type" : "string"
+              }
+            },
+            "required" : [ "id", "initials", "name" ],
+            "type" : "object"
+          },
+          "createdAt" : {
+            "format" : "date",
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "label" : {
+            "enum" : [ "bug", "enhancement", "ux", "content", "docs", "performance" ],
+            "type" : "string"
+          },
+          "number" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "priority" : {
+            "enum" : [ "high", "medium", "low" ],
+            "type" : "string"
+          },
+          "status" : {
+            "enum" : [ "open", "in_progress", "closed" ],
+            "type" : "string"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "updatedAt" : {
+            "format" : "date",
+            "type" : "string"
+          }
+        },
+        "required" : [ "assignee", "createdAt", "id", "label", "number", "priority", "status", "title", "updatedAt" ],
+        "type" : "object"
+      },
       "PageResponseComponentResponse" : {
         "properties" : {
           "page" : {
@@ -41,6 +93,26 @@
           "records" : {
             "items" : {
               "$ref" : "#/components/schemas/ComponentResponse"
+            },
+            "type" : "array"
+          },
+          "total" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "page", "records", "total" ],
+        "type" : "object"
+      },
+      "PageResponseIssueResponse" : {
+        "properties" : {
+          "page" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "records" : {
+            "items" : {
+              "$ref" : "#/components/schemas/IssueResponse"
             },
             "type" : "array"
           },
@@ -144,6 +216,92 @@
         },
         "summary" : "List components",
         "tags" : [ "components" ]
+      }
+    },
+    "/api/v1/issues" : {
+      "get" : {
+        "operationId" : "listIssues",
+        "parameters" : [ {
+          "description" : "Case-insensitive literal text to find in the title or number. Absent or blank text matches every issue",
+          "in" : "query",
+          "name" : "search",
+          "schema" : {
+            "maxLength" : 200,
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "status",
+          "schema" : {
+            "enum" : [ "open", "in_progress", "closed" ],
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "priority",
+          "schema" : {
+            "enum" : [ "high", "medium", "low" ],
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "label",
+          "schema" : {
+            "enum" : [ "bug", "enhancement", "ux", "content", "docs", "performance" ],
+            "type" : "string"
+          }
+        }, {
+          "description" : "The value unassigned matches issues without an assignee",
+          "in" : "query",
+          "name" : "assignee",
+          "schema" : {
+            "enum" : [ "unassigned", "nora-vance", "idris-cole", "priya-shah", "owen-baxter" ],
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "sort",
+          "schema" : {
+            "default" : "updated",
+            "enum" : [ "updated", "created" ],
+            "type" : "string"
+          }
+        }, {
+          "description" : "A page past the end returns the last page",
+          "in" : "query",
+          "name" : "page",
+          "schema" : {
+            "default" : 1,
+            "format" : "int32",
+            "maximum" : 1000000,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "pageSize",
+          "schema" : {
+            "default" : 8,
+            "format" : "int32",
+            "maximum" : 50,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResponseIssueResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "List issues",
+        "tags" : [ "issues" ]
       }
     }
   },

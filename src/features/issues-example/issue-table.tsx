@@ -13,7 +13,6 @@ interface IssueTableProps {
   allSelected: boolean;
   someSelected: boolean;
   onToggleAll: () => void;
-  disabled?: boolean;
   className?: string;
 }
 
@@ -32,7 +31,6 @@ export function IssueTable({
   allSelected,
   someSelected,
   onToggleAll,
-  disabled = false,
   className,
 }: IssueTableProps) {
   const t = useTranslations("issuesExample");
@@ -49,7 +47,6 @@ export function IssueTable({
                   checked={allSelected}
                   indeterminate={someSelected}
                   onCheckedChange={onToggleAll}
-                  disabled={disabled}
                   aria-label={
                     allSelected
                       ? t("table.deselectAllOnPage")
@@ -91,7 +88,6 @@ export function IssueTable({
               record={record}
               selected={isSelected(record.id)}
               onToggle={() => onToggle(record.id)}
-              disabled={disabled}
             />
           ))}
         </tbody>

@@ -7,7 +7,12 @@ import { queryComponents, queryComponentsWith } from "./query-service.ts";
 
 type Query = Parameters<typeof queryComponents>[0];
 type FetchPage = Parameters<typeof queryComponentsWith>[0]["fetchPage"];
-type ComponentsPage = Awaited<ReturnType<FetchPage>>;
+type ComponentResponse = Parameters<Parameters<FetchPage>[1]>[0];
+interface ComponentsPage {
+  readonly records: readonly ComponentResponse[];
+  readonly total: number;
+  readonly page: number;
+}
 type ComponentsPageQuery = Parameters<FetchPage>[0];
 
 const EMPTY = { records: [], total: 0, page: 1 };
@@ -40,9 +45,10 @@ async function run(
   const steps: (number | ComponentsPageQuery)[] = [];
   const result = await queryComponentsWith(
     {
-      fetchPage: (sent) => {
+      fetchPage: async (sent, toRecord) => {
         steps.push(sent);
-        return respond();
+        const { records, total, page } = await respond();
+        return { records: records.map(toRecord), total, page };
       },
       wait: async (ms) => {
         steps.push(ms);

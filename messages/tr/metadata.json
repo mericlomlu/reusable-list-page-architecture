@@ -12,9 +12,9 @@
   },
   "issuesPage": {
     "title": "Sorunlar",
-    "description": "Çalışma alanındaki işleri takip edin ve önceliklendirin. Birden fazla sorunun durumunu aynı anda değiştirmek için satırları seçin.",
+    "description": "Çalışma alanındaki işleri takip edin ve önceliklendirin. Sorunları JSON olarak dışa aktarmak için satırları seçin.",
     "seoTitle": "Sorunlar Listesi Örneği",
-    "seoDescription": "URL tabanlı filtreler, sıralama, satır seçimi ve toplu işlemler içeren, yeniden kullanılabilir liste sayfası üzerine kurulu bir Next.js demosu.",
+    "seoDescription": "URL tabanlı filtreler, sıralama, satır seçimi ve JSON dışa aktarma içeren, yeniden kullanılabilir liste sayfası üzerine kurulu bir Next.js demosu.",
     "eyebrow": "02 / Örnekler"
   },
   "deploymentsPage": {

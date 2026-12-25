@@ -3,7 +3,7 @@
 
   "summaryParagraph1": "Ortak liste sayfası çekirdeği, tekrar eden davranışları kapsar: tipli URL ayrıştırma ve serileştirme, arama ve filtre kontrolleri, sıralama, görünüm değiştirme, sonuç düzenleri, sayfalama, etkin filtre bağlantıları, sekmeler, seçim davranışları ve sistem durumları.",
 
-  "summaryParagraph2": "Her özellik, kendine özgü kararları bu çekirdeğin dışında tutar: kayıt türleri, mock veriler, filtre seçenekleri, sorgu servisleri, araç çubuğu düzeni, satırlar, kartlar, durum gösterimleri ve toplu işlem davranışları. Yeni örnekler, ortak yapı taşlarının iç uygulamasını değiştirmeden onları kullanır.",
+  "summaryParagraph2": "Her özellik, kendine özgü kararları bu çekirdeğin dışında tutar: kayıt türleri, veri kaynakları, filtre seçenekleri, sorgu servisleri, araç çubuğu düzeni, satırlar, kartlar, durum gösterimleri ve seçim işlemleri. Yeni örnekler, ortak yapı taşlarının iç uygulamasını değiştirmeden onları kullanır.",
 
   "usedByLabel": "{consumers} tarafından kullanılır.",
 
@@ -127,7 +127,7 @@
     "selection-bulk-actions": {
       "title": "Seçim ve Toplu İşlemler",
       "description": "Yalnızca client tarafında tutulan seçim durumu ve bunu kullanan araç çubuğu. Bu durum bilinçli olarak paylaşılabilir URL durumunun dışında tutulur.",
-      "previewLabel": "Önizleme: \"2 seçildi\" bilgisinin ve sayfaya özgü toplu işlemin yer aldığı seçim araç çubuğu.",
+      "previewLabel": "Önizleme: \"2 seçildi\" bilgisinin ve sayfaya özgü işlemin yer aldığı seçim araç çubuğu.",
 
       "blocks": {
         "useSelection": {
@@ -138,6 +138,11 @@
         "SelectionToolbar": {
           "summary": "selectedCount sıfırdan büyük olduğunda görünür. Seçili kayıt sayısını, gerektiğinde \"Bu sayfadaki N öğenin tümünü seç\" işlemini ve sayfaya özgü toplu işlemler için bir actions alanını gösterir. Bir toplu işlem sürerken pending durumu seçim değişikliklerini devre dışı bırakır.",
           "consumers": "Sorunlar"
+        },
+
+        "JSON export helpers": {
+          "summary": "selectVisibleRecords, geçerli sayfadaki seçili kayıtları ekrandaki sırayla döndürür; serializeRecords bu kayıtları değiştirmeden girintili JSON metnine çevirir; downloadJson ise metni tarayıcıda dosya olarak indirir. Sunucuya hiçbir şey gönderilmez; downloadJson yalnızca tarayıcıda çalışır.",
+          "consumers": "Sorunlar (seçim araç çubuğundaki JSON olarak dışa aktar işlemi)"
         }
       }
     },
@@ -169,7 +174,7 @@
         },
 
         "DemoState helpers": {
-          "summary": "DemoState ve parseDemoState, örnek sayfaların ve mock Route Handler'ların desteklediği ?demoState= parametresini okur: default, loading, empty veya error. Böylece sistem durumları ek bir araca gerek kalmadan doğrudan URL üzerinden görüntülenebilir. simulateLatency ise Route Handler yanıtına yapay gecikme ekler.",
+          "summary": "DemoState ve parseDemoState, örnek sayfaların ve Route Handler'ların desteklediği ?demoState= parametresini okur: default, loading, empty veya error. Böylece sistem durumları ek bir araca gerek kalmadan doğrudan URL üzerinden görüntülenebilir. simulateLatency ise Route Handler yanıtına yapay gecikme ekler.",
           "consumers": "tüm /api/* rotaları ve örnek page.tsx dosyaları"
         }
       }
@@ -178,7 +183,7 @@
 
   "pageOwnedNote": {
     "heading": "Sayfaya özgü neler kalır?",
-    "description": "Liste satırları ve grid kartları gibi render bileşenleri, sorgu servisleri, mock veriler, filtre seçenekleri ve ortak kontrolleri bir araya getiren araç çubuğu her örneğin kendi feature klasöründe tutulur. Örneğin <code>src/features/components-example/</code>. Bunlar hiçbir zaman ortak <code>src/features/list-page/</code> çekirdeğinin içine taşınmaz. Bu sayfa yapı taşlarını tek tek gösterir; bir sayfada nasıl bir araya geldiklerini görmek için <templatesLink>Şablonlar</templatesLink> bölümüne bakabilirsiniz."
+    "description": "Liste satırları ve grid kartları gibi render bileşenleri, sorgu servisleri, veri kaynakları (backend eşlemesi veya mock kayıtlar), filtre seçenekleri ve ortak kontrolleri bir araya getiren araç çubuğu her örneğin kendi feature klasöründe tutulur. Örneğin <code>src/features/components-example/</code>. Bunlar hiçbir zaman ortak <code>src/features/list-page/</code> çekirdeğinin içine taşınmaz. Bu sayfa yapı taşlarını tek tek gösterir; bir sayfada nasıl bir araya geldiklerini görmek için <templatesLink>Şablonlar</templatesLink> bölümüne bakabilirsiniz."
   },
 
   "queryBoundaryExample": {

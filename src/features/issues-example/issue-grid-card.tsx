@@ -15,14 +15,12 @@ interface IssueGridCardProps {
   record: IssueRecord;
   selected: boolean;
   onToggle: () => void;
-  disabled?: boolean;
 }
 
 export function IssueGridCard({
   record,
   selected,
   onToggle,
-  disabled = false,
 }: IssueGridCardProps) {
   const locale = useLocale();
   const t = useTranslations("issuesExample");
@@ -35,7 +33,6 @@ export function IssueGridCard({
         <Checkbox
           checked={selected}
           onCheckedChange={onToggle}
-          disabled={disabled}
           aria-label={t("card.selectIssue", {
             number: record.number,
             title: record.title,

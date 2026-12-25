@@ -1,7 +1,7 @@
 {
   "pageDescription": "Templates shows how these compose into four layers. This page turns that around: every primitive in <code>src/features/list-page/</code> on its own — what it renders, whether it's a Server Component, a Client Component, or a client hook, and which examples actually use it.",
   "summaryParagraph1": "The shared list-page core owns the repeatable mechanics: typed URL parsing and serialization, search and filter controls, sorting, view switching, result layouts, pagination, active-filter links, tabs, selection primitives, and system states.",
-  "summaryParagraph2": "Each feature keeps its domain decisions outside that core—record types, mock data, filter options, query services, toolbar composition, rows, cards, status presentation, and bulk behavior. New examples compose these primitives without changing their underlying implementation.",
+  "summaryParagraph2": "Each feature keeps its domain decisions outside that core—record types, data sources, filter options, query services, toolbar composition, rows, cards, status presentation, and selection actions. New examples compose these primitives without changing their underlying implementation.",
   "usedByLabel": "Used by {consumers}.",
   "categories": {
     "structure-results": {
@@ -103,7 +103,7 @@
     "selection-bulk-actions": {
       "title": "Selection & Bulk Actions",
       "description": "Client-only selection state and the toolbar that surfaces it, kept deliberately outside the shareable URL state above.",
-      "previewLabel": "Preview: a selection header reading \"2 selected\" with a page-owned bulk action next to it.",
+      "previewLabel": "Preview: a selection header reading \"2 selected\" with a page-owned action next to it.",
       "blocks": {
         "useSelection": {
           "summary": "Client-only selection state keyed by record id — selectedIds, selectedCount, isSelected, toggle, selectAll, removeMany, clear. A page remounts it, typically via a key derived from the active query, to reset selection when the result set changes.",
@@ -112,12 +112,16 @@
         "SelectionToolbar": {
           "summary": "Appears once selectedCount is above zero; shows the count, a \"Select all N on this page\" action while some visible rows are unchecked, and a page-owned actions slot for the actual bulk operations. A pending flag disables selection changes while a bulk action is in flight.",
           "consumers": "Issues"
+        },
+        "JSON export helpers": {
+          "summary": "selectVisibleRecords keeps the selected records of the current page in display order, serializeRecords turns them into indented JSON unchanged, and downloadJson hands the text to the browser as a file. Nothing is sent to a server; downloadJson runs in the browser only.",
+          "consumers": "Issues (Export JSON in the selection toolbar)"
         }
       }
     },
     "system-states": {
       "title": "Loading, Empty, Error & Demo-State Recovery",
-      "description": "The shared presentation for every state a list can be in, plus the recovery hook and query parameter every mock endpoint uses to simulate them on demand.",
+      "description": "The shared presentation for every state a list can be in, plus the recovery hook and query parameter every example uses to simulate them on demand.",
       "previewLabel": "Preview: a loading skeleton bar, a no-results indicator, and a retry indicator stacked together.",
       "blocks": {
         "ListSkeleton": {
@@ -137,7 +141,7 @@
           "consumers": "every example's error.tsx"
         },
         "DemoState helpers": {
-          "summary": "DemoState and parseDemoState read an explicit ?demoState= query parameter (default, loading, empty, or error) that every mock Route Handler and example page accepts, so any state can be previewed without special tooling; simulateLatency adds an artificial delay to a Route Handler response.",
+          "summary": "DemoState and parseDemoState read an explicit ?demoState= query parameter (default, loading, empty, or error) that every Route Handler and example page accepts, so any state can be previewed without special tooling; simulateLatency adds an artificial delay to a Route Handler response.",
           "consumers": "every /api/* route and example page.tsx"
         }
       }
@@ -145,7 +149,7 @@
   },
   "pageOwnedNote": {
     "heading": "What stays page-owned",
-    "description": "Item renderers (list rows, grid cards), query services, mock data, filter option lists, and the toolbar that wires the controls above together all live in each example's own feature folder — for instance <code>src/features/components-example/</code> — never in the shared <code>src/features/list-page/</code> core. This page catalogs the primitives on their own; how they compose into a page is <templatesLink>Templates</templatesLink>."
+    "description": "Item renderers (list rows, grid cards), query services, data sources (a backend mapping or mock records), filter option lists, and the toolbar that wires the controls above together all live in each example's own feature folder — for instance <code>src/features/components-example/</code> — never in the shared <code>src/features/list-page/</code> core. This page catalogs the primitives on their own; how they compose into a page is <templatesLink>Templates</templatesLink>."
   },
   "queryBoundaryExample": {
     "heading": "One config, three call sites",

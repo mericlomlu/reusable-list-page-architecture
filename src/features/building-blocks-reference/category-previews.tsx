@@ -76,7 +76,7 @@ export function SelectionCategoryPreview() {
       <span className="hidden sm:inline">Select all 24</span>
       <span className="flex items-center gap-1">
         <CheckIcon className="size-2.5" strokeWidth={2.4} />
-        Change status
+        Export JSON
       </span>
     </div>
   );

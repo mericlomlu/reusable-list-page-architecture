@@ -6,7 +6,8 @@ export type BackendErrorCode =
   | "BACKEND_UNREACHABLE"
   | "BACKEND_STATUS"
   | "BACKEND_INVALID_JSON"
-  | "BACKEND_INVALID_ENVELOPE";
+  | "BACKEND_INVALID_ENVELOPE"
+  | "BACKEND_INVALID_RECORD";
 
 export interface RequestLogEntry {
   readonly requestId: string;

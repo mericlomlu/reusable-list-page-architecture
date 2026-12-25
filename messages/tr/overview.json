@@ -1,7 +1,7 @@
 {
   "hero": {
     "heading": "Tek bir liste sayfası sistemi. Dört farklı kullanım alanı.",
-    "description": "URL tabanlı arama, filtreleme, sıralama, sayfalama, görünüm değiştirme, seçim, toplu işlemler ve sistem durumlarını tek bir yeniden kullanılabilir Next.js mimarisi üzerinde gösteren interaktif bir proje.",
+    "description": "URL tabanlı arama, filtreleme, sıralama, sayfalama, görünüm değiştirme, seçim, JSON dışa aktarma ve sistem durumlarını tek bir yeniden kullanılabilir Next.js mimarisi üzerinde gösteren interaktif bir proje.",
     "exploreExamples": "Örnekleri keşfet",
     "readArchitecture": "Mimariyi incele"
   },
@@ -31,8 +31,8 @@
       },
       "issues": {
         "title": "Sorunlar",
-        "description": "Ortak mimariyi tablo görünümü, satır seçimi, tümünü seçme ve demo amaçlı toplu durum işlemleriyle genişleten bir sorun takip örneği.",
-        "tags": ["Satır seçimi", "Toplu işlemler", "Hata yönetimi"]
+        "description": "Ortak mimariyi tablo görünümü, satır seçimi, tümünü seçme ve seçili satırları JSON olarak dışa aktarma özellikleriyle genişleten bir sorun takip örneği.",
+        "tags": ["Satır seçimi", "JSON dışa aktarma", "Durum sekmeleri"]
       },
       "deployments": {
         "title": "Dağıtımlar",
@@ -60,11 +60,11 @@
       "Yüklenme, boş ve hata durumları"
     ],
     "pageOwnedItems": [
-      "Türler ve örnek veriler",
+      "Türler ve veri kaynağı (backend eşlemesi veya örnek veriler)",
       "Sorgu yapılandırması ve servisi",
       "Araç çubuğu düzeni",
       "Satırlar, kartlar ve sayfaya özgü sunum",
-      "Gerektiğinde toplu işlem davranışları"
+      "Gerektiğinde seçim işlemleri"
     ]
   },
   "referenceNavigation": {

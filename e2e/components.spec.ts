@@ -1,10 +1,18 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import parity from "../contract/parity/components.json" with { type: "json" };
 import en from "../messages/en/componentsExample.json" with { type: "json" };
 import enList from "../messages/en/listPage.json" with { type: "json" };
 import tr from "../messages/tr/componentsExample.json" with { type: "json" };
 import { startBackend, stopBackend } from "./backend-container.ts";
+import {
+  button,
+  choose,
+  expectAccessible,
+  expectQuery,
+  expectRestored,
+  expectVisibleFocus,
+  tabTo,
+} from "./page-helpers.ts";
 
 const PATH = "/en/examples/components";
 const API_PATH = "/api/components";
@@ -34,36 +42,6 @@ async function expectCase(page: Page, id: string): Promise<void> {
       (recordId) => `${RECORDS.get(recordId)?.category}/${recordId}`,
     ),
   );
-}
-
-async function expectQuery(page: Page, query: string): Promise<void> {
-  await expect(page).toHaveURL((url) => url.search === query);
-}
-
-/** Checks a state, reloads the URL and checks that the state came back. */
-async function expectRestored(
-  page: Page,
-  query: string,
-  expectState: () => Promise<void>,
-): Promise<void> {
-  await expectQuery(page, query);
-  await expectState();
-  await page.reload();
-  await expectQuery(page, query);
-  await expectState();
-}
-
-function button(page: Page, name: string | RegExp): Locator {
-  return page.getByRole("button", { name, exact: true });
-}
-
-async function choose(
-  page: Page,
-  trigger: string | RegExp,
-  option: string,
-): Promise<void> {
-  await button(page, trigger).click();
-  await page.getByRole("menuitemradio", { name: option, exact: true }).click();
 }
 
 function searchField(page: Page): Locator {
@@ -130,11 +108,20 @@ test("COMP-04 search matches literally and survives a reload", async ({
     await expectCase(page, "search-across-columns");
     await expect(searchField(page)).toHaveValue("menu");
   });
-  // "tab_group" would match "Tab Group" if "_" were a wildcard.
-  await searchField(page).fill("tab_group");
-  await expectQuery(page, "?search=tab_group");
-  await expect(page.getByText(en.results.emptyFiltered.title)).toBeVisible();
-  await expect(recordKeys(page)).toHaveCount(0);
+  // As wildcards, "_" and "%" would match "Tab Group", and "%" everything.
+  for (const [search, query] of [
+    ["tab_group", "?search=tab_group"],
+    ["tab%group", "?search=tab%25group"],
+    ["%", "?search=%25"],
+  ]) {
+    await searchField(page).fill(search);
+    await expectRestored(page, query, async () => {
+      await expect(
+        page.getByText(en.results.emptyFiltered.title),
+      ).toBeVisible();
+      await expect(recordKeys(page)).toHaveCount(0);
+    });
+  }
   // Searches that the backend would reject or read as blank find nothing.
   for (const search of ["a".repeat(201), "%00", "tab%00", "%1F"]) {
     await page.goto(`${PATH}?search=${search}`);
@@ -292,31 +279,6 @@ test.describe("with the backend stopped", () => {
   });
 });
 
-/** Moves focus with Tab alone and checks that the focus can be seen. */
-async function tabTo(page: Page, target: Locator): Promise<void> {
-  for (let presses = 0; presses < 60; presses += 1) {
-    await page.keyboard.press("Tab");
-    if (await target.evaluate((node) => node === document.activeElement)) {
-      return expectVisibleFocus(target);
-    }
-  }
-  throw new Error("Tab never reached the control.");
-}
-
-/** The search field draws its outline on the box around the input. */
-async function expectVisibleFocus(target: Locator): Promise<void> {
-  await expect(target).toBeFocused();
-  await expect(target).toBeInViewport();
-  const hasOutline = await target.evaluate((node) =>
-    [node, node.parentElement].some((element) => {
-      if (!element) return false;
-      const { outlineStyle, outlineWidth } = getComputedStyle(element);
-      return outlineStyle !== "none" && Number.parseFloat(outlineWidth) >= 1;
-    }),
-  );
-  expect(hasOutline).toBe(true);
-}
-
 test("COMP-12 filter, sort and page with the keyboard only", async ({
   page,
 }) => {
@@ -352,16 +314,6 @@ test("COMP-12 filter, sort and page with the keyboard only", async ({
   await expectQuery(page, "?category=forms&sort=name&page=2");
   await expect(page.getByText(`Showing 9–${total} of ${total}`)).toBeVisible();
 });
-
-async function expectAccessible(page: Page, state: string): Promise<void> {
-  const { violations } = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .analyze();
-  const found = violations.flatMap(({ id, nodes }) =>
-    nodes.map(({ html, failureSummary }) => ({ id, html, failureSummary })),
-  );
-  expect(found, state).toEqual([]);
-}
 
 async function expectAccessibleStates(
   page: Page,

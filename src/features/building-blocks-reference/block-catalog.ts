@@ -71,6 +71,7 @@ export const SELECTION_CATEGORY: BuildingBlockCategory = {
   blocks: [
     { name: "useSelection", boundary: "Client Hook" },
     { name: "SelectionToolbar", boundary: "Client Component" },
+    { name: "JSON export helpers", boundary: "Universal" },
   ],
 };
 

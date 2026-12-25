@@ -1,7 +1,7 @@
 {
   "hero": {
     "heading": "One list-page system. Four distinct product surfaces.",
-    "description": "An interactive showcase of URL-driven search, filtering, sorting, pagination, view switching, selection, bulk actions, and explicit system states—built from one reusable Next.js architecture.",
+    "description": "An interactive showcase of URL-driven search, filtering, sorting, pagination, view switching, selection, JSON export, and explicit system states—built from one reusable Next.js architecture.",
     "exploreExamples": "Explore examples",
     "readArchitecture": "Read the architecture"
   },
@@ -31,8 +31,8 @@
       },
       "issues": {
         "title": "Issues",
-        "description": "An issue tracker that extends the shared foundation with semantic table rendering, row selection, select-all, and demo-only bulk status actions.",
-        "tags": ["Row selection", "Bulk actions", "Failure recovery"]
+        "description": "An issue tracker that extends the shared foundation with semantic table rendering, row selection, select-all, and a JSON export of the selected rows.",
+        "tags": ["Row selection", "JSON export", "Status tabs"]
       },
       "deployments": {
         "title": "Deployments",
@@ -60,11 +60,11 @@
       "Loading, empty, and error states"
     ],
     "pageOwnedItems": [
-      "Types and mock records",
+      "Types and data source (backend mapping or mock records)",
       "Query configuration and service",
       "Toolbar composition",
       "Rows, cards, and domain presentation",
-      "Bulk-action behavior where applicable"
+      "Selection actions where applicable"
     ]
   },
   "referenceNavigation": {

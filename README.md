@@ -21,7 +21,7 @@ List-heavy product surfaces often duplicate URL-state and system-state logic, or
 | Example | What it demonstrates | Link |
 | --- | --- | --- |
 | Components | Multi-select framework filter, category and status filters, sorting, pagination, list/grid views | [/examples/components](https://list.mericlomlu.com/examples/components) |
-| Issues | URL-driven status tabs, priority, label, and assignee filters, semantic selectable table (list rows on phones) and grid view, row and page-scoped select-all, indeterminate selection, demo-only bulk status actions, failure recovery that preserves selection | [/examples/issues](https://list.mericlomlu.com/examples/issues) |
+| Issues | URL-driven status tabs, priority, label, and assignee filters, semantic selectable table (list rows on phones) and grid view, row and page-scoped select-all, indeterminate selection, JSON export of the selected records | [/examples/issues](https://list.mericlomlu.com/examples/issues) |
 | Deployments | Environment, branch, status, and date-range filters, a five-state deployment lifecycle (queued, building, ready, failed, canceled) with its own status glyphs, relative-time formatting | [/examples/deployments](https://list.mericlomlu.com/examples/deployments) |
 | Packages | Dependency-type and update-status filters, package version ordering, installed vs. latest version, list/grid rendering | [/examples/packages](https://list.mericlomlu.com/examples/packages) |
 
@@ -35,7 +35,7 @@ URL search params → shared parser → page-owned query service → server-rend
 - Server Components parse the URL and query the matching feature's data.
 - Focused Client Components update URL state (toolbar controls) or manage temporary interaction state (selection).
 - Each example page and its matching Route Handler are separate entry points into the same page-owned query service, which returns one filtered, sorted page — the page never fetches its own Route Handler.
-- The Components query service asks the Spring Boot backend, through a server-only client in `src/lib/server/`. A backend failure shows the error state; nothing replaces it with mock data. Issues, Deployments, and Packages still query feature-owned in-memory datasets.
+- The Components and Issues query services ask the Spring Boot backend, through a server-only client in `src/lib/server/`. A backend failure shows the error state; nothing replaces it with mock data. Deployments and Packages still query feature-owned in-memory datasets.
 
 See [`/reference/architecture`](https://list.mericlomlu.com/reference/architecture) for the full request-to-render walkthrough.
 
@@ -43,12 +43,12 @@ See [`/reference/architecture`](https://list.mericlomlu.com/reference/architectu
 
 | Shared core — `src/features/list-page/` | Feature-owned — `src/features/*-example/` |
 | --- | --- |
-| Query parsing, validation, and serialization (`query-state.ts`) | Types and mock records (Components: the mapping from backend responses) |
+| Query parsing, validation, and serialization (`query-state.ts`) | Types and mock records (Components, Issues: the mapping from backend responses) |
 | Search, filter, sort, and view controls, plus the mobile filter sheet | `ListQueryConfig`, including allowed filter values |
 | Results layouts (list rows, `GridCard`), date formatting, and `paginate()` | Query service (filtering and sorting) |
 | Pagination, active-filter links, and tabs (`buildFilterLinks`, `buildTabLinks`) | Toolbar composition and filter labels |
-| Selection primitives (`use-selection`) | Rows, cards, and domain presentation |
-| Loading, empty, and error states | Bulk behavior, where applicable |
+| Selection primitives (`use-selection`) and JSON export of the selected records (`export-json.ts`) | Rows, cards, and domain presentation |
+| Loading, empty, and error states | Selection actions, where applicable |
 | Page shell, including the live URL query strip | Route Handler, where applicable |
 
 Features compose the shared core without modifying it.
@@ -72,7 +72,7 @@ The app is available in English and Turkish through [next-intl](https://next-int
 - Messages are split per feature under `messages/<locale>/` and loaded in `src/i18n/request.ts`.
 - Filter and sort *values* in the URL are locale-independent; only their display labels are translated, so a shared link works in either language.
 
-## Mock API
+## JSON API
 
 Each example also has a JSON Route Handler that calls the same query service as its page and accepts the same query parameters, including `demoState`:
 
@@ -80,7 +80,7 @@ Each example also has a JSON Route Handler that calls the same query service as 
 curl "http://localhost:3000/api/components?search=button&sort=name"
 ```
 
-Endpoints: `/api/components`, `/api/issues`, `/api/deployments`, and `/api/packages`. Issues also has `POST /api/issues/bulk`, which accepts `{ "ids": [...], "status": "..." }` and returns a mock response without saving anything.
+Endpoints: `/api/components`, `/api/issues`, `/api/deployments`, and `/api/packages`. All of them are read-only.
 
 ## Adding a list page
 
@@ -102,7 +102,7 @@ The [Components example](src/features/components-example/) is the smallest compl
 
 ## System states and demo parameters
 
-Every example supports intentional loading, empty, and error states through the same page-owned query service used by its Server Component page and matching mock Route Handler. An explicit `demoState` query parameter selects the state:
+Every example supports intentional loading, empty, and error states through the same page-owned query service used by its Server Component page and matching Route Handler. An explicit `demoState` query parameter selects the state:
 
 - `?demoState=loading`
 - `?demoState=empty`
@@ -110,7 +110,7 @@ Every example supports intentional loading, empty, and error states through the 
 
 Try it: [Components — loading](https://list.mericlomlu.com/examples/components?demoState=loading) · [Issues — error](https://list.mericlomlu.com/examples/issues?demoState=error)
 
-Issues also exposes an independent `bulkDemoState=error` parameter to simulate a failed bulk status update ([Issues — bulk failure](https://list.mericlomlu.com/examples/issues?bulkDemoState=error)) without affecting the list's own demo state. Nothing here is persisted — bulk status changes return a mock response, and the underlying dataset is unchanged on the next fetch.
+Issues exports the selected records as a JSON file, in display order and exactly as the API returns them. The export runs in the browser and covers the current page only: changing the search, filters, sort, or page clears the selection.
 
 ## Accessibility and responsive behavior
 
@@ -119,7 +119,7 @@ Issues also exposes an independent `bulkDemoState=error` parameter to simulate a
 - Status uses distinct glyphs plus text labels, and Issues priority uses signal bars plus text, so nothing relies on color alone.
 - Accessible mobile navigation drawer (focus trap, Escape to close, focus restoration) and a semantic, keyboard-navigable Issues table with select-all/indeterminate state.
 - Labeled filters, search, and sort controls with announced result updates.
-- On phones, toolbar filters collapse into a bottom sheet, the Issues table becomes selectable list rows, and the bulk-action bar pins to the bottom of the viewport.
+- On phones, toolbar filters collapse into a bottom sheet, the Issues table becomes selectable list rows, and the selection bar pins to the bottom of the viewport.
 - Reduced-motion support, and responsive light/dark/system-theme layouts at desktop, tablet, and mobile widths.
 
 This isn't a claim of formal WCAG certification — see [`/reference/building-blocks`](https://list.mericlomlu.com/reference/building-blocks) for how individual primitives are built.
@@ -151,7 +151,7 @@ src/
   features/
     list-page/                  Shared, reusable list-page core
     components-example/         Components vertical slice
-    issues-example/             Issues vertical slice (status tabs, selection, bulk actions)
+    issues-example/             Issues vertical slice (status tabs, selection, JSON export)
     deployments-example/        Deployments vertical slice
     packages-example/           Packages vertical slice
     overview/                   Overview page sections
@@ -177,9 +177,9 @@ yarn install
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000), which redirects to a locale (`/en` by default). Issues, Deployments, and Packages need nothing else: they query feature-owned mock datasets.
+Open [http://localhost:3000](http://localhost:3000), which redirects to a locale (`/en` by default). Deployments and Packages need nothing else: they query feature-owned mock datasets.
 
-The Components example needs the backend from the sibling repository `reusable-list-page-backend`. Copy `.env.example` to `.env.local` and point `BACKEND_API_URL` at it. Without it, that page shows its error state; `yarn build` and `yarn verify` do not need it.
+The Components and Issues examples need the backend from the sibling repository `reusable-list-page-backend`. Copy `.env.example` to `.env.local` and point `BACKEND_API_URL` at it. Without it, those pages show their error state; `yarn build` and `yarn verify` do not need it.
 
 Quality checks, the same command CI runs:
 
@@ -189,7 +189,7 @@ yarn verify
 
 It runs `yarn lint`, `yarn typecheck`, `yarn test`, `yarn contract:check` and `yarn build` in turn.
 
-`yarn test` runs the shared core's unit tests (`src/features/list-page/*.test.ts`: URL parsing, pagination, filter and tab links) and the repository rules in `guardrails/` with Node's built-in test runner, which executes TypeScript directly, so no test framework is installed. `yarn contract:check` verifies the pinned backend contract, its generated types and the captured query behavior in `contract/`.
+`yarn test` runs the shared core's unit tests (`src/features/list-page/*.test.ts`: URL parsing, pagination, filter and tab links, JSON export), the backend client and mappings, and the repository rules in `guardrails/` with Node's built-in test runner, which executes TypeScript directly, so no test framework is installed. `yarn contract:check` verifies the pinned backend contract, its generated types and the captured query behavior in `contract/`.
 
 ### End-to-end tests
 
@@ -210,12 +210,11 @@ The app is deployed on [Vercel](https://vercel.com) at [list.mericlomlu.com](htt
 
 These are explicit scope decisions, not gaps to apologize for:
 
-- All data is fictional. Components reads it from PostgreSQL through the backend; the other examples use feature-owned in-memory datasets. Server Component pages and Route Handlers reuse the same domain query functions, and nothing is written.
+- All data is fictional. Components and Issues read it from PostgreSQL through the backend; the other examples use feature-owned in-memory datasets. Server Component pages and Route Handlers reuse the same domain query functions, and nothing is written.
 - There is no authentication.
-- Automated tests cover the shared core's pure logic (URL parsing, pagination, and filter and tab links). The Components example also has end-to-end tests. Component tests and Storybook are intentionally outside this project's scope; the other pages are verified manually (Biome, TypeScript, production build, and browser inspection).
+- Automated tests cover the shared core's pure logic (URL parsing, pagination, filter and tab links, and JSON export). The Components and Issues examples also have end-to-end tests. Component tests and Storybook are intentionally outside this project's scope; the other pages are verified manually (Biome, TypeScript, production build, and browser inspection).
 - Issues' select-all is scoped to the current page, not the full result set across pages.
-- Status tabs show no per-status counts, and the phone list rows drop the table's select-all header checkbox (the bulk bar's page-scoped select-all covers it).
-- Bulk status changes are applied to local state only after the mock request succeeds (never optimistically, before confirmation), and reset once the page fetches fresh data — nothing is saved server-side.
+- Status tabs show no per-status counts, and the phone list rows drop the table's select-all header checkbox (the selection bar's page-scoped select-all covers it).
 
 ## Author
 

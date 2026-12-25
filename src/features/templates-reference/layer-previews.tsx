@@ -68,7 +68,7 @@ export function SelectionPreview() {
       <div className="flex items-center gap-3 rounded-md border border-primary/30 bg-primary/10 px-3 py-2 text-caption font-semibold text-foreground">
         <span>2 selected</span>
         <span className="flex-1" />
-        <span>Change status</span>
+        <span>Export JSON</span>
       </div>
       {SELECTION_PREVIEW_TITLES.map((title) => (
         <div

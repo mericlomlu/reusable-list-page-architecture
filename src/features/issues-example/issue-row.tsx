@@ -15,7 +15,6 @@ interface IssueRowProps {
   record: IssueRecord;
   selected: boolean;
   onToggle: () => void;
-  disabled?: boolean;
 }
 
 // 32px rows on hairlines. Grounds sit on the cells (not the row) so the
@@ -27,12 +26,7 @@ const CELL_CLASS =
  * A table row. Selection adds the `accent` ground and a 2px `primary` bar on
  * the leading edge, so it reads without color too.
  */
-export function IssueRow({
-  record,
-  selected,
-  onToggle,
-  disabled = false,
-}: IssueRowProps) {
+export function IssueRow({ record, selected, onToggle }: IssueRowProps) {
   const locale = useLocale();
   const t = useTranslations("issuesExample");
 
@@ -52,7 +46,6 @@ export function IssueRow({
           <Checkbox
             checked={selected}
             onCheckedChange={onToggle}
-            disabled={disabled}
             aria-label={t("card.selectIssue", {
               number: record.number,
               title: record.title,

@@ -68,16 +68,11 @@
     "assigneeSrOnly": "Atanan kişi:"
   },
   "board": {
-    "changeStatus": "Durumu değiştir",
-    "closeIssues": "Sorunları kapat",
+    "exportJson": "JSON olarak dışa aktar",
     "dismiss": "Kapat",
     "selectedLiveRegion": "{total} sorundan {selected} tanesi seçildi",
-    "bulkSuccess": "{count} sorunun durumu güncellendi (yalnızca demo — değişiklikler kaydedilmedi).",
-    "errors": {
-      "bulk_failed": "Seçili sorunlar güncellenemedi.",
-      "invalid_request": "En az bir sorun ve geçerli bir durum seçin.",
-      "malformed_response": "Sorunlar güncellenirken beklenmeyen bir yanıt alındı."
-    }
+    "exportSuccess": "{count} sorun JSON olarak dışa aktarıldı.",
+    "exportError": "Seçili sorunlar dışa aktarılamadı. Tekrar deneyin."
   },
   "error": {
     "title": "Sorunlar yüklenemedi",

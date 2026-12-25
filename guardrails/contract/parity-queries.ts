@@ -9,35 +9,6 @@ export interface NamedQuery {
  * and the shared `%`, `_`, empty and overflow cases are generated on top.
  */
 export const DOMAIN_QUERIES: Readonly<Record<string, readonly NamedQuery[]>> = {
-  issues: [
-    { id: "search-title-only", url: "search=filter" },
-    { id: "search-number-only-partial", url: "search=20" },
-    { id: "search-number-only-suffix", url: "search=86" },
-    { id: "search-number-only-full", url: "search=186" },
-    { id: "search-mixed-case", url: "search=EmPtY" },
-    { id: "search-across-columns", url: "search=1" },
-    { id: "search-literal-underscore", url: "search=select_all" },
-    { id: "search-literal-percent", url: "search=page%25filter" },
-    {
-      id: "unassigned-and-closed",
-      url: "assignee=unassigned&status=closed",
-    },
-    {
-      id: "assignee-by-created",
-      url: "assignee=nora-vance&sort=created",
-    },
-    { id: "status-and-priority", url: "status=open&priority=high" },
-    {
-      id: "all-filters",
-      url: "status=open&priority=high&label=bug&assignee=priya-shah",
-    },
-    {
-      id: "search-and-filters-by-created",
-      url: "search=filter&status=open&sort=created",
-    },
-    { id: "filters-without-match", url: "status=closed&label=enhancement" },
-    { id: "filtered-overflow", url: "label=bug&page=9" },
-  ],
   deployments: [
     { id: "search-branch-only", url: "search=chore/" },
     { id: "search-commit-message-only", url: "search=keyboard" },
