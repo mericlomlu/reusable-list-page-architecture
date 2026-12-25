@@ -4,9 +4,9 @@ import { literalSpecifier, moduleReferences } from "./module-references.ts";
 import type { RepositoryFile } from "./repository.ts";
 import { isScript, lineOf, parseScript } from "./source-text.ts";
 
-const SCANNED_PATH = /^(?:src|guardrails)\//;
+const SCANNED_PATH = /^(?:(?:src|guardrails)\/|next\.config\.[cm]?[jt]s$)/;
 const ENVIRONMENT_READER =
-  /^(?:src\/lib\/site-url\.ts|src\/lib\/server\/env\.ts|guardrails\/guardrail-change\.ts|guardrails\/.*\.test\.ts)$/;
+  /^(?:src\/lib\/site-url\.ts|src\/lib\/server\/env\.ts|guardrails\/guardrail-change\.ts)$/;
 const PROCESS_MODULE = /^(?:node:)?process$/;
 
 /** The only `process` members in use that do not lead to the environment. */

@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
-import { COMPONENT_LIST_ROW_LAYOUT } from "@/features/components-example/config";
 import { ListPageShell } from "@/features/list-page/list-page-shell";
 import { ListSkeleton } from "@/features/list-page/list-states";
+import { RECORD_ROW_LAYOUT } from "@/features/list-page/results-view";
 
 export default function ComponentsLoading() {
   const tMeta = useTranslations("metadata.componentsPage");
@@ -19,10 +19,7 @@ export default function ComponentsLoading() {
         />
       }
     >
-      <ListSkeleton
-        layout={COMPONENT_LIST_ROW_LAYOUT}
-        label={t("loadingLabel")}
-      />
+      <ListSkeleton layout={RECORD_ROW_LAYOUT} label={t("loadingLabel")} />
     </ListPageShell>
   );
 }

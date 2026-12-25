@@ -3,6 +3,7 @@ import { describe, test } from "node:test";
 import { lintFixtures } from "./biome-sandbox.ts";
 import { hexColorViolations, viewportViolations } from "./design-tokens.ts";
 import { environmentViolations } from "./environment.ts";
+import { featureMapViolations } from "./feature-maps.ts";
 import { messageParityViolations } from "./messages.ts";
 import {
   moduleBoundaryViolations,
@@ -309,6 +310,30 @@ describe("ARCH-03 and ARCH-04 module references", () => {
     ["src/lib/x.ts", "@/lib/server/backend-clients", true],
     ["src/lib/x.ts", "some-package/features/overview", true],
     ["src/lib/x.ts", "next/server", true],
+    ["src/features/overview/x.ts", "../components-example/mock-data", false],
+    ["src/app/x.tsx", "@/features/components-example/mock-data.ts", false],
+    ["src/app/x.tsx", "@/features/components-example/a/mock-data", false],
+    ["src/features/components-example/x.ts", "./mock-data", false],
+    ["src/features/components-example/x.ts", "./mock-data-v2.ts", false],
+    ["src/features/components-example/query-service.ts", "./mock-data", false],
+    ["src/features/components-example/x.ts", "@/config/mock-data", false],
+    ["src/app/api/components/route.ts", "./mock-data.ts", false],
+    [
+      "src/app/api/components/route.ts",
+      "@/features/issues-example/mock-data",
+      false,
+    ],
+    [
+      "src/app/[locale]/examples/components/page.tsx",
+      "@/features/issues-example/mock-data",
+      false,
+    ],
+    ["src/features/issues-example/query-service.ts", "./mock-data", true],
+    ["src/features/components-example/x.ts", "./backend-mapping", true],
+    ["src/lib/server/backend-client.test.ts", "./backend-client.ts", true],
+    ["src/lib/server/log.test.ts", "./backend-client.ts", false],
+    ["src/lib/server/a/backend-client.test.ts", "../backend-client.ts", false],
+    ["src/lib/server/backend-client.test.ts", "@/app/manifest", false],
   ];
 
   test("applies each layer's rule to the resolved target", () => {
@@ -372,9 +397,14 @@ describe("QUAL-05 environment access", () => {
 
   test("the repository complies", () => {
     assert.deepEqual(
-      environmentViolations([...SOURCE_FILES, ...filesBelow("guardrails")]),
+      environmentViolations([
+        ...SOURCE_FILES,
+        ...filesBelow("guardrails"),
+        ...VISIBLE_FILES.filter(({ path }) => !path.includes("/")),
+      ]),
       [],
     );
+    assert.ok(VISIBLE_FILES.some(({ path }) => path === "next.config.ts"));
   });
 
   test("rejects every module form of process", () => {
@@ -460,6 +490,26 @@ describe("QUAL-05 environment access", () => {
     ]);
   });
 
+  test("rejects indirect access in guardrail tests and next.config.ts", () => {
+    for (const guarded of [
+      "guardrails/guardrails.test.ts",
+      "guardrails/contract/contract.test.ts",
+      "next.config.ts",
+      "next.config.mjs",
+    ]) {
+      assertRejects(environmentViolations, guarded, [
+        access,
+        "const { env } = process;",
+        "const proc = process; proc.env.A;",
+        'import { env } from "node:process";',
+        "globalThis.process.env.A;",
+      ]);
+    }
+    assertAccepts(environmentViolations, "next.config.ts", [
+      "export default { reactCompiler: true };",
+    ]);
+  });
+
   test("covers every other script under src/ and guardrails/", () => {
     for (const other of [
       "src/proxy.ts",
@@ -478,7 +528,6 @@ describe("QUAL-05 environment access", () => {
       "src/lib/site-url.ts",
       "src/lib/server/env.ts",
       "guardrails/guardrail-change.ts",
-      "guardrails/guardrails.test.ts",
     ]) {
       assertAccepts(environmentViolations, reader, [access]);
     }
@@ -599,11 +648,104 @@ describe("GATE-05 suppressions", () => {
     ]);
   });
 
+  test("rejects skipped, focused and expected-to-fail Playwright tests", () => {
+    assertRejects(skippedTestViolations, "e2e/components.spec.ts", [
+      'test.skip("COMP-01 a", async () => {});',
+      'test.only("COMP-01 a", async () => {});',
+      'test.fixme("COMP-01 a", async () => {});',
+      'test.fail("COMP-01 a", async () => {});',
+      'test.describe.only("a", () => {});',
+      'test("COMP-01 a", async () => { test.skip(); });',
+    ]);
+    assertAccepts(skippedTestViolations, "e2e/components.spec.ts", [
+      'test("COMP-01 a", async ({ page }) => { await page.goto("/"); });',
+    ]);
+  });
+
   test("accepts running tests", () => {
     assertAccepts(skippedTestViolations, "src/lib/x.test.ts", [
       'test("does not .skip", { timeout: 5 }, () => {});',
       'import { test } from "node:test";',
     ]);
+  });
+});
+
+describe("TEST-06 Feature Maps", () => {
+  const mapPath = "e2e/feature-maps/a.md";
+  const specPath = "e2e/a.spec.ts";
+  const map = (...rows: string[]): RepositoryFile =>
+    file(
+      mapPath,
+      ["# A", "| ID | Action | Proof |", "|---|---|---|", ...rows].join("\n"),
+    );
+  const spec = (...lines: string[]): RepositoryFile =>
+    file(specPath, lines.join("\n"));
+  const row = (id: string): string => `| ${id} | Does it | Sees it |`;
+  const testOf = (title: string): string => `test("${title}", () => {});`;
+
+  test("the repository complies and is mapped", () => {
+    assert.deepEqual(featureMapViolations(VISIBLE_FILES), []);
+    const paths = VISIBLE_FILES.map(({ path }) => path);
+    assert.ok(paths.includes("e2e/feature-maps/components.md"));
+    assert.ok(paths.includes("e2e/components.spec.ts"));
+  });
+
+  test("accepts rows and tests that match in both directions", () => {
+    assert.deepEqual(
+      featureMapViolations([
+        map(row("AB-01"), row("AB-02")),
+        spec(
+          'test.describe("group", () => {',
+          testOf("AB-01 one"),
+          testOf("AB-01 one again"),
+          "});",
+          "test.beforeEach(() => {});",
+          testOf("AB-02 two"),
+        ),
+        file("src/x.test.ts", testOf("no ID needed")),
+      ]),
+      [],
+    );
+  });
+
+  test("rejects a row without a test and a test without a row", () => {
+    assert.deepEqual(
+      featureMapViolations([
+        map(row("AB-01"), row("AB-02")),
+        spec(testOf("AB-01 one"), testOf("AB-03 three")),
+      ]),
+      [
+        `${mapPath}:5 AB-02 has no test`,
+        `${specPath}:2 AB-03 is not in a Feature Map`,
+      ],
+    );
+  });
+
+  test("rejects untraceable tests and malformed maps", () => {
+    const rows = [row("AB-01")];
+    const tests = [testOf("AB-01 one")];
+    for (const extra of [
+      testOf("no ID"),
+      testOf("AB-01 and AB-02"),
+      "test(title, () => {});",
+      "test(`AB-01 $" + "{locale}`, () => {});",
+      'import { test as t } from "@playwright/test";',
+      "const t = test;",
+    ]) {
+      const files = [map(...rows), spec(...tests, extra)];
+      assert.equal(featureMapViolations(files).length, 1, extra);
+    }
+    for (const extra of [
+      row("AB-01"),
+      row("one"),
+      "| AB-01 | Does it | |",
+      "| AB-01 | Does it |",
+    ]) {
+      const files = [map(...rows, extra), spec(...tests)];
+      assert.ok(featureMapViolations(files).length > 0, extra);
+    }
+    assert.ok(featureMapViolations([map(), spec(...tests)]).length > 0);
+    assert.ok(featureMapViolations([map(...rows), spec()]).length > 0);
   });
 });
 
@@ -721,10 +863,39 @@ describe("Biome rules reject and accept", () => {
     ["src/i18n", "@/app/manifest", false],
     ["src/lib", "@/i18n/routing", true],
     ["src/lib/server", "./env.ts", true],
+    ["src/lib/server/backend-client.test.ts", "./backend-client.ts", true],
+    [
+      "src/lib/server/backend-client.test.ts",
+      "@/features/list-page/types",
+      false,
+    ],
+    ["src/lib/server/log.test.ts", "./backend-client.ts", false],
     ["src/app/api/issues", "@/lib/server/backend-client", false],
     ["src/app/api/issues", "@/features/issues-example/query-service", true],
     ["src/features/overview", "@/lib/server/backend-client", false],
     ["src/features/overview", "@/features/list-page/types", true],
+    ["src/features/components-example", "./mock-data", false],
+    ["src/features/components-example", "./mock-data.ts", false],
+    ["src/features/components-example", "./mock-data-v2.ts", false],
+    ["src/features/components-example", "@/config/mock-data", false],
+    ["src/features/components-example/query-service.ts", "./mock-data", false],
+    ["src/features/components-example/query-service.ts", "./config.ts", true],
+    ["src/app/api/components", "./mock-data", false],
+    ["src/app/api/components", "@/features/issues-example/mock-data", false],
+    ["src/app/api/components", "@/lib/server/backend-client", false],
+    [
+      "src/app/api/components",
+      "@/features/components-example/query-service",
+      true,
+    ],
+    [
+      "src/app/[locale]/examples/components",
+      "@/features/issues-example/mock-data",
+      false,
+    ],
+    ["src/features/overview", "@/features/components-example/mock-data", false],
+    ["src/app/api/other", "@/features/components-example/mock-data.ts", false],
+    ["src/features/issues-example/query-service.ts", "./mock-data", true],
   ];
 
   const statements: [string, (specifier: string) => string][] = [
@@ -771,6 +942,17 @@ describe("Biome rules reject and accept", () => {
         environment,
         false,
       ],
+      ["style/noProcessEnv", "next.config.ts", environment, false],
+      [
+        "style/noProcessEnv",
+        "guardrails/guardrails.test.ts",
+        environment,
+        false,
+      ],
+      ["style/noProcessEnv", "playwright.config.ts", environment, false],
+      ["style/noProcessEnv", "e2e/components.spec.ts", environment, false],
+      ["style/noProcessEnv", "src/e2e/environment.ts", environment, false],
+      ["style/noProcessEnv", "e2e/environment.ts", environment, true],
       ["style/noProcessEnv", "src/lib/site-url.ts", environment, true],
       ["style/noProcessEnv", "src/lib/server/env.ts", environment, true],
       ["suspicious/noExplicitAny", "src/lib/b.ts", "export let a: any;", false],

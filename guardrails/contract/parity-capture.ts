@@ -1,10 +1,12 @@
 import { mock } from "node:test";
+import { COMPONENT_LIST_QUERY_CONFIG } from "../../src/features/components-example/config.ts";
 import type { PaginatedResult } from "../../src/features/list-page/paginate.ts";
 import { parseListQuery } from "../../src/features/list-page/query-state.ts";
 import type {
   ListQueryConfig,
   ParsedListQuery,
 } from "../../src/features/list-page/types.ts";
+import type { FrozenParity } from "./frozen-parity.ts";
 import { registerMockModuleHooks } from "./mock-module-hooks.ts";
 import {
   PARITY_SOURCE_COMMIT,
@@ -19,6 +21,20 @@ export interface ParityCapture {
   readonly fixture: ParityFixture;
   readonly coverage: ParityCoverage;
 }
+
+/** Domains that read the backend, which replays their captures (TEST-03). */
+export const FROZEN_PARITY: readonly FrozenParity[] = [
+  {
+    domain: "components",
+    sha256: "6144cdcfb7a5d6b2e7a0bfb4b17b141fca0539a43a6adfda50d40fade92bb5f6",
+    coverage: {
+      pageSize: COMPONENT_LIST_QUERY_CONFIG.pageSize,
+      sortValues: COMPONENT_LIST_QUERY_CONFIG.sortValues,
+      filterValues: COMPONENT_LIST_QUERY_CONFIG.filterValues,
+      searchFields: ["name", "description"],
+    },
+  },
+];
 
 interface MockDomain<S extends string, F extends string> {
   readonly domain: string;
@@ -117,7 +133,7 @@ async function capture<S extends string, F extends string>(
 }
 
 /**
- * Runs every case against the current mock-backed query services. Date and
+ * Runs every case against the remaining mock-backed query services. Date and
  * setTimeout are virtual from before the mocks load, so the relative
  * deployment times are exact: the 24-hour-old record is 250 ms past the cutoff
  * on every machine, and `ageMinutes` replaces the wall-clock `deployedAt`.
@@ -126,13 +142,6 @@ export async function captureParity(): Promise<ParityCapture[]> {
   registerMockModuleHooks();
   mock.timers.enable({ apis: ["Date", "setTimeout"], now: MOCK_NOW });
   try {
-    const components = {
-      ...(await import("../../src/features/components-example/config.ts")),
-      ...(await import("../../src/features/components-example/mock-data.ts")),
-      ...(await import(
-        "../../src/features/components-example/query-service.ts"
-      )),
-    };
     const issues = {
       ...(await import("../../src/features/issues-example/config.ts")),
       ...(await import("../../src/features/issues-example/mock-data.ts")),
@@ -152,13 +161,6 @@ export async function captureParity(): Promise<ParityCapture[]> {
     };
 
     return [
-      await capture({
-        domain: "components",
-        config: components.COMPONENT_LIST_QUERY_CONFIG,
-        records: components.COMPONENT_MOCK_RECORDS.map((r) => ({ ...r })),
-        searchFields: ["name", "description"],
-        run: (query) => components.queryComponents(query, "default"),
-      }),
       await capture({
         domain: "issues",
         config: issues.ISSUE_LIST_QUERY_CONFIG,

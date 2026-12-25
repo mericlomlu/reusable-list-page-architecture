@@ -34,7 +34,8 @@ URL search params → shared parser → page-owned query service → server-rend
 - The URL is the shareable source of truth for search, filters (including tabs), sort, view, and pagination.
 - Server Components parse the URL and query the matching feature's data.
 - Focused Client Components update URL state (toolbar controls) or manage temporary interaction state (selection).
-- Each example page and its matching Route Handler are separate entry points into the same page-owned query service, which reads a feature-owned in-memory dataset and applies filtering, sorting, and pagination — the page never fetches its own Route Handler.
+- Each example page and its matching Route Handler are separate entry points into the same page-owned query service, which returns one filtered, sorted page — the page never fetches its own Route Handler.
+- The Components query service asks the Spring Boot backend, through a server-only client in `src/lib/server/`. A backend failure shows the error state; nothing replaces it with mock data. Issues, Deployments, and Packages still query feature-owned in-memory datasets.
 
 See [`/reference/architecture`](https://list.mericlomlu.com/reference/architecture) for the full request-to-render walkthrough.
 
@@ -42,7 +43,7 @@ See [`/reference/architecture`](https://list.mericlomlu.com/reference/architectu
 
 | Shared core — `src/features/list-page/` | Feature-owned — `src/features/*-example/` |
 | --- | --- |
-| Query parsing, validation, and serialization (`query-state.ts`) | Types and mock records |
+| Query parsing, validation, and serialization (`query-state.ts`) | Types and mock records (Components: the mapping from backend responses) |
 | Search, filter, sort, and view controls, plus the mobile filter sheet | `ListQueryConfig`, including allowed filter values |
 | Results layouts (list rows, `GridCard`), date formatting, and `paginate()` | Query service (filtering and sorting) |
 | Pagination, active-filter links, and tabs (`buildFilterLinks`, `buildTabLinks`) | Toolbar composition and filter labels |
@@ -160,7 +161,11 @@ src/
     reference-ui/               Shared building blocks for the reference pages
   i18n/                         Locale routing, navigation helpers, and message loading
   lib/                          Site config, metadata helpers, fonts, utilities
+    server/                     Server-only backend client, configuration, and logging
   proxy.ts                      next-intl locale detection and redirects
+contract/                       Pinned backend contract and captured query behavior
+e2e/                            Feature Maps, Playwright tests, and the full-stack runner
+guardrails/                     Repository rules run by `yarn test`
 ```
 
 ## Local development
@@ -172,7 +177,9 @@ yarn install
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000), which redirects to a locale (`/en` by default). No database, authentication, or external service is required — each page queries its feature-owned mock dataset through the same query service described above.
+Open [http://localhost:3000](http://localhost:3000), which redirects to a locale (`/en` by default). Issues, Deployments, and Packages need nothing else: they query feature-owned mock datasets.
+
+The Components example needs the backend from the sibling repository `reusable-list-page-backend`. Copy `.env.example` to `.env.local` and point `BACKEND_API_URL` at it. Without it, that page shows its error state; `yarn build` and `yarn verify` do not need it.
 
 Quality checks, the same command CI runs:
 
@@ -184,6 +191,17 @@ It runs `yarn lint`, `yarn typecheck`, `yarn test`, `yarn contract:check` and `y
 
 `yarn test` runs the shared core's unit tests (`src/features/list-page/*.test.ts`: URL parsing, pagination, filter and tab links) and the repository rules in `guardrails/` with Node's built-in test runner, which executes TypeScript directly, so no test framework is installed. `yarn contract:check` verifies the pinned backend contract, its generated types and the captured query behavior in `contract/`.
 
+### End-to-end tests
+
+```bash
+yarn playwright install chromium
+yarn test:e2e
+```
+
+`yarn test:e2e` needs Docker and `../reusable-list-page-backend` checked out, without changes, at the commit in `contract/source.json`; it stops otherwise. It starts PostgreSQL, applies the backend's migrations, builds and runs the backend as its read-only role, serves the production build of this app against it, and runs Playwright with axe. Nothing is mocked: the failure tests stop the real backend container. Arguments go to Playwright, for example `yarn test:e2e -g COMP-04`.
+
+The journeys are listed in `e2e/feature-maps/`, and `yarn test` checks that rows and tests match.
+
 ## Deployment and metadata
 
 The app is deployed on [Vercel](https://vercel.com) at [list.mericlomlu.com](https://list.mericlomlu.com), which is also configured as the metadata fallback (`NEXT_PUBLIC_SITE_URL` remains an optional override). Every route ships the essential discovery and social metadata — a favicon, app and maskable icons, a per-locale generated Open Graph image, a web app manifest, a sitemap, robots rules, canonical URLs, and `SoftwareSourceCode` structured data on the Overview page.
@@ -192,9 +210,9 @@ The app is deployed on [Vercel](https://vercel.com) at [list.mericlomlu.com](htt
 
 These are explicit scope decisions, not gaps to apologize for:
 
-- All data is fictional and stored in feature-owned in-memory datasets. Server Component pages and mock Route Handlers reuse the same domain query functions; there is no database or persistence layer.
+- All data is fictional. Components reads it from PostgreSQL through the backend; the other examples use feature-owned in-memory datasets. Server Component pages and Route Handlers reuse the same domain query functions, and nothing is written.
 - There is no authentication.
-- Automated tests cover the shared core's pure logic (URL parsing, pagination, and filter and tab links). Components, pages, and Storybook are intentionally outside this project's scope and are verified manually (Biome, TypeScript, production build, and browser inspection).
+- Automated tests cover the shared core's pure logic (URL parsing, pagination, and filter and tab links). The Components example also has end-to-end tests. Component tests and Storybook are intentionally outside this project's scope; the other pages are verified manually (Biome, TypeScript, production build, and browser inspection).
 - Issues' select-all is scoped to the current page, not the full result set across pages.
 - Status tabs show no per-status counts, and the phone list rows drop the table's select-all header checkbox (the bulk bar's page-scoped select-all covers it).
 - Bulk status changes are applied to local state only after the mock request succeeds (never optimistically, before confirmation), and reset once the page fetches fresh data — nothing is saved server-side.

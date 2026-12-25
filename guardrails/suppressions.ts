@@ -38,7 +38,11 @@ const TEST_FUNCTIONS: ReadonlySet<string> = new Set([
   "suite",
   "test",
 ]);
-const FORBIDDEN_TEST_MODES: ReadonlySet<string> = new Set(["only", "skip"]);
+const FORBIDDEN_TEST_MODES: ReadonlySet<string> = new Set([
+  "fixme",
+  "only",
+  "skip",
+]);
 
 function commentsOf(file: RepositoryFile): TextAtLine[] {
   if (isStylesheet(file)) return stylesheetComments(file.content);
@@ -180,7 +184,20 @@ function isTestModeImport(node: ts.Node): boolean {
   );
 }
 
-/** GATE-05: `.skip` and `.only`, plus their `node:test` equivalents. */
+/** Playwright's `test.fail()` turns a failing test into a passing one. */
+function isExpectedFailure(node: ts.Node): boolean {
+  return (
+    ts.isPropertyAccessExpression(node) &&
+    node.name.text === "fail" &&
+    ts.isIdentifier(node.expression) &&
+    node.expression.text === "test"
+  );
+}
+
+/**
+ * GATE-05: `.skip` and `.only`, plus their `node:test` and Playwright
+ * equivalents.
+ */
 export function skippedTestViolations(
   files: readonly RepositoryFile[],
 ): string[] {
@@ -190,6 +207,7 @@ export function skippedTestViolations(
       .filter(
         (node) =>
           isTestModeAccess(node) ||
+          isExpectedFailure(node) ||
           isTestModeOption(node) ||
           isTestModeImport(node),
       )

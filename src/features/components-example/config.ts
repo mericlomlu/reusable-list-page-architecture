@@ -1,19 +1,15 @@
+// Relative `.ts` specifiers and no `.tsx` import keep this module, and the
+// query service that needs it, runnable under Node's test runner (CODE-04).
+import type { ListQueryConfig } from "../list-page/types.ts";
 import type {
   ComponentCategory,
   ComponentFilterKey,
   ComponentFramework,
   ComponentSortKey,
   ComponentStatus,
-} from "@/features/components-example/types";
-import { RECORD_ROW_LAYOUT } from "@/features/list-page/results-view";
-import type {
-  ListQueryConfig,
-  ListRowLayout,
-} from "@/features/list-page/types";
+} from "./types.ts";
 
 export const COMPONENT_PAGE_SIZE = 8;
-
-export const COMPONENT_LIST_ROW_LAYOUT: ListRowLayout = RECORD_ROW_LAYOUT;
 
 /**
  * Filter/sort values, kept separate from their display labels: labels are

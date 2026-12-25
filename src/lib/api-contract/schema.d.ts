@@ -3,10 +3,49 @@
  * Do not make direct changes to the file.
  */
 
-export type paths = Record<string, never>;
+export interface paths {
+    "/api/v1/components": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List components */
+        get: operations["listComponents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+}
 export type webhooks = Record<string, never>;
 export interface components {
-    schemas: never;
+    schemas: {
+        ComponentResponse: {
+            /** @enum {string} */
+            category: "forms" | "navigation" | "feedback" | "data-display" | "overlays";
+            description: string;
+            /** @enum {string} */
+            framework: "react" | "vue" | "svelte" | "angular";
+            id: string;
+            name: string;
+            /** @enum {string} */
+            status: "stable" | "beta" | "deprecated";
+            /** Format: date */
+            updatedAt: string;
+        };
+        PageResponseComponentResponse: {
+            /** Format: int32 */
+            page: number;
+            records: components["schemas"]["ComponentResponse"][];
+            /** Format: int64 */
+            total: number;
+        };
+    };
     responses: never;
     parameters: never;
     requestBodies: never;
@@ -14,4 +53,36 @@ export interface components {
     pathItems: never;
 }
 export type $defs = Record<string, never>;
-export type operations = Record<string, never>;
+export interface operations {
+    listComponents: {
+        parameters: {
+            query?: {
+                /** @description Case-insensitive literal text to find in the name or description. Absent or blank text matches every component */
+                search?: string;
+                category?: "forms" | "navigation" | "feedback" | "data-display" | "overlays";
+                /** @description Repeat the parameter to match any of several frameworks */
+                framework?: ("react" | "vue" | "svelte" | "angular")[];
+                status?: "stable" | "beta" | "deprecated";
+                sort?: "updated" | "name" | "status";
+                /** @description A page past the end returns the last page */
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageResponseComponentResponse"];
+                };
+            };
+        };
+    };
+}

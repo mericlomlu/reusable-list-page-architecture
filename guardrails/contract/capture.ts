@@ -7,7 +7,7 @@ import {
   serializeFixture,
 } from "./parity-capture.ts";
 
-// Regenerates contract/parity/: node --conditions=react-server guardrails/contract/capture.ts
+// Regenerates contract/parity/ for the mock-backed domains; frozen ones stay: node --conditions=react-server guardrails/contract/capture.ts
 for (const { fixture } of await captureParity()) {
   const target = path.join(REPOSITORY_ROOT, parityPath(fixture.domain));
   mkdirSync(path.dirname(target), { recursive: true });
