@@ -328,8 +328,28 @@ describe("ARCH-03 and ARCH-04 module references", () => {
       "@/features/issues-example/mock-data",
       false,
     ],
-    ["src/features/issues-example/query-service.ts", "./mock-data", true],
+    ["src/features/overview/x.ts", "../issues-example/mock-data", false],
+    ["src/app/x.tsx", "@/features/issues-example/mock-data.ts", false],
+    ["src/app/x.tsx", "@/features/issues-example/a/mock-data", false],
+    ["src/features/issues-example/x.ts", "./mock-data", false],
+    ["src/features/issues-example/x.ts", "./mock-data-v2.ts", false],
+    ["src/features/issues-example/query-service.ts", "./mock-data", false],
+    ["src/features/issues-example/x.ts", "@/config/mock-data", false],
+    ["src/app/api/issues/route.ts", "./mock-data.ts", false],
+    [
+      "src/app/api/issues/route.ts",
+      "@/features/packages-example/mock-data",
+      false,
+    ],
+    [
+      "src/app/[locale]/examples/issues/page.tsx",
+      "@/features/packages-example/mock-data",
+      false,
+    ],
+    ["src/features/deployments-example/query-service.ts", "./mock-data", true],
+    ["src/features/packages-example/query-service.ts", "./mock-data", true],
     ["src/features/components-example/x.ts", "./backend-mapping", true],
+    ["src/features/issues-example/x.ts", "./backend-mapping", true],
     ["src/lib/server/backend-client.test.ts", "./backend-client.ts", true],
     ["src/lib/server/log.test.ts", "./backend-client.ts", false],
     ["src/lib/server/a/backend-client.test.ts", "../backend-client.ts", false],
@@ -400,6 +420,7 @@ describe("QUAL-05 environment access", () => {
       environmentViolations([
         ...SOURCE_FILES,
         ...filesBelow("guardrails"),
+        ...filesBelow("e2e"),
         ...VISIBLE_FILES.filter(({ path }) => !path.includes("/")),
       ]),
       [],
@@ -510,7 +531,23 @@ describe("QUAL-05 environment access", () => {
     ]);
   });
 
-  test("covers every other script under src/ and guardrails/", () => {
+  test("accepts a listener on process only when nothing escapes", () => {
+    assertAccepts(environmentViolations, "e2e/run.ts", [
+      'process.on("SIGINT", () => { process.exitCode = 1; });',
+      "run(process.pid);",
+    ]);
+    assertRejects(environmentViolations, "e2e/run.ts", [
+      'process.on("SIGINT", () => {}).env.A;',
+      'const proc = process.on("SIGINT", () => {});',
+      'process.on("SIGINT", function () { this.env.A; });',
+      'process.on("SIGINT", listener);',
+      "process.on();",
+      "const { on } = process;",
+      "listen(process.on);",
+    ]);
+  });
+
+  test("covers every other script under src/, guardrails/ and e2e/", () => {
     for (const other of [
       "src/proxy.ts",
       "src/lib/x.test.ts",
@@ -518,6 +555,11 @@ describe("QUAL-05 environment access", () => {
       "src/lib/server/log.ts",
       "src/features/overview/site-url.ts",
       "guardrails/contract/check.ts",
+      "e2e/run.ts",
+      "e2e/http.ts",
+      "e2e/components.spec.ts",
+      "e2e/a/environment.ts",
+      "src/e2e/environment.ts",
     ]) {
       assertRejects(environmentViolations, other, [access]);
     }
@@ -528,6 +570,7 @@ describe("QUAL-05 environment access", () => {
       "src/lib/site-url.ts",
       "src/lib/server/env.ts",
       "guardrails/guardrail-change.ts",
+      "e2e/environment.ts",
     ]) {
       assertAccepts(environmentViolations, reader, [access]);
     }
@@ -656,9 +699,20 @@ describe("GATE-05 suppressions", () => {
       'test.fail("COMP-01 a", async () => {});',
       'test.describe.only("a", () => {});',
       'test("COMP-01 a", async () => { test.skip(); });',
+      'test["fail"]("COMP-01 a", async () => {});',
+      'test["fail"]();',
+      "test[`fail`]();",
+      "test?.fail();",
+      'test("COMP-01 a", async ({}, testInfo) => { testInfo.fail(); });',
+      'test("COMP-01 a", async ({}, testInfo) => { testInfo["fail"](); });',
+      'test("COMP-01 a", async ({}, info) => { info.fail(); });',
+      'test("COMP-01 a", async () => { test.info().fail(); });',
+      'test("COMP-01 a", async () => { test.info()["fail"](); });',
     ]);
     assertAccepts(skippedTestViolations, "e2e/components.spec.ts", [
       'test("COMP-01 a", async ({ page }) => { await page.goto("/"); });',
+      'assert.fail("unreachable");',
+      'const a = { fail: "fail" }; fail(a);',
     ]);
   });
 
@@ -686,8 +740,10 @@ describe("TEST-06 Feature Maps", () => {
   test("the repository complies and is mapped", () => {
     assert.deepEqual(featureMapViolations(VISIBLE_FILES), []);
     const paths = VISIBLE_FILES.map(({ path }) => path);
-    assert.ok(paths.includes("e2e/feature-maps/components.md"));
-    assert.ok(paths.includes("e2e/components.spec.ts"));
+    for (const domain of ["components", "issues"]) {
+      assert.ok(paths.includes(`e2e/feature-maps/${domain}.md`), domain);
+      assert.ok(paths.includes(`e2e/${domain}.spec.ts`), domain);
+    }
   });
 
   test("accepts rows and tests that match in both directions", () => {
@@ -697,7 +753,6 @@ describe("TEST-06 Feature Maps", () => {
         spec(
           'test.describe("group", () => {',
           testOf("AB-01 one"),
-          testOf("AB-01 one again"),
           "});",
           "test.beforeEach(() => {});",
           testOf("AB-02 two"),
@@ -718,6 +773,51 @@ describe("TEST-06 Feature Maps", () => {
         `${mapPath}:5 AB-02 has no test`,
         `${specPath}:2 AB-03 is not in a Feature Map`,
       ],
+    );
+  });
+
+  test("rejects an ID that two tests name, in one spec or in two", () => {
+    const rows = map(row("AB-01"));
+    assert.deepEqual(
+      featureMapViolations([
+        rows,
+        spec(testOf("AB-01 one"), testOf("AB-01 one again")),
+      ]),
+      [`${specPath}:2 repeats AB-01`],
+    );
+    assert.deepEqual(
+      featureMapViolations([
+        rows,
+        spec(testOf("AB-01 one")),
+        file("e2e/b.spec.ts", testOf("AB-01 one again")),
+      ]),
+      ["e2e/b.spec.ts:1 repeats AB-01"],
+    );
+  });
+
+  test("counts only the files that Playwright runs", () => {
+    for (const path of [
+      "e2e/a.test.ts",
+      "e2e/a.spec.tsx",
+      "e2e/a.spec.js",
+      "e2e/a.spec.mts",
+      "src/a.spec.ts",
+    ]) {
+      assert.deepEqual(
+        featureMapViolations([
+          map(row("AB-01")),
+          file(path, testOf("AB-01 one")),
+        ]),
+        [`${mapPath}:4 AB-01 has no test`],
+        path,
+      );
+    }
+    assert.deepEqual(
+      featureMapViolations([
+        map(row("AB-01")),
+        file("e2e/nested/a.spec.ts", testOf("AB-01 one")),
+      ]),
+      [],
     );
   });
 
@@ -895,7 +995,23 @@ describe("Biome rules reject and accept", () => {
     ],
     ["src/features/overview", "@/features/components-example/mock-data", false],
     ["src/app/api/other", "@/features/components-example/mock-data.ts", false],
-    ["src/features/issues-example/query-service.ts", "./mock-data", true],
+    [issues, "./mock-data", false],
+    [issues, "./mock-data.ts", false],
+    [issues, "./mock-data-v2.ts", false],
+    [issues, "@/config/mock-data", false],
+    [`${issues}/query-service.ts`, "./mock-data", false],
+    [`${issues}/query-service.ts`, "./config.ts", true],
+    ["src/app/api/issues", "./mock-data", false],
+    ["src/app/api/issues", "@/features/packages-example/mock-data", false],
+    [
+      "src/app/[locale]/examples/issues",
+      "@/features/packages-example/mock-data",
+      false,
+    ],
+    ["src/features/overview", "@/features/issues-example/mock-data", false],
+    ["src/app/api/other", "@/features/issues-example/mock-data.ts", false],
+    ["src/features/deployments-example/query-service.ts", "./mock-data", true],
+    ["src/features/packages-example/query-service.ts", "./mock-data", true],
   ];
 
   const statements: [string, (specifier: string) => string][] = [

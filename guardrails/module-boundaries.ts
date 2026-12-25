@@ -74,12 +74,12 @@ const BACKEND_CLIENT = /^src\/lib\/server\/backend-client(?:[./?#]|$)/;
 /** The query services, and the one unit test of the client itself. */
 const BACKEND_CALLER =
   /^src\/(?:features\/(?:components|issues|deployments|packages)-example\/query-service|lib\/server\/backend-client\.test)\.ts$/;
-/** Components reads the backend; its mock records must not return (API-07). */
-const COMPONENTS_MOCK =
-  /^src\/features\/components-example\/(?:.+\/)?mock-data[^/]*(?:\/|$)/i;
+/** These domains read the backend; mock records must not return (API-07). */
+const CONNECTED_MOCK =
+  /^src\/features\/(?:components|issues)-example\/(?:.+\/)?mock-data[^/]*(?:\/|$)/i;
 const MOCK_DATA = /(?:^|\/)mock-data[^/]*(?:\/|$)/i;
-const COMPONENTS_CODE =
-  /^src\/(?:features\/components-example|app\/api\/components|app\/\[locale\]\/examples\/components)\//;
+const CONNECTED_CODE =
+  /^src\/(?:features\/(?:components|issues)-example|app\/api\/(?:components|issues)|app\/\[locale\]\/examples\/(?:components|issues))\//;
 const LOADER_MODULE = /^(?:node:)?module$/;
 const LOADER_GLOBALS: ReadonlySet<string> = new Set([
   "createRequire",
@@ -108,8 +108,8 @@ function targetViolation(importer: string, target: string): string | undefined {
     return "ARCH-04 backend client outside a query service";
   }
   if (
-    COMPONENTS_MOCK.test(target) ||
-    (COMPONENTS_CODE.test(importer) && MOCK_DATA.test(target))
+    CONNECTED_MOCK.test(target) ||
+    (CONNECTED_CODE.test(importer) && MOCK_DATA.test(target))
   ) {
     return "API-07 mock data for a backend-connected domain";
   }

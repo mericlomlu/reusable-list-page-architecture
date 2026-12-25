@@ -1,5 +1,6 @@
 import { mock } from "node:test";
 import { COMPONENT_LIST_QUERY_CONFIG } from "../../src/features/components-example/config.ts";
+import { ISSUE_LIST_QUERY_CONFIG } from "../../src/features/issues-example/config.ts";
 import type { PaginatedResult } from "../../src/features/list-page/paginate.ts";
 import { parseListQuery } from "../../src/features/list-page/query-state.ts";
 import type {
@@ -32,6 +33,16 @@ export const FROZEN_PARITY: readonly FrozenParity[] = [
       sortValues: COMPONENT_LIST_QUERY_CONFIG.sortValues,
       filterValues: COMPONENT_LIST_QUERY_CONFIG.filterValues,
       searchFields: ["name", "description"],
+    },
+  },
+  {
+    domain: "issues",
+    sha256: "e733f364844b81a3c361a08f8292d9f2e7dadf93a4f0c3554245e7046ad8fcd6",
+    coverage: {
+      pageSize: ISSUE_LIST_QUERY_CONFIG.pageSize,
+      sortValues: ISSUE_LIST_QUERY_CONFIG.sortValues,
+      filterValues: ISSUE_LIST_QUERY_CONFIG.filterValues,
+      searchFields: ["title", "number"],
     },
   },
 ];
@@ -142,11 +153,6 @@ export async function captureParity(): Promise<ParityCapture[]> {
   registerMockModuleHooks();
   mock.timers.enable({ apis: ["Date", "setTimeout"], now: MOCK_NOW });
   try {
-    const issues = {
-      ...(await import("../../src/features/issues-example/config.ts")),
-      ...(await import("../../src/features/issues-example/mock-data.ts")),
-      ...(await import("../../src/features/issues-example/query-service.ts")),
-    };
     const deployments = {
       ...(await import("../../src/features/deployments-example/config.ts")),
       ...(await import("../../src/features/deployments-example/mock-data.ts")),
@@ -161,13 +167,6 @@ export async function captureParity(): Promise<ParityCapture[]> {
     };
 
     return [
-      await capture({
-        domain: "issues",
-        config: issues.ISSUE_LIST_QUERY_CONFIG,
-        records: issues.ISSUE_MOCK_RECORDS.map((r) => ({ ...r })),
-        searchFields: ["title", "number"],
-        run: (query) => issues.queryIssues(query, "default"),
-      }),
       await capture({
         domain: "deployments",
         config: deployments.DEPLOYMENT_LIST_QUERY_CONFIG,

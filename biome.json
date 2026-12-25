@@ -96,9 +96,11 @@
                   {
                     "group": [
                       "**/components-example/**/mock-data*",
-                      "**/components-example/**/mock-data*/**"
+                      "**/components-example/**/mock-data*/**",
+                      "**/issues-example/**/mock-data*",
+                      "**/issues-example/**/mock-data*/**"
                     ],
-                    "message": "Components reads the backend; its mock data must not return (API-07)."
+                    "message": "Components and Issues read the backend; mock data must not return (API-07)."
                   }
                 ]
               }
@@ -110,7 +112,9 @@
     {
       "includes": [
         "src/app/api/components/**",
-        "src/app/*/examples/components/**"
+        "src/app/api/issues/**",
+        "src/app/*/examples/components/**",
+        "src/app/*/examples/issues/**"
       ],
       "linter": {
         "rules": {
@@ -129,7 +133,7 @@
                   },
                   {
                     "group": ["**/mock-data*", "**/mock-data*/**"],
-                    "message": "Components reads the backend; its mock data must not return (API-07)."
+                    "message": "Components and Issues read the backend; mock data must not return (API-07)."
                   }
                 ]
               }
@@ -283,7 +287,7 @@
                   },
                   {
                     "group": ["**/mock-data*", "**/mock-data*/**"],
-                    "message": "Components reads the backend; its mock data must not return (API-07)."
+                    "message": "Components and Issues read the backend; mock data must not return (API-07)."
                   }
                 ]
               }
@@ -325,6 +329,10 @@
                       "**/reference-ui/**"
                     ],
                     "message": "A domain feature never imports another domain, overview or a reference feature (ARCH-03)."
+                  },
+                  {
+                    "group": ["**/mock-data*", "**/mock-data*/**"],
+                    "message": "Components and Issues read the backend; mock data must not return (API-07)."
                   }
                 ]
               }
@@ -443,7 +451,7 @@
                   },
                   {
                     "group": ["**/mock-data*", "**/mock-data*/**"],
-                    "message": "Components reads the backend; its mock data must not return (API-07)."
+                    "message": "Components and Issues read the backend; mock data must not return (API-07)."
                   }
                 ]
               }
@@ -477,6 +485,10 @@
                       "**/reference-ui/**"
                     ],
                     "message": "A domain feature never imports another domain, overview or a reference feature (ARCH-03)."
+                  },
+                  {
+                    "group": ["**/mock-data*", "**/mock-data*/**"],
+                    "message": "Components and Issues read the backend; mock data must not return (API-07)."
                   }
                 ]
               }

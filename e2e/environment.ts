@@ -1,7 +1,8 @@
 /**
- * The only reader of environment variables under e2e/. `e2e/run.ts` sets these
- * for Playwright; there is no default, so the suite never runs against an
- * unknown server.
+ * The only reader of environment variables under e2e/: an explicit carve-out
+ * from QUAL-05, enforced by `guardrails/environment.ts` and Biome. `e2e/run.ts`
+ * sets these for Playwright; there is no default, so the suite never runs
+ * against an unknown server.
  */
 export type EndToEndVariable =
   | "E2E_BASE_URL"

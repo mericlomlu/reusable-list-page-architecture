@@ -4,9 +4,13 @@ import { literalSpecifier, moduleReferences } from "./module-references.ts";
 import type { RepositoryFile } from "./repository.ts";
 import { isScript, lineOf, parseScript } from "./source-text.ts";
 
-const SCANNED_PATH = /^(?:(?:src|guardrails)\/|next\.config\.[cm]?[jt]s$)/;
+const SCANNED_PATH = /^(?:(?:src|guardrails|e2e)\/|next\.config\.[cm]?[jt]s$)/;
+/**
+ * One reader per concern. `e2e/environment.ts` is the end-to-end carve-out: it
+ * reads what `e2e/run.ts` sets for Playwright, and nothing in it ships.
+ */
 const ENVIRONMENT_READER =
-  /^(?:src\/lib\/site-url\.ts|src\/lib\/server\/env\.ts|guardrails\/guardrail-change\.ts)$/;
+  /^(?:src\/lib\/site-url\.ts|src\/lib\/server\/env\.ts|guardrails\/guardrail-change\.ts|e2e\/environment\.ts)$/;
 const PROCESS_MODULE = /^(?:node:)?process$/;
 
 /** The only `process` members in use that do not lead to the environment. */
@@ -15,6 +19,7 @@ const HARMLESS_MEMBERS: ReadonlySet<string> = new Set([
   "cwd",
   "execPath",
   "exitCode",
+  "pid",
   "stderr",
   "stdout",
 ]);
@@ -26,9 +31,29 @@ const GLOBAL_OBJECTS: ReadonlySet<string> = new Set([
   "window",
 ]);
 
+/**
+ * `process.on(event, () => ...)` as a statement of its own. The call returns
+ * `process` and binds it to `this`, so its result must stay unused and the
+ * listener must be an arrow function.
+ */
+function isListenerStatement(access: ts.Expression): boolean {
+  const call = access.parent;
+  if (!ts.isCallExpression(call) || call.expression !== access) return false;
+  const listener = call.arguments.at(-1);
+  return (
+    ts.isExpressionStatement(call.parent) &&
+    listener !== undefined &&
+    ts.isArrowFunction(listener)
+  );
+}
+
 function isHarmlessProcessUse(node: ts.Identifier): boolean {
-  const name = memberAccess(node)?.name;
-  return name !== undefined && HARMLESS_MEMBERS.has(name);
+  const member = memberAccess(node);
+  if (member?.name === undefined) return false;
+  return (
+    HARMLESS_MEMBERS.has(member.name) ||
+    (member.name === "on" && isListenerStatement(member.access))
+  );
 }
 
 /**

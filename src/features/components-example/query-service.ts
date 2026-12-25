@@ -3,6 +3,7 @@ import {
   type ComponentsPageQuery,
   fetchComponentsPage,
 } from "../../lib/server/backend-client.ts";
+import { boundPage, cannotMatch } from "../../lib/server/query-bounds.ts";
 import { type DemoState, simulateLatency } from "../list-page/demo-state.ts";
 import type { PaginatedResult } from "../list-page/paginate.ts";
 import type { ParsedListQuery } from "../list-page/types.ts";
@@ -22,16 +23,14 @@ export type ComponentsQueryResult = PaginatedResult<ComponentRecord>;
 type ComponentsQuery = ParsedListQuery<ComponentSortKey, ComponentFilterKey>;
 
 const LOADING_DEMO_LATENCY_MS = 1600;
-/** The backend's own limits (API-05); beyond them it answers 400. */
-const MAX_SEARCH_LENGTH = 200;
-const MAX_PAGE = 1_000_000;
+/** The backend's own limit (API-05); beyond it the answer is 400. */
 const MAX_FRAMEWORKS = 20;
 
 const EMPTY_RESULT: ComponentsQueryResult = { records: [], total: 0, page: 1 };
 
 /** Replaceable in unit tests; `queryComponents` uses the real ones. */
 export interface ComponentsQueryDependencies {
-  readonly fetchPage: typeof fetchComponentsPage;
+  readonly fetchPage: typeof fetchComponentsPage<ComponentRecord>;
   readonly wait: (ms: number) => Promise<void>;
 }
 
@@ -39,18 +38,6 @@ const DEPENDENCIES: ComponentsQueryDependencies = {
   fetchPage: fetchComponentsPage,
   wait: simulateLatency,
 };
-
-/**
- * No name or description is longer than the limit or holds a control
- * character, so such a search has no match. The backend rejects NUL and strips
- * U+001C to U+001F as whitespace, which would turn "no match" into "all".
- */
-function cannotMatch(search: string): boolean {
-  return (
-    search.length > MAX_SEARCH_LENGTH ||
-    [...search].some((character) => character < " ")
-  );
-}
 
 /** `parseListQuery` keeps allowed filter values only, hence the assertions. */
 function toBackendQuery(
@@ -68,7 +55,7 @@ function toBackendQuery(
     ...(framework.length === 0 ? {} : { framework }),
     ...(status === undefined ? {} : { status }),
     sort: query.sort,
-    page: Math.min(Math.max(1, query.page), MAX_PAGE),
+    page: boundPage(query.page),
     pageSize: COMPONENT_LIST_QUERY_CONFIG.pageSize,
   };
 }
@@ -85,10 +72,7 @@ export async function queryComponentsWith(
   const search = query.search.trim();
   if (cannotMatch(search)) return EMPTY_RESULT;
 
-  const { records, total, page } = await fetchPage(
-    toBackendQuery(query, search),
-  );
-  return { records: records.map(toComponentRecord), total, page };
+  return fetchPage(toBackendQuery(query, search), toComponentRecord);
 }
 
 /**

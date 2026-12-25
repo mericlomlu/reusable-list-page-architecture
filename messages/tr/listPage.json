@@ -46,7 +46,7 @@
     "page": "Sayfa {page}"
   },
   "selectionToolbar": {
-    "ariaLabel": "Toplu işlemler",
+    "ariaLabel": "Seçim işlemleri",
     "selectedCount": "{count} seçildi",
     "pendingLabel": "Güncelleniyor…",
     "selectAllOnPage": "Bu sayfadaki {count} {itemLabel} öğesinin tümünü seç",

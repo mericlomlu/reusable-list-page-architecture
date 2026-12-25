@@ -30,8 +30,8 @@ export const UNASSIGNED_FILTER_VALUE = "unassigned";
  * message namespace, while these value lists stay stable for query-string
  * matching and `ListQueryConfig`. `LABEL_VALUES` are left untranslated by
  * design — they mirror the same tag words rendered directly on issue
- * records (mock data), so translating only the filter side would desync
- * from the record chips.
+ * records, so translating only the filter side would desync from the record
+ * chips.
  */
 export const STATUS_VALUES: readonly IssueStatus[] = [
   "open",
@@ -78,18 +78,6 @@ export const ISSUE_LIST_QUERY_CONFIG: ListQueryConfig<
   singleValueFilterKeys: ["status", "priority", "label", "assignee"],
   pageSize: ISSUE_PAGE_SIZE,
 };
-
-export const BULK_STATUS_VALUES: readonly IssueStatus[] = [
-  "open",
-  "in_progress",
-  "closed",
-];
-
-const VALID_ISSUE_STATUSES: ReadonlySet<string> = new Set(BULK_STATUS_VALUES);
-
-export function isIssueStatus(value: string): value is IssueStatus {
-  return VALID_ISSUE_STATUSES.has(value);
-}
 
 // Approximates the real table's columns in issue-table.tsx: checkbox, #,
 // title (flexible), status, priority, label, assignee, updated.

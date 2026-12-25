@@ -184,14 +184,20 @@ function isTestModeImport(node: ts.Node): boolean {
   );
 }
 
-/** Playwright's `test.fail()` turns a failing test into a passing one. */
+/**
+ * Playwright's `fail()` turns a failing test into a passing one. It is reached
+ * through `test`, `test.info()` or a `testInfo` argument of any name, so only
+ * `assert.fail()`, which does fail the test, is left out.
+ */
 function isExpectedFailure(node: ts.Node): boolean {
-  return (
-    ts.isPropertyAccessExpression(node) &&
-    node.name.text === "fail" &&
-    ts.isIdentifier(node.expression) &&
-    node.expression.text === "test"
-  );
+  if (!ts.isIdentifier(node) && !ts.isStringLiteralLike(node)) return false;
+  if (node.text !== "fail") return false;
+  const access = node.parent;
+  const isMember =
+    (ts.isPropertyAccessExpression(access) && access.name === node) ||
+    (ts.isElementAccessExpression(access) &&
+      access.argumentExpression === node);
+  return isMember && access.expression.getText() !== "assert";
 }
 
 /**

@@ -19,6 +19,11 @@ test("copies exactly the known fields", () => {
   assert.deepEqual(toComponentRecord(extended), RESPONSE);
 });
 
+test("accepts a leap day", () => {
+  const leapDay = { ...RESPONSE, updatedAt: "2024-02-29" };
+  assert.deepEqual(toComponentRecord(leapDay), leapDay);
+});
+
 test("rejects missing, mistyped and unknown values in every field", () => {
   const bad: [keyof Response, unknown[]][] = [
     ["id", [undefined, null, "", 1]],
@@ -27,7 +32,18 @@ test("rejects missing, mistyped and unknown values in every field", () => {
     ["category", [undefined, null, "Forms", "other", ["forms"]]],
     ["framework", [undefined, null, "solid"]],
     ["status", [undefined, null, "STABLE"]],
-    ["updatedAt", [undefined, null, "2026-8-2", "2026-13-01", 20260820]],
+    [
+      "updatedAt",
+      [
+        undefined,
+        null,
+        "2026-8-2",
+        "2026-13-01",
+        "2026-02-31",
+        "2026-02-29",
+        20260820,
+      ],
+    ],
   ];
   for (const [field, values] of bad) {
     for (const value of values) {

@@ -12,9 +12,9 @@
   },
   "issuesPage": {
     "title": "Issues",
-    "description": "Track and triage work across the workspace. Select rows to change status on several issues at once.",
+    "description": "Track and triage work across the workspace. Select rows to export them as JSON.",
     "seoTitle": "Issues List Example",
-    "seoDescription": "A Next.js issue tracker demo with URL-driven filters, sorting, row selection and bulk actions, built on a reusable list page.",
+    "seoDescription": "A Next.js issue tracker demo with URL-driven filters, sorting, row selection and JSON export, built on a reusable list page.",
     "eyebrow": "02 / Examples"
   },
   "deploymentsPage": {

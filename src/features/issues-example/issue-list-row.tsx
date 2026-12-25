@@ -27,7 +27,6 @@ interface IssueListRowProps {
   record: IssueRecord;
   selected: boolean;
   onToggle: () => void;
-  disabled?: boolean;
 }
 
 /** The Issues table as a ListRow, for screens below 768px. */
@@ -35,7 +34,6 @@ export function IssueListRow({
   record,
   selected,
   onToggle,
-  disabled = false,
 }: IssueListRowProps) {
   const locale = useLocale();
   const t = useTranslations("issuesExample");
@@ -50,7 +48,6 @@ export function IssueListRow({
         <Checkbox
           checked={selected}
           onCheckedChange={onToggle}
-          disabled={disabled}
           aria-label={t("card.selectIssue", {
             number: record.number,
             title: record.title,

@@ -7,7 +7,7 @@ const DEMO_STATES: readonly DemoState[] = [
   "error",
 ];
 
-export function isDemoState(value: unknown): value is DemoState {
+function isDemoState(value: unknown): value is DemoState {
   return (
     typeof value === "string" &&
     (DEMO_STATES as readonly string[]).includes(value)
@@ -15,18 +15,12 @@ export function isDemoState(value: unknown): value is DemoState {
 }
 
 /**
- * Reads an optional demo-state query parameter (`demoState` by default)
- * mock Route Handlers expose for testing loading/empty/error UI. Not part
- * of the shareable list query state — normal URLs never carry it. Pass a
- * different `paramName` to expose a second, independent demo toggle (for
- * example a bulk-action endpoint that shouldn't share the list's own
- * `demoState`).
+ * Reads the optional `demoState` query parameter that pages and Route
+ * Handlers expose for testing loading/empty/error UI. Not part of the
+ * shareable list query state — normal URLs never carry it.
  */
-export function parseDemoState(
-  searchParams: URLSearchParams,
-  paramName = "demoState",
-): DemoState {
-  const value = searchParams.get(paramName);
+export function parseDemoState(searchParams: URLSearchParams): DemoState {
+  const value = searchParams.get("demoState");
   return isDemoState(value) ? value : "default";
 }
 

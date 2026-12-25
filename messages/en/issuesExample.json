@@ -68,16 +68,11 @@
     "assigneeSrOnly": "Assignee:"
   },
   "board": {
-    "changeStatus": "Change status",
-    "closeIssues": "Close issues",
+    "exportJson": "Export JSON",
     "dismiss": "Dismiss",
     "selectedLiveRegion": "{selected} of {total} issues selected",
-    "bulkSuccess": "Updated status for {count, plural, one {# issue} other {# issues}} (demo only — not saved).",
-    "errors": {
-      "bulk_failed": "Couldn't update the selected issues.",
-      "invalid_request": "Select at least one issue and a valid status.",
-      "malformed_response": "Received an unexpected response while updating issues."
-    }
+    "exportSuccess": "Exported {count, plural, one {# issue} other {# issues}} as JSON.",
+    "exportError": "Couldn't export the selected issues. Try again."
   },
   "error": {
     "title": "Couldn't load issues",
