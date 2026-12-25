@@ -71,8 +71,15 @@ const APP_OR_FEATURE = /^src\/(?:app|features)(?:\/|$)/;
 const DOMAIN = /^(?:components|issues|deployments|packages)-example$/;
 const NOT_FOR_DOMAINS = /^(?:.+-example|overview|.+-reference|reference-ui)$/;
 const BACKEND_CLIENT = /^src\/lib\/server\/backend-client(?:[./?#]|$)/;
+/** The query services, and the one unit test of the client itself. */
 const BACKEND_CALLER =
-  /^src\/features\/(?:components|issues|deployments|packages)-example\/query-service\.ts$/;
+  /^src\/(?:features\/(?:components|issues|deployments|packages)-example\/query-service|lib\/server\/backend-client\.test)\.ts$/;
+/** Components reads the backend; its mock records must not return (API-07). */
+const COMPONENTS_MOCK =
+  /^src\/features\/components-example\/(?:.+\/)?mock-data[^/]*(?:\/|$)/i;
+const MOCK_DATA = /(?:^|\/)mock-data[^/]*(?:\/|$)/i;
+const COMPONENTS_CODE =
+  /^src\/(?:features\/components-example|app\/api\/components|app\/\[locale\]\/examples\/components)\//;
 const LOADER_MODULE = /^(?:node:)?module$/;
 const LOADER_GLOBALS: ReadonlySet<string> = new Set([
   "createRequire",
@@ -99,6 +106,12 @@ function featureOf(file: string): string | undefined {
 function targetViolation(importer: string, target: string): string | undefined {
   if (BACKEND_CLIENT.test(target) && !BACKEND_CALLER.test(importer)) {
     return "ARCH-04 backend client outside a query service";
+  }
+  if (
+    COMPONENTS_MOCK.test(target) ||
+    (COMPONENTS_CODE.test(importer) && MOCK_DATA.test(target))
+  ) {
+    return "API-07 mock data for a backend-connected domain";
   }
   if (LEAF_LAYER.test(importer) && APP_OR_FEATURE.test(target)) {
     return "ARCH-03 shared layer reaches app or features";

@@ -41,6 +41,7 @@ export function FilterTriggerContent({
       ) : null}
       {count && count > 1 ? (
         <span className="min-w-4 rounded-xs bg-primary px-1 text-center font-mono text-[11px] leading-4 text-primary-foreground tabular-nums">
+          {/* Collapsed on screen; keeps "Framework" and "2" two words of one label. */}{" "}
           {count}
         </span>
       ) : null}

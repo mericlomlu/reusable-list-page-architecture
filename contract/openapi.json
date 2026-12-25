@@ -1,12 +1,152 @@
 {
-  "components" : { },
+  "components" : {
+    "schemas" : {
+      "ComponentResponse" : {
+        "properties" : {
+          "category" : {
+            "enum" : [ "forms", "navigation", "feedback", "data-display", "overlays" ],
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "framework" : {
+            "enum" : [ "react", "vue", "svelte", "angular" ],
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "status" : {
+            "enum" : [ "stable", "beta", "deprecated" ],
+            "type" : "string"
+          },
+          "updatedAt" : {
+            "format" : "date",
+            "type" : "string"
+          }
+        },
+        "required" : [ "category", "description", "framework", "id", "name", "status", "updatedAt" ],
+        "type" : "object"
+      },
+      "PageResponseComponentResponse" : {
+        "properties" : {
+          "page" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "records" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ComponentResponse"
+            },
+            "type" : "array"
+          },
+          "total" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        },
+        "required" : [ "page", "records", "total" ],
+        "type" : "object"
+      }
+    }
+  },
   "info" : {
     "description" : "Public, read-only API for the Reusable List Page Architecture showcase. All data is synthetic.",
     "title" : "Reusable List Page API",
     "version" : "v1"
   },
   "openapi" : "3.0.1",
-  "paths" : { },
+  "paths" : {
+    "/api/v1/components" : {
+      "get" : {
+        "operationId" : "listComponents",
+        "parameters" : [ {
+          "description" : "Case-insensitive literal text to find in the name or description. Absent or blank text matches every component",
+          "in" : "query",
+          "name" : "search",
+          "schema" : {
+            "maxLength" : 200,
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "category",
+          "schema" : {
+            "enum" : [ "forms", "navigation", "feedback", "data-display", "overlays" ],
+            "type" : "string"
+          }
+        }, {
+          "description" : "Repeat the parameter to match any of several frameworks",
+          "explode" : true,
+          "in" : "query",
+          "name" : "framework",
+          "schema" : {
+            "items" : {
+              "enum" : [ "react", "vue", "svelte", "angular" ],
+              "type" : "string"
+            },
+            "maxItems" : 20,
+            "type" : "array"
+          },
+          "style" : "form"
+        }, {
+          "in" : "query",
+          "name" : "status",
+          "schema" : {
+            "enum" : [ "stable", "beta", "deprecated" ],
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "sort",
+          "schema" : {
+            "default" : "updated",
+            "enum" : [ "updated", "name", "status" ],
+            "type" : "string"
+          }
+        }, {
+          "description" : "A page past the end returns the last page",
+          "in" : "query",
+          "name" : "page",
+          "schema" : {
+            "default" : 1,
+            "format" : "int32",
+            "maximum" : 1000000,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "pageSize",
+          "schema" : {
+            "default" : 8,
+            "format" : "int32",
+            "maximum" : 50,
+            "minimum" : 1,
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PageResponseComponentResponse"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "summary" : "List components",
+        "tags" : [ "components" ]
+      }
+    }
+  },
   "servers" : [ {
     "description" : "Same origin",
     "url" : "/"

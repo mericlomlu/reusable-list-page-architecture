@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { describe, test } from "node:test";
-import { readRepositoryJson } from "../repository.ts";
+import { readRepositoryFile, readRepositoryJson } from "../repository.ts";
+import { frozenParityProblems } from "./frozen-parity.ts";
+import { FROZEN_PARITY } from "./parity-capture.ts";
 import {
   type ParityCase,
   type ParityCoverage,
@@ -112,6 +114,25 @@ describe("TEST-03 parity captures", () => {
         [`missing case: ${problem}`],
       );
     }
+  });
+
+  test("a frozen capture is still checked, and every edit fails", () => {
+    const text = readRepositoryFile("contract/parity/components.json");
+    const [frozen] = FROZEN_PARITY;
+    assert.equal(frozen.domain, "components");
+    assert.deepEqual(frozenParityProblems(frozen, text), []);
+
+    const renamed = text.replace("Toast Stack", "Toast Stock");
+    assert.equal(frozenParityProblems(frozen, renamed).length, 1);
+    assert.equal(frozenParityProblems(frozen, `${text}\n`).length, 1);
+    const cases = fixture.cases.filter(({ id }) => id !== "search-percent");
+    assert.ok(
+      frozenParityProblems(
+        frozen,
+        JSON.stringify({ ...fixture, cases }),
+      ).includes("missing case: search %"),
+    );
+    assert.throws(() => frozenParityProblems(frozen, "{}"));
   });
 
   test("Issues keeps the source order of its updatedAt tie", () => {

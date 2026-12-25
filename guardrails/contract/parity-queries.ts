@@ -9,37 +9,6 @@ export interface NamedQuery {
  * and the shared `%`, `_`, empty and overflow cases are generated on top.
  */
 export const DOMAIN_QUERIES: Readonly<Record<string, readonly NamedQuery[]>> = {
-  components: [
-    { id: "search-name-only", url: "search=palette" },
-    { id: "search-description-only", url: "search=focus" },
-    { id: "search-mixed-case", url: "search=cOmBoBoX" },
-    { id: "search-across-columns", url: "search=menu" },
-    { id: "search-literal-underscore", url: "search=tab_group" },
-    { id: "search-literal-percent", url: "search=tab%25group" },
-    { id: "framework-two-values", url: "framework=vue&framework=svelte" },
-    {
-      id: "framework-two-values-by-status",
-      url: "framework=vue&framework=svelte&sort=status",
-    },
-    {
-      id: "framework-all-values-by-status-page-3",
-      url: "framework=react&framework=vue&framework=svelte&framework=angular&sort=status&page=3",
-    },
-    { id: "category-and-status", url: "category=forms&status=stable" },
-    {
-      id: "all-filters-by-name",
-      url: "category=forms&framework=react&framework=vue&status=stable&sort=name",
-    },
-    {
-      id: "search-and-filters-by-status",
-      url: "search=select&category=forms&sort=status",
-    },
-    {
-      id: "filters-without-match",
-      url: "category=feedback&status=deprecated",
-    },
-    { id: "filtered-overflow", url: "category=forms&page=9" },
-  ],
   issues: [
     { id: "search-title-only", url: "search=filter" },
     { id: "search-number-only-partial", url: "search=20" },

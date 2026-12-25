@@ -92,6 +92,44 @@
                       "**/backend-client/**"
                     ],
                     "message": "Only src/features/*-example/query-service.ts may import the backend client (ARCH-04)."
+                  },
+                  {
+                    "group": [
+                      "**/components-example/**/mock-data*",
+                      "**/components-example/**/mock-data*/**"
+                    ],
+                    "message": "Components reads the backend; its mock data must not return (API-07)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/app/api/components/**",
+        "src/app/*/examples/components/**"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/backend-client",
+                      "**/backend-client.*",
+                      "**/backend-client/**"
+                    ],
+                    "message": "Only src/features/*-example/query-service.ts may import the backend client (ARCH-04)."
+                  },
+                  {
+                    "group": ["**/mock-data*", "**/mock-data*/**"],
+                    "message": "Components reads the backend; its mock data must not return (API-07)."
                   }
                 ]
               }
@@ -122,6 +160,33 @@
                     ],
                     "message": "Only src/features/*-example/query-service.ts may import the backend client (ARCH-04)."
                   },
+                  {
+                    "group": [
+                      "@/app/**",
+                      "@/features/**",
+                      "**/../app/**",
+                      "**/../features/**",
+                      "**/src/app/**",
+                      "**/src/features/**"
+                    ],
+                    "message": "components/, lib/, config/ and i18n/ import neither app/ nor features/ (ARCH-03)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/lib/server/backend-client.test.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
                   {
                     "group": [
                       "@/app/**",
@@ -215,6 +280,10 @@
                       "**/reference-ui/**"
                     ],
                     "message": "A domain feature never imports another domain, overview or a reference feature (ARCH-03)."
+                  },
+                  {
+                    "group": ["**/mock-data*", "**/mock-data*/**"],
+                    "message": "Components reads the backend; its mock data must not return (API-07)."
                   }
                 ]
               }
@@ -371,6 +440,10 @@
                       "**/reference-ui/**"
                     ],
                     "message": "A domain feature never imports another domain, overview or a reference feature (ARCH-03)."
+                  },
+                  {
+                    "group": ["**/mock-data*", "**/mock-data*/**"],
+                    "message": "Components reads the backend; its mock data must not return (API-07)."
                   }
                 ]
               }
@@ -490,6 +563,16 @@
     },
     {
       "includes": ["guardrails/guardrail-change.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noProcessEnv": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["e2e/environment.ts"],
       "linter": {
         "rules": {
           "style": {

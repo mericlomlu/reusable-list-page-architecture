@@ -1,0 +1,49 @@
+# The real backend for the end-to-end suite. Started by e2e/run.ts, which checks
+# the backend checkout, generates throwaway passwords and creates the two roles
+# between the services, as the backend's own container-smoke.sh does.
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment:
+      POSTGRES_DB: listpage
+      POSTGRES_PASSWORD: ${E2E_ADMIN_PASSWORD:?}
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      # Over TCP, because the image's setup phase listens on the socket only.
+      test: pg_isready --host 127.0.0.1 --username postgres --dbname listpage
+      interval: 1s
+      timeout: 5s
+      retries: 60
+
+  # The backend pins this Flyway version for its own migrations.
+  migrate:
+    image: flyway/flyway:12.11.0-alpine@sha256:6bf3a713f52c4d803a88501f8409dda2191e9ccba1454358a6de2c4cc65f71b0
+    command: migrate
+    environment:
+      FLYWAY_URL: jdbc:postgresql://postgres:5432/listpage
+      FLYWAY_USER: listpage_migration
+      FLYWAY_PASSWORD: ${E2E_MIGRATION_PASSWORD:?}
+      FLYWAY_LOCATIONS: filesystem:/migration
+      FLYWAY_CLEAN_DISABLED: "true"
+      FLYWAY_VALIDATE_MIGRATION_NAMING: "true"
+    volumes:
+      - ${E2E_BACKEND_REPOSITORY:?}/db/migration:/migration:ro
+
+  backend:
+    build:
+      context: ${E2E_BACKEND_REPOSITORY:?}
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/listpage
+      DB_USERNAME: listpage_runtime
+      DB_PASSWORD: ${E2E_RUNTIME_PASSWORD:?}
+    ports:
+      # A fixed port, so that a restarted backend keeps its address.
+      - 127.0.0.1:${E2E_BACKEND_PORT:?}:8080
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges

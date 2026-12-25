@@ -5,8 +5,10 @@ import {
   readRepositoryFile,
   readRepositoryJson,
 } from "../repository.ts";
+import { frozenParityProblems } from "./frozen-parity.ts";
 import {
   captureParity,
+  FROZEN_PARITY,
   type ParityCapture,
   parityPath,
   serializeFixture,
@@ -34,7 +36,10 @@ function parityProblems({ fixture, coverage }: ParityCapture): string[] {
 }
 
 const captures = await captureParity();
-const expectedFiles = captures.map(({ fixture }) => `${fixture.domain}.json`);
+const expectedFiles = [
+  ...FROZEN_PARITY.map(({ domain }) => domain),
+  ...captures.map(({ fixture }) => fixture.domain),
+].map((domain) => `${domain}.json`);
 const actualFiles = readdirSync(path.join(REPOSITORY_ROOT, "contract/parity"));
 
 const problems = [
@@ -48,6 +53,12 @@ const problems = [
   ...actualFiles
     .filter((file) => !expectedFiles.includes(file))
     .map((file) => `contract/parity/${file}: unexpected file`),
+  ...FROZEN_PARITY.flatMap((frozen) => {
+    const file = parityPath(frozen.domain);
+    return frozenParityProblems(frozen, readRepositoryFile(file)).map(
+      (problem) => `${file}: ${problem}`,
+    );
+  }),
   ...captures.flatMap(parityProblems),
 ];
 
@@ -56,6 +67,6 @@ if (problems.length > 0) {
   process.exitCode = 1;
 } else {
   process.stdout.write(
-    `Contract, generated types and ${captures.length} parity captures match.\n`,
+    `Contract, generated types and ${expectedFiles.length} parity captures match.\n`,
   );
 }

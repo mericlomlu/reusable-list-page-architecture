@@ -6,7 +6,7 @@
   "multiSelectFilter": {
     "allLabel": "All",
     "selectedCount": "{count} selected",
-    "ariaLabelApplied": "{label} filter, {value}",
+    "ariaLabelApplied": "{label}: {value}, filter",
     "ariaLabelEmpty": "{label} filter, no filter applied"
   },
   "singleSelectFilter": {

@@ -6,7 +6,7 @@
   "multiSelectFilter": {
     "allLabel": "Tümü",
     "selectedCount": "{count} seçildi",
-    "ariaLabelApplied": "{label} filtresi: {value}",
+    "ariaLabelApplied": "{label}: {value}, filtre",
     "ariaLabelEmpty": "{label} filtresi: seçim yok"
   },
   "singleSelectFilter": {
