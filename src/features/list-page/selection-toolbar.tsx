@@ -85,7 +85,7 @@ export function SelectionToolbar({
         </output>
       ) : null}
       <div className="flex-1 max-sm:hidden" />
-      <div className="flex items-center gap-2 max-sm:basis-full max-sm:*:h-10 max-sm:*:flex-1">
+      <div className="flex items-center gap-2 max-sm:basis-full max-sm:flex-wrap max-sm:*:h-10 max-sm:*:flex-1">
         {actions}
       </div>
     </section>
