@@ -59,10 +59,7 @@ export const PAGINATION_FILTERS_CATEGORY: BuildingBlockCategory = {
     { name: "PaginationControls", boundary: "Server Component" },
     { name: "ActiveFilters", boundary: "Server Component" },
     { name: "ListTabs", boundary: "Server Component" },
-    {
-      name: "paginate / buildFilterLinks / buildTabLinks",
-      boundary: "Universal",
-    },
+    { name: "buildFilterLinks / buildTabLinks", boundary: "Universal" },
   ],
 };
 

@@ -20,7 +20,7 @@
       },
       "queryService": {
         "title": "Sorgu servisi",
-        "description": "Sayfaya özgü. Aynı fonksiyon hem sayfaya hem API'ye hizmet eder."
+        "description": "Sayfaya özgü. Java API'den PostgreSQL'deki satırların bir sayfasını ister. Hem sayfaya hem API rotasına hizmet eder."
       },
       "results": {
         "title": "Sunucuda işlenen sonuçlar",

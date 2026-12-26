@@ -1,7 +1,7 @@
 {
   "pageDescription": "Templates shows how these compose into four layers. This page turns that around: every primitive in <code>src/features/list-page/</code> on its own — what it renders, whether it's a Server Component, a Client Component, or a client hook, and which examples actually use it.",
   "summaryParagraph1": "The shared list-page core owns the repeatable mechanics: typed URL parsing and serialization, search and filter controls, sorting, view switching, result layouts, pagination, active-filter links, tabs, selection primitives, and system states.",
-  "summaryParagraph2": "Each feature keeps its domain decisions outside that core—record types, mock data, filter options, query services, toolbar composition, rows, cards, status presentation, and bulk behavior. New examples compose these primitives without changing their underlying implementation.",
+  "summaryParagraph2": "Each feature keeps its domain decisions outside that core—record types, filter options, query services, toolbar composition, rows, cards, status presentation, and bulk behavior. New examples compose these primitives without changing their underlying implementation.",
   "usedByLabel": "Used by {consumers}.",
   "categories": {
     "structure-results": {
@@ -94,9 +94,9 @@
           "summary": "Presents one single-value filter as a row of tabs. Each tab is a real Link inside a labelled nav landmark, not an ARIA tablist, so every tab is a shareable, back/forward-navigable URL, and the current one keeps aria-current=\"page\".",
           "consumers": "Issues (status tabs)"
         },
-        "paginate / buildFilterLinks / buildTabLinks": {
-          "summary": "Pure helpers around a result set. paginate slices one page and clamps an out-of-range page; buildFilterLinks returns the pills, \"clear filters\" and \"reset all\" hrefs, optionally pinning keys shown as tabs; buildTabLinks builds one href per tab. Features supply only label resolvers.",
-          "consumers": "every example's query service and results component; Issues for tabs"
+        "buildFilterLinks / buildTabLinks": {
+          "summary": "Pure helpers around a result set. buildFilterLinks returns the pills, \"clear filters\" and \"reset all\" hrefs, optionally pinning keys shown as tabs; buildTabLinks builds one href per tab. Features supply only label resolvers.",
+          "consumers": "every example's results component; Issues for tabs"
         }
       }
     },
@@ -117,7 +117,7 @@
     },
     "system-states": {
       "title": "Loading, Empty, Error & Demo-State Recovery",
-      "description": "The shared presentation for every state a list can be in, plus the recovery hook and query parameter every mock endpoint uses to simulate them on demand.",
+      "description": "The shared presentation for every state a list can be in, plus the recovery hook and query parameter every example uses to simulate them on demand.",
       "previewLabel": "Preview: a loading skeleton bar, a no-results indicator, and a retry indicator stacked together.",
       "blocks": {
         "ListSkeleton": {
@@ -137,7 +137,7 @@
           "consumers": "every example's error.tsx"
         },
         "DemoState helpers": {
-          "summary": "DemoState and parseDemoState read an explicit ?demoState= query parameter (default, loading, empty, or error) that every mock Route Handler and example page accepts, so any state can be previewed without special tooling; simulateLatency adds an artificial delay to a Route Handler response.",
+          "summary": "DemoState and parseDemoState read an explicit ?demoState= query parameter (default, loading, empty, or error) that every Route Handler and example page accepts, so any state can be previewed without special tooling; simulateLatency adds the artificial delay behind the loading state.",
           "consumers": "every /api/* route and example page.tsx"
         }
       }
@@ -145,7 +145,7 @@
   },
   "pageOwnedNote": {
     "heading": "What stays page-owned",
-    "description": "Item renderers (list rows, grid cards), query services, mock data, filter option lists, and the toolbar that wires the controls above together all live in each example's own feature folder — for instance <code>src/features/components-example/</code> — never in the shared <code>src/features/list-page/</code> core. This page catalogs the primitives on their own; how they compose into a page is <templatesLink>Templates</templatesLink>."
+    "description": "Item renderers (list rows, grid cards), query services, filter option lists, and the toolbar that wires the controls above together all live in each example's own feature folder — for instance <code>src/features/components-example/</code> — never in the shared <code>src/features/list-page/</code> core. This page catalogs the primitives on their own; how they compose into a page is <templatesLink>Templates</templatesLink>."
   },
   "queryBoundaryExample": {
     "heading": "One config, three call sites",
