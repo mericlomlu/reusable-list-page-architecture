@@ -32,11 +32,3 @@ export function formatDeploymentRelativeTime(
   const months = Math.round(days / 30);
   return rtf.format(-months, "month");
 }
-
-export function deploymentDateRangeCutoff(
-  range: "24h" | "7d" | "30d",
-  now = new Date(),
-): Date {
-  const hours = range === "24h" ? 24 : range === "7d" ? 24 * 7 : 24 * 30;
-  return new Date(now.getTime() - hours * HOUR_MS);
-}

@@ -13,7 +13,7 @@ interface BulkStatusRequestBody {
 /**
  * Demo-only bulk status update. Nothing is persisted — a successful response
  * only tells the client which IDs to reflect locally until the list is
- * refetched from the unmodified mock dataset.
+ * refetched, unchanged, from the backend.
  */
 export async function POST(request: Request) {
   const body = (await request

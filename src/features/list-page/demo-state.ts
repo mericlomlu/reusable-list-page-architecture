@@ -16,7 +16,7 @@ export function isDemoState(value: unknown): value is DemoState {
 
 /**
  * Reads an optional demo-state query parameter (`demoState` by default)
- * mock Route Handlers expose for testing loading/empty/error UI. Not part
+ * the example pages and Route Handlers expose for testing loading/empty/error UI. Not part
  * of the shareable list query state — normal URLs never carry it. Pass a
  * different `paramName` to expose a second, independent demo toggle (for
  * example a bulk-action endpoint that shouldn't share the list's own
