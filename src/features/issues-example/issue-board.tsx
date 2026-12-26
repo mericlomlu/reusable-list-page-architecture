@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { DownloadIcon, InfoIcon } from "@/components/icons/list-icons";
 import { CloseIcon } from "@/components/icons/nav-icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,6 +29,7 @@ import {
 import { SelectionToolbar } from "@/features/list-page/selection-toolbar";
 import type { ViewMode } from "@/features/list-page/types";
 import { useSelection } from "@/features/list-page/use-selection";
+import { downloadJson } from "@/lib/download-json";
 import { cn } from "@/lib/utils";
 
 interface IssueBoardProps {
@@ -110,6 +112,14 @@ export function IssueBoard({ records, view }: IssueBoardProps) {
     }
   }
 
+  // Exports what is on screen, including any demo status change.
+  function downloadSelected() {
+    downloadJson(
+      "issues.json",
+      effectiveRecords.filter((record) => selection.isSelected(record.id)),
+    );
+  }
+
   return (
     <>
       {feedback ? (
@@ -144,6 +154,15 @@ export function IssueBoard({ records, view }: IssueBoardProps) {
         pending={pending}
         actions={
           <>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={pending}
+              onClick={downloadSelected}
+            >
+              <DownloadIcon aria-hidden="true" />
+              {t("board.downloadJson")}
+            </Button>
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={
@@ -174,6 +193,12 @@ export function IssueBoard({ records, view }: IssueBoardProps) {
           </>
         }
       />
+      {selection.selectedCount > 0 ? (
+        <p className="mb-3 flex items-start gap-1.5 text-caption text-muted-foreground">
+          <InfoIcon aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
+          {t("board.demoNote")}
+        </p>
+      ) : null}
       <p aria-live="polite" className="sr-only">
         {t("board.selectedLiveRegion", {
           selected: selection.selectedCount,

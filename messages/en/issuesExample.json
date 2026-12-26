@@ -70,6 +70,8 @@
   "board": {
     "changeStatus": "Change status",
     "closeIssues": "Close issues",
+    "downloadJson": "Download JSON",
+    "demoNote": "Status changes are a demo: they only show here and are never saved.",
     "dismiss": "Dismiss",
     "selectedLiveRegion": "{selected} of {total} issues selected",
     "bulkSuccess": "Updated status for {count, plural, one {# issue} other {# issues}} (demo only — not saved).",

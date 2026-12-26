@@ -230,3 +230,10 @@
     padding-bottom: 6rem;
   }
 }
+
+/* The bar's actions wrap onto a second row here. */
+@media (width < 23rem) {
+  body:has([data-selection-toolbar]) #main-content {
+    padding-bottom: 9rem;
+  }
+}

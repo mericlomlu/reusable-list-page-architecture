@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { expect, type Page, test } from "@playwright/test";
 
 function bulkBar(page: Page) {
@@ -33,4 +34,41 @@ test("failed bulk update preserves the selection", async ({ page }) => {
     page.getByText("Couldn't update the selected issues."),
   ).toBeVisible();
   await expect(bulkBar(page).getByText("2 selected")).toBeVisible();
+});
+
+test("downloads the selected issues as they appear on screen", async ({
+  page,
+}) => {
+  await page.goto("/en/examples/issues");
+  await expect(page.getByText("Status changes are a demo")).toBeHidden();
+  await selectFirstTwo(page);
+  await expect(page.getByText("Status changes are a demo")).toBeVisible();
+  await bulkBar(page).getByRole("button", { name: "Close issues" }).click();
+  await expect(bulkBar(page)).toBeHidden();
+  await selectFirstTwo(page);
+
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().startsWith("http")) requests.push(request.url());
+  });
+  const downloadPromise = page.waitForEvent("download");
+  await bulkBar(page).getByRole("button", { name: "Download JSON" }).click();
+  const download = await downloadPromise;
+
+  expect(download.suggestedFilename()).toBe("issues.json");
+  const issues = JSON.parse(await readFile(await download.path(), "utf8"));
+  expect(issues).toHaveLength(2);
+  expect(issues[0]).toEqual({
+    id: "issue-201",
+    number: 201,
+    title: "Pagination controls jump to page 1 after a filter change",
+    status: "closed",
+    priority: "high",
+    label: "bug",
+    assignee: { id: "nora-vance", name: "Nora Vance", initials: "NV" },
+    createdAt: "2026-08-29",
+    updatedAt: "2026-08-31",
+  });
+  expect(issues[1].id).toBe("issue-200");
+  expect(requests).toEqual([]);
 });

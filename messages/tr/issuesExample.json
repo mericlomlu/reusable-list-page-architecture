@@ -70,6 +70,8 @@
   "board": {
     "changeStatus": "Durumu değiştir",
     "closeIssues": "Sorunları kapat",
+    "downloadJson": "JSON indir",
+    "demoNote": "Durum değişiklikleri demo amaçlıdır: yalnızca burada görünür, kaydedilmez.",
     "dismiss": "Kapat",
     "selectedLiveRegion": "{total} sorundan {selected} tanesi seçildi",
     "bulkSuccess": "{count} sorunun durumu güncellendi (yalnızca demo — değişiklikler kaydedilmedi).",

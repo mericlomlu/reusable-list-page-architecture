@@ -109,3 +109,14 @@ export const WarningIcon = createStrokeIcon(
     <path d="M8 6.25v3M8 11.25v.01" />
   </>,
 );
+
+export const InfoIcon = createStrokeIcon(
+  <>
+    <circle cx={8} cy={8} r={6} />
+    <path d="M8 7.5v3.5M8 5v.01" />
+  </>,
+);
+
+export const DownloadIcon = createStrokeIcon(
+  <path d="M8 2.5v7.5M8 10l-3-3M8 10l3-3M3 13.5h10" />,
+);
