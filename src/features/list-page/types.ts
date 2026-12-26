@@ -74,3 +74,10 @@ export interface ListRowLayout {
   readonly compactAreas: readonly string[];
   readonly compactColumns: string;
 }
+
+export interface PaginatedResult<TItem> {
+  readonly records: readonly TItem[];
+  readonly total: number;
+  /** The page actually served, clamped to the last valid page. */
+  readonly page: number;
+}
