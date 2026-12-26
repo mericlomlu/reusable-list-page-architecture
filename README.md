@@ -21,20 +21,22 @@ List-heavy product surfaces often duplicate URL-state and system-state logic, or
 | Example | What it demonstrates | Link |
 | --- | --- | --- |
 | Components | Multi-select framework filter, category and status filters, sorting, pagination, list/grid views | [/examples/components](https://list.mericlomlu.com/examples/components) |
-| Issues | URL-driven status tabs, priority, label, and assignee filters, semantic selectable table (list rows on phones) and grid view, row and page-scoped select-all, indeterminate selection, demo-only bulk status actions, failure recovery that preserves selection | [/examples/issues](https://list.mericlomlu.com/examples/issues) |
+| Issues | URL-driven status tabs, priority, label, and assignee filters, semantic selectable table (list rows on phones) and grid view, JSON download of the selected rows, row and page-scoped select-all, indeterminate selection, demo-only bulk status actions, failure recovery that preserves selection | [/examples/issues](https://list.mericlomlu.com/examples/issues) |
 | Deployments | Environment, branch, status, and date-range filters, a five-state deployment lifecycle (queued, building, ready, failed, canceled) with its own status glyphs, relative-time formatting | [/examples/deployments](https://list.mericlomlu.com/examples/deployments) |
 | Packages | Dependency-type and update-status filters, package version ordering, installed vs. latest version, list/grid rendering | [/examples/packages](https://list.mericlomlu.com/examples/packages) |
 
 ## Architecture at a glance
 
 ```
-URL search params → shared parser → page-owned query service → server-rendered results
+URL search params → shared parser → page-owned query service → Java API → PostgreSQL → server-rendered results
 ```
 
 - The URL is the shareable source of truth for search, filters (including tabs), sort, view, and pagination.
 - Server Components parse the URL and query the matching feature's data.
 - Focused Client Components update URL state (toolbar controls) or manage temporary interaction state (selection).
-- Each example page and its matching Route Handler are separate entry points into the same page-owned query service, which reads a feature-owned in-memory dataset and applies filtering, sorting, and pagination — the page never fetches its own Route Handler.
+- Each example page and its matching Route Handler are separate entry points into the same page-owned query service, which calls the read-only backend — the page never fetches its own Route Handler.
+- The backend (Java, Spring Boot, PostgreSQL) filters, sorts, and paginates. Only the Next.js server calls it; the browser never does.
+- There is no fallback data: if the backend is unreachable, the page shows its error state.
 
 See [`/reference/architecture`](https://list.mericlomlu.com/reference/architecture) for the full request-to-render walkthrough.
 
@@ -42,9 +44,9 @@ See [`/reference/architecture`](https://list.mericlomlu.com/reference/architectu
 
 | Shared core — `src/features/list-page/` | Feature-owned — `src/features/*-example/` |
 | --- | --- |
-| Query parsing, validation, and serialization (`query-state.ts`) | Types and mock records |
+| Query parsing, validation, and serialization (`query-state.ts`) | Record types, derived from the API contract |
 | Search, filter, sort, and view controls, plus the mobile filter sheet | `ListQueryConfig`, including allowed filter values |
-| Results layouts (list rows, `GridCard`), date formatting, and `paginate()` | Query service (filtering and sorting) |
+| Results layouts (list rows, `GridCard`), date formatting | Query service |
 | Pagination, active-filter links, and tabs (`buildFilterLinks`, `buildTabLinks`) | Toolbar composition and filter labels |
 | Selection primitives (`use-selection`) | Rows, cards, and domain presentation |
 | Loading, empty, and error states | Bulk behavior, where applicable |
@@ -71,7 +73,7 @@ The app is available in English and Turkish through [next-intl](https://next-int
 - Messages are split per feature under `messages/<locale>/` and loaded in `src/i18n/request.ts`.
 - Filter and sort *values* in the URL are locale-independent; only their display labels are translated, so a shared link works in either language.
 
-## Mock API
+## JSON API
 
 Each example also has a JSON Route Handler that calls the same query service as its page and accepts the same query parameters, including `demoState`:
 
@@ -81,12 +83,16 @@ curl "http://localhost:3000/api/components?search=button&sort=name"
 
 Endpoints: `/api/components`, `/api/issues`, `/api/deployments`, and `/api/packages`. Issues also has `POST /api/issues/bulk`, which accepts `{ "ids": [...], "status": "..." }` and returns a mock response without saving anything.
 
+### Backend contract
+
+`src/lib/backend/openapi.json` is a copy of the backend's OpenAPI contract, and `schema.d.ts` is generated from it. After the contract changes, copy the new file and run `yarn api:types`.
+
 ## Adding a list page
 
 A new example is a new feature folder plus a route; the shared core doesn't change.
 
-1. **Model the data.** In `src/features/<name>-example/`, add types, mock records, and a `config.ts` that exports a `ListQueryConfig`: sort values, filter keys, the allowed values for each filter key, and the page size, plus a `ListRowLayout` that names each list-row cell's grid area for wide and compact containers (or reuse the shared `RECORD_ROW_LAYOUT`).
-2. **Query it.** Write a query service that filters and sorts the dataset from a `ParsedListQuery`, then returns `paginate(sorted, query.page, pageSize)`.
+1. **Model the data.** In `src/features/<name>-example/`, add types from the API contract and a `config.ts` that exports a `ListQueryConfig`: sort values, filter keys, the allowed values for each filter key, and the page size, plus a `ListRowLayout` that names each list-row cell's grid area for wide and compact containers (or reuse the shared `RECORD_ROW_LAYOUT`).
+2. **Query it.** Add the list to the backend, refresh the contract, then write a query service that passes the `ParsedListQuery` to `queryBackendList`.
 3. **Compose the toolbar.** Build a Client Component from `SearchField`, `SingleSelectFilter` / `MultiSelectFilter` (wrapped in `FilterGroup`), `SortMenu`, and `ViewSwitcher`, wired through `useListQueryState(config)`.
 4. **Render results.** Use `buildFilterLinks` with `ActiveFilters`, `ResultsView` with your own row and card renderers, and `ListEmptyState` for empty results. Add `buildTabLinks` with `ListTabs` if a single-value filter reads better as tabs.
 5. **Add the route.** In `src/app/[locale]/examples/<name>/`, `page.tsx` parses the URL, calls the query service, redirects when the served page differs from the requested one, and renders `ListPageShell` with `PaginationControls`. `loading.tsx` uses `ListSkeleton`, and `error.tsx` uses `ListErrorState` with `useDemoErrorRecovery`. Optionally add `src/app/api/<name>/route.ts`, calling the same query service.
@@ -101,7 +107,7 @@ The [Components example](src/features/components-example/) is the smallest compl
 
 ## System states and demo parameters
 
-Every example supports intentional loading, empty, and error states through the same page-owned query service used by its Server Component page and matching mock Route Handler. An explicit `demoState` query parameter selects the state:
+Every example supports intentional loading, empty, and error states through the same page-owned query service used by its Server Component page and matching Route Handler. An explicit `demoState` query parameter selects the state:
 
 - `?demoState=loading`
 - `?demoState=empty`
@@ -109,7 +115,7 @@ Every example supports intentional loading, empty, and error states through the 
 
 Try it: [Components — loading](https://list.mericlomlu.com/examples/components?demoState=loading) · [Issues — error](https://list.mericlomlu.com/examples/issues?demoState=error)
 
-Issues also exposes an independent `bulkDemoState=error` parameter to simulate a failed bulk status update ([Issues — bulk failure](https://list.mericlomlu.com/examples/issues?bulkDemoState=error)) without affecting the list's own demo state. Nothing here is persisted — bulk status changes return a mock response, and the underlying dataset is unchanged on the next fetch.
+Issues also exposes an independent `bulkDemoState=error` parameter to simulate a failed bulk status update ([Issues — bulk failure](https://list.mericlomlu.com/examples/issues?bulkDemoState=error)) without affecting the list's own demo state. Nothing here is persisted — bulk status changes return a mock response, and the stored data is unchanged on the next fetch.
 
 ## Accessibility and responsive behavior
 
@@ -159,6 +165,7 @@ src/
     templates-reference/        Templates reference page
     reference-ui/               Shared building blocks for the reference pages
   i18n/                         Locale routing, navigation helpers, and message loading
+  lib/backend/                  Backend client, API contract, and generated types
   lib/                          Site config, metadata helpers, fonts, utilities
   proxy.ts                      next-intl locale detection and redirects
 ```
@@ -169,10 +176,11 @@ Requires Node.js 22.18 or later (the test runner relies on Node's built-in TypeS
 
 ```bash
 yarn install
+cp .env.example .env.local
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000), which redirects to a locale (`/en` by default). No database, authentication, or external service is required — each page queries its feature-owned mock dataset through the same query service described above.
+Open [http://localhost:3000](http://localhost:3000), which redirects to a locale (`/en` by default). The example pages need the backend running at `BACKEND_API_URL` (`http://localhost:8080` by default); without it they show their error state.
 
 Quality checks:
 
@@ -183,7 +191,9 @@ npx tsc --noEmit
 yarn build
 ```
 
-`yarn test` runs the shared core's unit tests (`src/features/list-page/*.test.ts`: URL parsing, pagination, filter and tab links) with Node's built-in test runner, which executes TypeScript directly (Node 22.18+), so no test framework is installed.
+`yarn test` runs the shared core's unit tests (`src/features/list-page/*.test.ts`: URL parsing, filter and tab links) with Node's built-in test runner, which executes TypeScript directly (Node 22.18+), so it needs no test framework.
+
+`yarn test:e2e` runs the Playwright tests in `e2e/` against a production build. Run `yarn build` first and keep the backend running.
 
 ## Deployment and metadata
 
@@ -193,9 +203,10 @@ The app is deployed on [Vercel](https://vercel.com) at [list.mericlomlu.com](htt
 
 These are explicit scope decisions, not gaps to apologize for:
 
-- All data is fictional and stored in feature-owned in-memory datasets. Server Component pages and mock Route Handlers reuse the same domain query functions; there is no database or persistence layer.
+- All data is fictional and read-only. The backend's database account can only read.
+- The backend sleeps when idle to stay free, so the first visit after a quiet period waits for it to wake up behind the loading state.
 - There is no authentication.
-- Automated tests cover the shared core's pure logic (URL parsing, pagination, and filter and tab links). Components, pages, and Storybook are intentionally outside this project's scope and are verified manually (Biome, TypeScript, production build, and browser inspection).
+- Unit tests cover the shared core's pure logic, and Playwright covers list behavior in a real browser. Individual components have no tests of their own.
 - Issues' select-all is scoped to the current page, not the full result set across pages.
 - Status tabs show no per-status counts, and the phone list rows drop the table's select-all header checkbox (the bulk bar's page-scoped select-all covers it).
 - Bulk status changes are applied to local state only after the mock request succeeds (never optimistically, before confirmation), and reset once the page fetches fresh data — nothing is saved server-side.

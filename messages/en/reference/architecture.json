@@ -20,7 +20,7 @@
       },
       "queryService": {
         "title": "Query service",
-        "description": "Page-owned. The same function serves the page and the API."
+        "description": "Page-owned. Asks the Java API for one page of rows from PostgreSQL. Serves both the page and the API route."
       },
       "results": {
         "title": "Server-rendered results",
