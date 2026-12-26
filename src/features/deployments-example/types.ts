@@ -1,11 +1,11 @@
-export type DeploymentStatus =
-  | "queued"
-  | "building"
-  | "ready"
-  | "failed"
-  | "canceled";
+import type { BackendSchemas } from "@/lib/backend/client";
 
-export type DeploymentEnvironment = "production" | "preview" | "staging";
+/** `deployedAt` is an ISO datetime: deployments need minute/hour precision. */
+export type DeploymentRecord = Readonly<BackendSchemas["DeploymentRecord"]>;
+
+export type DeploymentStatus = DeploymentRecord["status"];
+
+export type DeploymentEnvironment = DeploymentRecord["environment"];
 
 export type DeploymentDateRange = "24h" | "7d" | "30d";
 
@@ -16,13 +16,3 @@ export type DeploymentFilterKey =
   | "environment"
   | "branch"
   | "dateRange";
-
-export interface DeploymentRecord {
-  readonly id: string;
-  readonly branch: string;
-  readonly commitMessage: string;
-  readonly environment: DeploymentEnvironment;
-  readonly status: DeploymentStatus;
-  /** ISO datetime (not just a date) — deployments need minute/hour precision. */
-  readonly deployedAt: string;
-}

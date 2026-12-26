@@ -30,7 +30,7 @@ export const UNASSIGNED_FILTER_VALUE = "unassigned";
  * message namespace, while these value lists stay stable for query-string
  * matching and `ListQueryConfig`. `LABEL_VALUES` are left untranslated by
  * design — they mirror the same tag words rendered directly on issue
- * records (mock data), so translating only the filter side would desync
+ * records, so translating only the filter side would desync
  * from the record chips.
  */
 export const STATUS_VALUES: readonly IssueStatus[] = [

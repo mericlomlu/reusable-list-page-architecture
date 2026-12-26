@@ -1,24 +1,13 @@
-export type ComponentCategory =
-  | "forms"
-  | "navigation"
-  | "feedback"
-  | "data-display"
-  | "overlays";
+import type { BackendSchemas } from "@/lib/backend/client";
 
-export type ComponentFramework = "react" | "vue" | "svelte" | "angular";
+export type ComponentRecord = Readonly<BackendSchemas["ComponentRecord"]>;
 
-export type ComponentStatus = "stable" | "beta" | "deprecated";
+export type ComponentCategory = ComponentRecord["category"];
+
+export type ComponentFramework = ComponentRecord["framework"];
+
+export type ComponentStatus = ComponentRecord["status"];
 
 export type ComponentSortKey = "updated" | "name" | "status";
 
 export type ComponentFilterKey = "category" | "framework" | "status";
-
-export interface ComponentRecord {
-  readonly id: string;
-  readonly name: string;
-  readonly description: string;
-  readonly category: ComponentCategory;
-  readonly framework: ComponentFramework;
-  readonly status: ComponentStatus;
-  readonly updatedAt: string;
-}
