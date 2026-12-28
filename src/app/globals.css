@@ -38,6 +38,8 @@
   --query-changed: #2b468f;
   /* Dims the page behind a sheet, so it stays dark in both themes. */
   --scrim: rgba(14, 22, 34, 0.45);
+  /* The page color, translucent: covers a page that is still loading. */
+  --veil: rgba(246, 247, 249, 0.58);
   --elevation-popover:
     0 1px 0 rgba(14, 22, 34, 0.04), 0 8px 24px -8px rgba(14, 22, 34, 0.18);
   --elevation-sheet: 0 -8px 32px -12px rgba(14, 22, 34, 0.24);
@@ -80,6 +82,7 @@
   --query-muted: #8b96a7;
   --query-changed: #2b468f;
   --scrim: rgba(0, 0, 0, 0.6);
+  --veil: rgba(11, 15, 21, 0.56);
   --elevation-popover:
     0 0 0 1px rgba(0, 0, 0, 0.4), 0 12px 28px -8px rgba(0, 0, 0, 0.6);
   --elevation-sheet: 0 -8px 32px -12px rgba(0, 0, 0, 0.7);
@@ -118,6 +121,7 @@
   --color-query-muted: var(--query-muted);
   --color-query-changed: var(--query-changed);
   --color-scrim: var(--scrim);
+  --color-veil: var(--veil);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -180,6 +184,23 @@
   --animate-query-token: query-token-flash 1600ms cubic-bezier(0.2, 0, 0, 1);
   --animate-skeleton-shimmer: skeleton-shimmer 1400ms cubic-bezier(0.2, 0, 0, 1)
     infinite;
+  --animate-loading-veil: loading-veil-in 180ms cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-loading-row: loading-row 1800ms cubic-bezier(0.2, 0, 0, 1) infinite;
+  @keyframes loading-veil-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes loading-row {
+    0%,
+    100% {
+      transform: scaleX(0);
+    }
+    35%,
+    80% {
+      transform: scaleX(1);
+    }
+  }
   @keyframes skeleton-shimmer {
     0% {
       transform: translateX(-100%);
@@ -196,6 +217,24 @@
     100% {
       background-color: transparent;
     }
+  }
+}
+
+/* LoadingOverlay's ground. The veil thickens behind the mark, which keeps the
+   text readable over any page, and fades out without a visible edge. */
+@utility loading-veil {
+  background:
+    radial-gradient(
+      circle 340px at center,
+      color-mix(in srgb, var(--background) 86%, transparent) 0,
+      color-mix(in srgb, var(--background) 80%, transparent) 45%,
+      transparent 100%
+    ),
+    var(--veil);
+  backdrop-filter: blur(3px);
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--background);
+    backdrop-filter: none;
   }
 }
 
