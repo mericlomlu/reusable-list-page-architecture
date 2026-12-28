@@ -52,10 +52,7 @@ const SKELETON_COLUMN_KEYS = [
   "col-h",
 ] as const;
 
-type ListSkeletonProps = {
-  rows?: number;
-  label: string;
-} & (
+export type ListSkeletonShape =
   | {
       /** Responsive list rows: placeholders follow the same wide/compact areas. */
       layout: ListRowLayout;
@@ -64,8 +61,13 @@ type ListSkeletonProps = {
       /** Fixed-width table rows that scroll horizontally on narrow screens. */
       gridTemplateColumns: string;
       columnCount: number;
-    }
-);
+    };
+
+type ListSkeletonProps = {
+  rows?: number;
+  /** Readable but not announced: LoadingOverlay does that. */
+  label: string;
+} & ListSkeletonShape;
 
 export function ListSkeleton(props: ListSkeletonProps) {
   const { rows = 6, label } = props;
@@ -78,7 +80,7 @@ export function ListSkeleton(props: ListSkeletonProps) {
     ];
     return (
       <div aria-busy="true" className={LIST_CONTAINER_CLASS_NAME}>
-        <output className="sr-only">{label}</output>
+        <span className="sr-only">{label}</span>
         <div className="flex flex-col">
           {SKELETON_ROW_KEYS.slice(0, rows).map((key) => (
             <div
@@ -108,7 +110,7 @@ export function ListSkeleton(props: ListSkeletonProps) {
       aria-busy="true"
       className="relative overflow-x-auto rounded-lg border border-border"
     >
-      <output className="sr-only">{label}</output>
+      <span className="sr-only">{label}</span>
       <div className="flex min-w-[640px] flex-col">
         {SKELETON_ROW_KEYS.slice(0, rows).map((key) => (
           <div

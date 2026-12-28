@@ -1,6 +1,5 @@
 import { useTranslations } from "next-intl";
-import { ListPageShell } from "@/features/list-page/list-page-shell";
-import { ListSkeleton } from "@/features/list-page/list-states";
+import { ListPageLoading } from "@/features/list-page/list-page-loading";
 import { PACKAGE_LIST_ROW_LAYOUT } from "@/features/packages-example/config";
 
 export default function PackagesLoading() {
@@ -8,21 +7,12 @@ export default function PackagesLoading() {
   const t = useTranslations("packagesExample");
 
   return (
-    <ListPageShell
+    <ListPageLoading
       eyebrow={tMeta("eyebrow")}
       title={tMeta("title")}
       description={tMeta("description")}
-      toolbar={
-        <div
-          aria-hidden="true"
-          className="h-9 w-full rounded-md bg-muted motion-safe:animate-pulse"
-        />
-      }
-    >
-      <ListSkeleton
-        layout={PACKAGE_LIST_ROW_LAYOUT}
-        label={t("loadingLabel")}
-      />
-    </ListPageShell>
+      label={t("loadingLabel")}
+      skeleton={{ layout: PACKAGE_LIST_ROW_LAYOUT }}
+    />
   );
 }
