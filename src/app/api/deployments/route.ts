@@ -14,6 +14,7 @@ export async function GET(request: NextRequest) {
     const result = await queryDeployments(query, demoState);
     return NextResponse.json(result);
   } catch (error) {
+    console.error(error);
     return NextResponse.json(
       {
         error:
