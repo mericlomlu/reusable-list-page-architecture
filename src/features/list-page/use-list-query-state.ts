@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useMemo } from "react";
+import { startTransition, useCallback, useMemo, useOptimistic } from "react";
 import {
   buildListQueryString,
   parseListQuery,
@@ -32,7 +32,8 @@ export interface UseListQueryStateResult<
  * Reads the current URL, and pushes updated query strings for the
  * interactive toolbar controls (search, filters, sort, view). Pagination
  * and filter-removal links are rendered server-side as plain hrefs, so
- * they intentionally live outside this hook.
+ * they intentionally live outside this hook. Call it once per page: changes
+ * that are still loading are known only to the instance that made them.
  */
 export function useListQueryState<
   TSortKey extends string,
@@ -44,10 +45,16 @@ export function useListQueryState<
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const query = useMemo(
+  const urlQuery = useMemo(
     () => parseListQuery<TSortKey, TFilterKey>(searchParams, config),
     [searchParams, config],
   );
+  // The URL changes only once the new list has loaded. Until then the next
+  // change builds on the requested query, not on the old URL. React returns to
+  // the URL's query by itself once the navigation settles, including when back
+  // or a link replaces it.
+  const [query, setRequestedQuery] = useOptimistic(urlQuery);
+  const [isPushing, setIsPushing] = useOptimistic(false);
 
   const navigate = useCallback(
     (
@@ -55,13 +62,18 @@ export function useListQueryState<
       mode: "push" | "replace" = "push",
     ) => {
       const href = `${pathname}${buildListQueryString(next, config)}`;
-      if (mode === "replace") {
-        router.replace(href, { scroll: false });
-      } else {
-        router.push(href, { scroll: false });
-      }
+      startTransition(() => {
+        setRequestedQuery(next);
+        // Replacing a push that is still loading would lose its history entry.
+        if (mode === "replace" && !isPushing) {
+          router.replace(href, { scroll: false });
+        } else {
+          setIsPushing(true);
+          router.push(href, { scroll: false });
+        }
+      });
     },
-    [pathname, router, config],
+    [pathname, router, config, isPushing, setRequestedQuery, setIsPushing],
   );
 
   const setSearch = useCallback(
