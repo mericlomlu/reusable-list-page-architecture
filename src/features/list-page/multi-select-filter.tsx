@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useId } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -28,6 +29,7 @@ export function MultiSelectFilter({
   onToggle,
 }: MultiSelectFilterProps) {
   const t = useTranslations("listPage.multiSelectFilter");
+  const id = useId();
   const selectedCount = selectedValues.length;
   const singleValueLabel =
     selectedCount === 1
@@ -65,7 +67,7 @@ export function MultiSelectFilter({
         </p>
         <div className="flex flex-col">
           {options.map((option) => {
-            const checkboxId = `${label}-${option.value}`;
+            const checkboxId = `${id}-${option.value}`;
             return (
               <label
                 key={option.value}
