@@ -1,16 +1,11 @@
 import { useTranslations } from "next-intl";
 import {
   StatusGlyph,
-  type StatusGlyphProps,
+  type StatusGlyphDisplayProps,
   type StatusShape,
   type StatusTone,
 } from "@/components/status/status-glyph";
 import type { PackageUpdateStatus } from "@/features/packages-example/types";
-
-type GlyphDisplayProps = Pick<
-  StatusGlyphProps,
-  "compact" | "labelClassName" | "className"
->;
 
 const STATUS_GLYPH: Record<PackageUpdateStatus, [StatusShape, StatusTone]> = {
   "up-to-date": ["done", "success"],
@@ -21,7 +16,7 @@ const STATUS_GLYPH: Record<PackageUpdateStatus, [StatusShape, StatusTone]> = {
 export function PackageStatusDot({
   status,
   ...props
-}: { status: PackageUpdateStatus } & GlyphDisplayProps) {
+}: { status: PackageUpdateStatus } & StatusGlyphDisplayProps) {
   const t = useTranslations("packagesExample.filters.updateStatus");
   const [shape, tone] = STATUS_GLYPH[status];
 

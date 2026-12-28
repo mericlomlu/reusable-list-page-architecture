@@ -1,16 +1,11 @@
 import { useTranslations } from "next-intl";
 import {
   StatusGlyph,
-  type StatusGlyphProps,
+  type StatusGlyphDisplayProps,
   type StatusShape,
   type StatusTone,
 } from "@/components/status/status-glyph";
 import type { IssueStatus } from "@/features/issues-example/types";
-
-type GlyphDisplayProps = Pick<
-  StatusGlyphProps,
-  "compact" | "labelClassName" | "className"
->;
 
 const STATUS_GLYPH: Record<IssueStatus, [StatusShape, StatusTone]> = {
   open: ["open", "primary"],
@@ -21,7 +16,7 @@ const STATUS_GLYPH: Record<IssueStatus, [StatusShape, StatusTone]> = {
 export function StatusBadge({
   status,
   ...props
-}: { status: IssueStatus } & GlyphDisplayProps) {
+}: { status: IssueStatus } & StatusGlyphDisplayProps) {
   const t = useTranslations("issuesExample.filters.status");
   const [shape, tone] = STATUS_GLYPH[status];
 

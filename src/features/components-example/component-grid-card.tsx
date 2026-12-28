@@ -2,11 +2,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { Tag } from "@/components/ui/tag";
 import { StatusDot } from "@/features/components-example/status-dot";
 import type { ComponentRecord } from "@/features/components-example/types";
-import {
-  formatFullDate,
-  formatShortDate,
-} from "@/features/list-page/format-date";
+import { formatShortDate } from "@/features/list-page/format-date";
 import { GridCard } from "@/features/list-page/grid-card";
+import { RecordTime } from "@/features/list-page/record-time";
 
 export function ComponentGridCard({ record }: { record: ComponentRecord }) {
   const locale = useLocale();
@@ -30,14 +28,9 @@ export function ComponentGridCard({ record }: { record: ComponentRecord }) {
               {record.category}
             </Tag>
           </span>
-          <time
-            dateTime={record.updatedAt}
-            title={formatFullDate(record.updatedAt, locale)}
-            className="font-mono text-meta whitespace-nowrap text-muted-foreground tabular-nums"
-          >
-            <span className="sr-only">{t("updatedSrOnly")} </span>
+          <RecordTime dateTime={record.updatedAt} label={t("updatedSrOnly")}>
             {formatShortDate(record.updatedAt, locale)}
-          </time>
+          </RecordTime>
         </>
       }
     />

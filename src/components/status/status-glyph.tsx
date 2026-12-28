@@ -100,6 +100,12 @@ export interface StatusGlyphProps {
   labelClassName?: string;
 }
 
+/** How a status is shown; its meaning comes from the domain component. */
+export type StatusGlyphDisplayProps = Pick<
+  StatusGlyphProps,
+  "compact" | "labelClassName" | "className"
+>;
+
 /**
  * A status as glyph + word. Only the glyph is tinted; the label stays
  * `foreground`. Status is never conveyed by color alone.
