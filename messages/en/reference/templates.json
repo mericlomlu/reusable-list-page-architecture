@@ -25,7 +25,7 @@
     },
     "systemStates": {
       "title": "System States",
-      "description": "Every example implements a loading.tsx and error.tsx route segment with ListSkeleton, ListErrorState, and useDemoErrorRecovery, plus an empty and filtered-empty branch inside its own results component using ListEmptyState. Route Handlers accept an explicit demoState query parameter so every state can be previewed without special tooling.",
+      "description": "Every example implements a loading.tsx and error.tsx route segment with ListPageLoading and ListPageError, plus an empty and filtered-empty branch inside its own results component using ListEmptyState. Route Handlers accept an explicit demoState query parameter so every state can be previewed without special tooling.",
       "exampleLabel": "Try appending ?demoState=error to Deployments",
       "previewLabel": "Preview: three loading skeleton bars of varying width."
     }

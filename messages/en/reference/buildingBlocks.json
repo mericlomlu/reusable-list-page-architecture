@@ -120,21 +120,29 @@
       "description": "The shared presentation for every state a list can be in, plus the recovery hook and query parameter every example uses to simulate them on demand.",
       "previewLabel": "Preview: a loading skeleton bar, a no-results indicator, and a retry indicator stacked together.",
       "blocks": {
+        "ListPageLoading": {
+          "summary": "The whole body of a loading.tsx: the page's own title and tabs, a toolbar placeholder, ListSkeleton shaped like the page's rows, and the overlay that covers the app if loading takes longer than 200ms.",
+          "consumers": "every example's loading.tsx"
+        },
+        "ListPageError": {
+          "summary": "The whole body of an error.tsx: the page's own title and tabs around ListErrorState, with a retry button wired to useDemoErrorRecovery.",
+          "consumers": "every example's error.tsx"
+        },
         "ListSkeleton": {
           "summary": "Fixed-height placeholder rows shaped by the page's ListRowLayout (or fixed grid columns for a table), so the loading state matches the real rows at every width and nothing shifts when data arrives.",
-          "consumers": "every example's loading.tsx"
+          "consumers": "ListPageLoading"
         },
         "ListEmptyState": {
           "summary": "Icon, one-sentence title and description, and an optional action; a results component supplies its own copy to distinguish \"no data at all\" from \"no results for these filters.\"",
           "consumers": "every example's results component"
         },
         "ListErrorState": {
-          "summary": "Same shape as the empty state, styled for failure, with a required action — always the retry button driven by useDemoErrorRecovery. It carries no \"use client\" directive itself; every current consumer happens to be a Client Component only because Next.js requires error.tsx itself to opt into the client runtime.",
-          "consumers": "every example's error.tsx (a Client Component)"
+          "summary": "Same shape as the empty state, styled for failure, with a required action — always the retry button driven by useDemoErrorRecovery. It carries no \"use client\" directive itself.",
+          "consumers": "ListPageError"
         },
         "useDemoErrorRecovery": {
           "summary": "Shared by every error.tsx. Clears the ?demoState=error query param to recover from a simulated failure and re-renders once the URL confirms it's gone, or calls the page's own retry() for a genuine thrown error.",
-          "consumers": "every example's error.tsx"
+          "consumers": "ListPageError"
         },
         "DemoState helpers": {
           "summary": "DemoState and parseDemoState read an explicit ?demoState= query parameter (default, loading, empty, or error) that every Route Handler and example page accepts, so any state can be previewed without special tooling; simulateLatency adds the artificial delay behind the loading state.",

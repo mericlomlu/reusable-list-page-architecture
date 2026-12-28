@@ -74,6 +74,8 @@ export const SELECTION_CATEGORY: BuildingBlockCategory = {
 export const SYSTEM_STATES_CATEGORY: BuildingBlockCategory = {
   id: "system-states",
   blocks: [
+    { name: "ListPageLoading", boundary: "Server Component" },
+    { name: "ListPageError", boundary: "Client Component" },
     { name: "ListSkeleton", boundary: "Server Component" },
     { name: "ListEmptyState", boundary: "Server Component" },
     { name: "ListErrorState", boundary: "Shared Component" },
