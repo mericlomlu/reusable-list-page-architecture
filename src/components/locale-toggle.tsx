@@ -22,13 +22,9 @@ export function LocaleToggle({ className }: { className?: string }) {
         const [next] = value;
         if (next && next !== locale) {
           const query = searchParams.toString();
-          router.replace(
-            {
-              pathname,
-              query: query ? Object.fromEntries(searchParams) : undefined,
-            },
-            { locale: next },
-          );
+          router.replace(query ? `${pathname}?${query}` : pathname, {
+            locale: next,
+          });
         }
       }}
       spacing={0}
