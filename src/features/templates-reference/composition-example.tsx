@@ -2,8 +2,11 @@ import { useTranslations } from "next-intl";
 import { CodeFigure } from "@/features/reference-ui/code-figure";
 
 const PAGE_EXAMPLE = `export default async function WidgetsPage(
-  props: PageProps<"/examples/widgets">,
+  props: PageProps<"/[locale]/examples/widgets">,
 ) {
+  const { locale } = await props.params;
+  setRequestLocale(locale);
+
   const searchParams = toSearchParams(await props.searchParams);
   const demoState = parseDemoState(searchParams);
   const query = parseListQuery<WidgetSortKey, WidgetFilterKey>(
@@ -13,14 +16,14 @@ const PAGE_EXAMPLE = `export default async function WidgetsPage(
   const { records, total, page } = await queryWidgets(query, demoState);
 
   const buildHref = (target: number) =>
-    "/examples/widgets" +
-    buildListQueryString(
+    buildListHref(
+      "/examples/widgets",
       { ...query, page: target },
       WIDGET_LIST_QUERY_CONFIG,
     );
 
   if (page !== query.page) {
-    redirect(buildHref(page));
+    redirect({ href: buildHref(page), locale });
   }
 
   return (
@@ -58,23 +61,32 @@ export function WidgetsToolbar() {
     );
 
   return (
-    <div className="flex flex-wrap items-center gap-2.5">
-      <SearchField
-        label="Search widgets"
-        placeholder="Search widgets…"
-        value={query.search}
-        onChange={setSearch}
-      />
+    <FilterGroup
+      activeCount={Object.values(query.filters).flat().length}
+      search={
+        <SearchField
+          label="Search widgets"
+          placeholder="Search widgets…"
+          value={query.search}
+          onChange={setSearch}
+        />
+      }
+      sort={
+        <SortMenu
+          options={SORT_OPTIONS}
+          value={query.sort}
+          onChange={setSort}
+        />
+      }
+      view={<ViewSwitcher value={query.view} onChange={setView} />}
+    >
       <SingleSelectFilter
         label="Status"
         options={STATUS_OPTIONS}
         value={query.filters.status[0]}
         onChange={(value) => setSingleFilter("status", value)}
       />
-      <div className="flex-1" />
-      <SortMenu options={SORT_OPTIONS} value={query.sort} onChange={setSort} />
-      <ViewSwitcher value={query.view} onChange={setView} />
-    </div>
+    </FilterGroup>
   );
 }`;
 

@@ -150,6 +150,6 @@
   "queryBoundaryExample": {
     "heading": "One config, three call sites",
     "description": "A fictional Snapshots example passes the exact same <code>ListQueryConfig</code> to parseListQuery from a Server Component, a Route Handler, and (through useListQueryState) a Client Component — so the three never disagree about what the URL means.",
-    "caption": "src/features/snapshots-example/query-config.ts consumed from three boundaries"
+    "caption": "src/features/snapshots-example/config.ts consumed from three boundaries"
   }
 }

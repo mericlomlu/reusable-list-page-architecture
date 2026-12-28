@@ -184,6 +184,6 @@
   "queryBoundaryExample": {
     "heading": "Tek config, üç kullanım noktası",
     "description": "Kurgusal Snapshots örneğinde aynı <code>ListQueryConfig</code>; Server Component, Route Handler ve useListQueryState üzerinden Client Component tarafından parseListQuery'ye aktarılır. Böylece URL'nin nasıl yorumlanacağı konusunda üç farklı uygulama oluşmaz.",
-    "caption": "src/features/snapshots-example/query-config.ts üç farklı sınırda ortak kullanılıyor"
+    "caption": "src/features/snapshots-example/config.ts üç farklı sınırda ortak kullanılıyor"
   }
 }
