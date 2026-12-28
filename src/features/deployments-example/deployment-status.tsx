@@ -1,16 +1,11 @@
 import { useTranslations } from "next-intl";
 import {
   StatusGlyph,
-  type StatusGlyphProps,
+  type StatusGlyphDisplayProps,
   type StatusShape,
   type StatusTone,
 } from "@/components/status/status-glyph";
 import type { DeploymentStatus } from "@/features/deployments-example/types";
-
-type GlyphDisplayProps = Pick<
-  StatusGlyphProps,
-  "compact" | "labelClassName" | "className"
->;
 
 // "building" stays a static clock hand: tables never animate status.
 const STATUS_GLYPH: Record<DeploymentStatus, [StatusShape, StatusTone]> = {
@@ -24,7 +19,7 @@ const STATUS_GLYPH: Record<DeploymentStatus, [StatusShape, StatusTone]> = {
 export function DeploymentStatusBadge({
   status,
   ...props
-}: { status: DeploymentStatus } & GlyphDisplayProps) {
+}: { status: DeploymentStatus } & StatusGlyphDisplayProps) {
   const t = useTranslations("deploymentsExample.filters.status");
   const [shape, tone] = STATUS_GLYPH[status];
 

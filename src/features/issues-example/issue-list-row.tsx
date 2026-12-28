@@ -6,8 +6,8 @@ import { AssigneeAvatar } from "@/features/issues-example/assignee-avatar";
 import { PriorityLabel } from "@/features/issues-example/priority-label";
 import { StatusBadge } from "@/features/issues-example/status-badge";
 import type { IssueRecord } from "@/features/issues-example/types";
-import { formatFullDate } from "@/features/list-page/format-date";
 import { formatRelativeTime } from "@/features/list-page/format-relative-time";
+import { RecordTime } from "@/features/list-page/record-time";
 import {
   LIST_ROW_CLASS_NAME,
   listRowStyle,
@@ -69,14 +69,9 @@ export function IssueListRow({
         <StatusBadge status={record.status} />
         <PriorityLabel priority={record.priority} />
         <AssigneeAvatar assignee={record.assignee} size="sm" />
-        <time
-          dateTime={record.updatedAt}
-          title={formatFullDate(record.updatedAt, locale)}
-          className="font-mono text-meta tabular-nums"
-        >
-          <span className="sr-only">{t("card.updatedSrOnly")} </span>
+        <RecordTime dateTime={record.updatedAt} label={t("card.updatedSrOnly")}>
           {formatRelativeTime(record.updatedAt, locale, now)}
-        </time>
+        </RecordTime>
       </div>
     </li>
   );

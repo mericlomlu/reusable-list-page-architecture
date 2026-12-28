@@ -22,6 +22,10 @@ export const ASSIGNEES: readonly IssueAssignee[] = [
   { id: "owen-baxter", name: "Owen Baxter", initials: "OB" },
 ];
 
+export const ASSIGNEE_NAME_BY_ID: ReadonlyMap<string, string> = new Map(
+  ASSIGNEES.map((assignee) => [assignee.id, assignee.name]),
+);
+
 export const UNASSIGNED_FILTER_VALUE = "unassigned";
 
 /**

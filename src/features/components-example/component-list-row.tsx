@@ -2,10 +2,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { Tag } from "@/components/ui/tag";
 import { StatusDot } from "@/features/components-example/status-dot";
 import type { ComponentRecord } from "@/features/components-example/types";
-import {
-  formatFullDate,
-  formatShortDate,
-} from "@/features/list-page/format-date";
+import { formatShortDate } from "@/features/list-page/format-date";
+import { RecordTime } from "@/features/list-page/record-time";
 import {
   LIST_ROW_CLASS_NAME,
   listRowStyle,
@@ -47,14 +45,9 @@ export function ComponentListRow({ record }: { record: ComponentRecord }) {
         <span aria-hidden="true" className="hidden @xl:inline-flex">
           <StatusDot status={record.status} />
         </span>
-        <time
-          dateTime={record.updatedAt}
-          title={formatFullDate(record.updatedAt, locale)}
-          className="font-mono text-meta whitespace-nowrap text-muted-foreground tabular-nums"
-        >
-          <span className="sr-only">{t("updatedSrOnly")} </span>
+        <RecordTime dateTime={record.updatedAt} label={t("updatedSrOnly")}>
           {formatShortDate(record.updatedAt, locale)}
-        </time>
+        </RecordTime>
       </div>
     </li>
   );

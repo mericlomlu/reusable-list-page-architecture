@@ -4,8 +4,8 @@ import { Tag } from "@/components/ui/tag";
 import { DeploymentStatusBadge } from "@/features/deployments-example/deployment-status";
 import { formatDeploymentRelativeTime } from "@/features/deployments-example/relative-time";
 import type { DeploymentRecord } from "@/features/deployments-example/types";
-import { formatFullDate } from "@/features/list-page/format-date";
 import { GridCard } from "@/features/list-page/grid-card";
+import { RecordTime } from "@/features/list-page/record-time";
 
 export function DeploymentGridCard({ record }: { record: DeploymentRecord }) {
   const locale = useLocale();
@@ -29,14 +29,12 @@ export function DeploymentGridCard({ record }: { record: DeploymentRecord }) {
             <span className="sr-only">{t("card.environmentSrOnly")} </span>
             {record.environment}
           </Tag>
-          <time
+          <RecordTime
             dateTime={record.deployedAt}
-            title={formatFullDate(record.deployedAt, locale)}
-            className="font-mono text-meta whitespace-nowrap text-muted-foreground tabular-nums"
+            label={t("card.deployedSrOnly")}
           >
-            <span className="sr-only">{t("card.deployedSrOnly")} </span>
             {formatDeploymentRelativeTime(record.deployedAt, locale)}
-          </time>
+          </RecordTime>
         </>
       }
     />
