@@ -61,6 +61,15 @@ for (const { name, total, search } of LISTS) {
       ).toBeVisible();
     });
 
+    test("keeps the language when redirecting to the last page", async ({
+      request,
+    }) => {
+      // The response body, because a browser recovers through the locale cookie.
+      const response = await request.get(`/tr/examples/${name}?page=99`);
+      const target = (await response.text()).match(/url=([^"]+)/)?.[1];
+      expect(target).toBe(`/tr/examples/${name}?page=${Math.ceil(total / 8)}`);
+    });
+
     test("search with no match shows the empty state", async ({ page }) => {
       await page.goto(`/en/examples/${name}`);
       await page.getByRole("searchbox", { name: search }).fill("zzz%_");

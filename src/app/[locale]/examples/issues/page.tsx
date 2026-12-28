@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ISSUE_LIST_QUERY_CONFIG } from "@/features/issues-example/config";
 import { IssuesResults } from "@/features/issues-example/issues-results";
@@ -18,6 +17,7 @@ import {
   parseListQuery,
   toSearchParams,
 } from "@/features/list-page/query-state";
+import { redirect } from "@/i18n/navigation";
 import { buildRouteMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(
@@ -59,7 +59,7 @@ export default async function IssuesPage(
     );
 
   if (page !== query.page) {
-    redirect(buildHref(page));
+    redirect({ href: buildHref(page), locale });
   }
 
   return (
