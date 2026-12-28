@@ -180,14 +180,15 @@ cp .env.example .env.local
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000), which redirects to a locale (`/en` by default). The example pages need the backend running at `BACKEND_API_URL` (`http://localhost:8080` by default); without it they show their error state.
+Open [http://localhost:3000](http://localhost:3000), which redirects to a locale (`/en` by default). The example pages need the backend running at `BACKEND_API_URL` (`http://localhost:8080` by default); without it they show their error state. The backend repository is private; `src/lib/backend/openapi.json` describes the API these pages expect.
 
 Quality checks:
 
 ```bash
 yarn lint
 yarn test
-npx tsc --noEmit
+yarn next typegen
+yarn tsc --noEmit
 yarn build
 ```
 
