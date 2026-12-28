@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { SearchIcon } from "@/components/icons/list-icons";
 import { CloseIcon } from "@/components/icons/nav-icons";
 import { Input } from "@/components/ui/input";
@@ -25,7 +25,7 @@ function isEditableTarget(target: EventTarget | null) {
 }
 
 /**
- * The toolbar's text input. Writes `q` on a debounce; `/` focuses it from
+ * The toolbar's text input. Writes `search` on a debounce; `/` focuses it from
  * anywhere on the page. Shows the `/` hint while empty and a clear button
  * once it has a value.
  */
@@ -43,15 +43,31 @@ export function SearchField({
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
 
+  // Searches sent but not yet back as `value`, oldest first.
+  const sentRef = useRef<string[]>([]);
+
+  // A `value` this field sent must not replace text typed since then. Any
+  // other change came from outside, such as back or a cleared filter.
   useEffect(() => {
-    setDraft(value);
+    const index = sentRef.current.lastIndexOf(value);
+    sentRef.current = index === -1 ? [] : sentRef.current.slice(index + 1);
+    if (index === -1) setDraft(value);
   }, [value]);
 
+  const send = useCallback(
+    (search: string) => {
+      sentRef.current = search === value ? [] : [...sentRef.current, search];
+      onChangeRef.current(search);
+    },
+    [value],
+  );
+
   useEffect(() => {
-    if (draft === value) return;
-    const timeout = setTimeout(() => onChangeRef.current(draft), debounceMs);
+    const search = draft.trim();
+    if (search === value) return;
+    const timeout = setTimeout(() => send(search), debounceMs);
     return () => clearTimeout(timeout);
-  }, [draft, value, debounceMs]);
+  }, [draft, value, debounceMs, send]);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -73,7 +89,7 @@ export function SearchField({
 
   function clear() {
     setDraft("");
-    onChangeRef.current("");
+    send("");
     inputRef.current?.focus();
   }
 

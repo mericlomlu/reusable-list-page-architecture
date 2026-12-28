@@ -15,6 +15,16 @@ function param(page: Page, key: string) {
   return () => new URL(page.url()).searchParams.getAll(key);
 }
 
+/** Delays client-side navigations, as a slow backend would. */
+async function delayNavigations(page: Page, delayMs: number) {
+  await page.route("**/*", async (route) => {
+    if (route.request().headers().rsc) {
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
+    await route.continue();
+  });
+}
+
 for (const { name, total, search } of LISTS) {
   test.describe(name, () => {
     test("paginates and stays back/forward navigable", async ({ page }) => {
@@ -144,4 +154,56 @@ test("switching language keeps every value of a repeated filter", async ({
 test("ignores a NUL character in the search", async ({ page }) => {
   await page.goto("/en/examples/components?search=tab%00le");
   await expect(range(page, "Showing 1–1 of 1 components")).toBeVisible();
+});
+
+test("keeps text typed while a search is loading", async ({ page }) => {
+  await page.goto("/en/examples/components");
+  // Shorter than the debounce, so "tab" comes back before "table" is sent.
+  await delayNavigations(page, 200);
+  const field = page.getByRole("searchbox", { name: "Search components" });
+  const firstSearch = page.waitForRequest(/search=tab/);
+  await field.pressSequentially("tab");
+  await firstSearch;
+  await field.pressSequentially("le");
+  await expect.poll(param(page, "search")).toEqual(["table"]);
+  await expect(field).toHaveValue("table");
+});
+
+test("keeps a space typed before a pause", async ({ page }) => {
+  await page.goto("/en/examples/components");
+  const field = page.getByRole("searchbox", { name: "Search components" });
+  await field.pressSequentially("date ");
+  await expect.poll(param(page, "search")).toEqual(["date"]);
+  await page.waitForTimeout(500);
+  await field.pressSequentially("pick");
+  await expect.poll(param(page, "search")).toEqual(["date pick"]);
+  await expect(field).toHaveValue("date pick");
+});
+
+test("going back restores a cleared search", async ({ page }) => {
+  await page.goto("/en/examples/components");
+  const field = page.getByRole("searchbox", { name: "Search components" });
+  await field.fill("tab");
+  await expect.poll(param(page, "search")).toEqual(["tab"]);
+  await page.getByRole("button", { name: "Grid view" }).click();
+  await expect.poll(param(page, "view")).toEqual(["grid"]);
+  await page.getByRole("button", { name: "Clear search" }).click();
+  await expect.poll(param(page, "search")).toEqual([]);
+
+  await page.goBack();
+  await expect(field).toHaveValue("tab");
+  // Longer than the debounce, so a wrong follow-up search would show.
+  await page.waitForTimeout(600);
+  expect(param(page, "search")()).toEqual(["tab"]);
+  await expect(field).toHaveValue("tab");
+});
+
+test("clearing all filters empties the search field", async ({ page }) => {
+  await page.goto("/en/examples/components");
+  const field = page.getByRole("searchbox", { name: "Search components" });
+  await field.fill("zzz");
+  await expect.poll(param(page, "search")).toEqual(["zzz"]);
+  await page.getByRole("link", { name: "Clear all filters" }).click();
+  await expect.poll(param(page, "search")).toEqual([]);
+  await expect(field).toHaveValue("");
 });
