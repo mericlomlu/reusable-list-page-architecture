@@ -57,3 +57,16 @@ test("a listed page advertises its languages only in the document", async ({
     /\/en\/reference\/templates$/,
   );
 });
+
+test("pages and API responses carry the security headers", async ({
+  request,
+}) => {
+  for (const path of ["/en", "/api/issues?demoState=empty"]) {
+    const headers = (await request.get(path)).headers();
+    expect(headers["x-content-type-options"]).toBe("nosniff");
+    expect(headers["content-security-policy"]).toContain(
+      "frame-ancestors 'none'",
+    );
+    expect(headers["x-powered-by"]).toBeUndefined();
+  }
+});
