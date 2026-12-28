@@ -67,6 +67,10 @@ test("pages and API responses carry the security headers", async ({
     expect(headers["content-security-policy"]).toContain(
       "frame-ancestors 'none'",
     );
+    expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+    expect(headers["permissions-policy"]).toBe(
+      "camera=(), microphone=(), geolocation=()",
+    );
     expect(headers["x-powered-by"]).toBeUndefined();
   }
 });
