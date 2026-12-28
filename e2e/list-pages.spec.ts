@@ -104,14 +104,17 @@ for (const { name, total, search } of LISTS) {
       await expect.poll(param(page, "demoState")).toEqual([]);
     });
 
-    test("simulated empty state", async ({ page }) => {
-      await page.goto(`/en/examples/${name}?demoState=empty`);
-      await expect(
-        page.getByText(
-          name === "packages" ? "No packages tracked yet" : `No ${name} yet`,
-        ),
-      ).toBeVisible();
-    });
+    for (const query of ["demoState=empty", "demoState=empty&page=2"]) {
+      test(`simulated empty state with ?${query}`, async ({ page }) => {
+        await page.goto(`/en/examples/${name}?${query}`);
+        await expect(
+          page.getByText(
+            name === "packages" ? "No packages tracked yet" : `No ${name} yet`,
+          ),
+        ).toBeVisible();
+        expect(new URL(page.url()).search).toBe(`?${query}`);
+      });
+    }
 
     test("renders in Turkish on a phone", async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
