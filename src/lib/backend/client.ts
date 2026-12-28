@@ -8,6 +8,7 @@ import type {
   PaginatedResult,
   ParsedListQuery,
 } from "@/features/list-page/types";
+import { fetchListPage } from "@/lib/backend/fetch-list";
 import type { components, paths } from "@/lib/backend/schema";
 
 export type BackendSchemas = components["schemas"];
@@ -21,7 +22,6 @@ export type ListParams<TName extends ListName> = NonNullable<
 type ListRecord<TName extends ListName> =
   paths[`/api/v1/${TName}`]["get"]["responses"][200]["content"]["application/json"]["records"][number];
 
-const REQUEST_TIMEOUT_MS = 45_000;
 const LOADING_DEMO_LATENCY_MS = 1600;
 const MAX_REQUESTED_PAGE = 1_000_000;
 
@@ -63,16 +63,6 @@ export async function queryBackendList<
     for (const value of values) params.append(key, value);
   }
 
-  try {
-    const response = await fetch(
-      new URL(`/api/v1/${name}?${params}`, process.env.BACKEND_API_URL),
-      { cache: "no-store", signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) },
-    );
-    if (!response.ok) {
-      throw new Error(`Backend responded with ${response.status}.`);
-    }
-    return await response.json();
-  } catch (cause) {
-    throw new Error(`Failed to load ${name}.`, { cause });
-  }
+  const page = await fetchListPage(name, params);
+  return page as PaginatedResult<ListRecord<TName>>;
 }

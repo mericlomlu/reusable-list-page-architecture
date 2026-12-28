@@ -194,7 +194,7 @@ yarn tsc --noEmit
 yarn build
 ```
 
-`yarn test` runs the shared core's unit tests (`src/features/list-page/*.test.ts`: URL parsing, filter and tab links) with Node's built-in test runner, which executes TypeScript directly (Node 22.18+), so it needs no test framework.
+`yarn test` runs the unit tests (`src/**/*.test.ts`: URL parsing, filter and tab links, date labels, and the backend request) with Node's built-in test runner, which executes TypeScript directly (Node 22.18+), so it needs no test framework.
 
 `yarn test:e2e` runs the Playwright tests in `e2e/` against a production build. Run `yarn build` first and keep the backend running.
 
@@ -209,7 +209,7 @@ These are explicit scope decisions, not gaps to apologize for:
 - All data is fictional and read-only. The backend's database account can only read.
 - The backend sleeps when idle to stay free, so the first visit after a quiet period waits for it to wake up behind the loading state.
 - There is no authentication.
-- Unit tests cover the shared core's pure logic, and Playwright covers list behavior in a real browser. Individual components have no tests of their own.
+- Unit tests cover the shared core's pure logic and the backend request, and Playwright covers list behavior in a real browser. Individual components have no tests of their own.
 - Issues' select-all is scoped to the current page, not the full result set across pages.
 - Status tabs show no per-status counts, and the phone list rows drop the table's select-all header checkbox (the bulk bar's page-scoped select-all covers it).
 - Bulk status changes are applied to local state only after the mock request succeeds (never optimistically, before confirmation), and reset once the page fetches fresh data — nothing is saved server-side.
