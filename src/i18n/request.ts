@@ -5,6 +5,7 @@ import { routing } from "@/i18n/routing";
 async function loadMessages(locale: string) {
   const [
     common,
+    errors,
     nav,
     themeToggle,
     listPage,
@@ -20,6 +21,7 @@ async function loadMessages(locale: string) {
     referenceSummary,
   ] = await Promise.all([
     import(`../../messages/${locale}/common.json`),
+    import(`../../messages/${locale}/errors.json`),
     import(`../../messages/${locale}/nav.json`),
     import(`../../messages/${locale}/themeToggle.json`),
     import(`../../messages/${locale}/listPage.json`),
@@ -37,6 +39,7 @@ async function loadMessages(locale: string) {
 
   return {
     common: common.default,
+    errors: errors.default,
     nav: nav.default,
     themeToggle: themeToggle.default,
     listPage: listPage.default,

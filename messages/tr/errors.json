@@ -1,0 +1,18 @@
+{
+  "notFound": {
+    "metaTitle": "Sayfa bulunamadı",
+    "eyebrow": "404 / Bulunamadı",
+    "title": "Böyle bir sayfa yok",
+    "description": "Adres yanlış yazılmış veya sayfa taşınmış olabilir. Adresi kontrol edin ya da genel bakıştan yeniden başlayın.",
+    "home": "Genel bakışa git"
+  },
+  "unexpected": {
+    "metaTitle": "Bir hata oluştu",
+    "eyebrow": "500 / Hata",
+    "title": "Bir hata oluştu",
+    "description": "Beklenmeyen bir hata nedeniyle sayfa gösterilemedi. Tekrar deneyin; sorun sürerse genel bakışa dönün.",
+    "retry": "Tekrar dene",
+    "home": "Genel bakışa git",
+    "reference": "Hata referansı: {digest}"
+  }
+}

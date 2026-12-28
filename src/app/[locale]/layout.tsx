@@ -30,6 +30,9 @@ export async function generateMetadata(
   props: LayoutProps<"/[locale]">,
 ): Promise<Metadata> {
   const { locale } = await props.params;
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
   const t = await getTranslations({ locale, namespace: "metadata" });
   const description = t("site.description");
   const languages = Object.fromEntries(
