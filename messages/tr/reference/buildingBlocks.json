@@ -148,9 +148,19 @@
       "previewLabel": "Önizleme: yüklenme iskeleti, boş sonuç durumu ve tekrar deneme alanı.",
 
       "blocks": {
+        "ListPageLoading": {
+          "summary": "Bir loading.tsx dosyasının tüm içeriği: sayfanın kendi başlığı ve sekmeleri, araç çubuğu için bir placeholder, satırların düzenine uyan ListSkeleton ve yükleme 200 ms'yi geçerse uygulamayı kaplayan katman.",
+          "consumers": "tüm örneklerin loading.tsx dosyaları"
+        },
+
+        "ListPageError": {
+          "summary": "Bir error.tsx dosyasının tüm içeriği: sayfanın kendi başlığı ve sekmeleriyle birlikte ListErrorState ve useDemoErrorRecovery'ye bağlı tekrar deneme düğmesi.",
+          "consumers": "tüm örneklerin error.tsx dosyaları"
+        },
+
         "ListSkeleton": {
           "summary": "Sayfanın ListRowLayout tanımına (tablolarda sabit grid sütunlarına) göre şekillenen sabit yükseklikte placeholder satırlar. Böylece yüklenme durumu her genişlikte gerçek satırlarla aynı düzende kalır ve veri geldiğinde yerleşim kayması oluşmaz.",
-          "consumers": "tüm örneklerin loading.tsx dosyaları"
+          "consumers": "ListPageLoading"
         },
 
         "ListEmptyState": {
@@ -160,12 +170,12 @@
 
         "ListErrorState": {
           "summary": "Boş durum bileşenine benzer bir yapı kullanır ancak hata görünümü için biçimlendirilmiştir ve zorunlu bir işlem içerir. Bu projede işlem her zaman useDemoErrorRecovery tarafından yönetilen tekrar deneme düğmesidir. Bileşenin kendisi \"use client\" kullanmaz.",
-          "consumers": "tüm örneklerin error.tsx dosyaları"
+          "consumers": "ListPageError"
         },
 
         "useDemoErrorRecovery": {
           "summary": "Tüm error.tsx dosyaları tarafından kullanılır. Simüle edilmiş hatalarda ?demoState=error parametresini URL'den kaldırır; gerçek bir hata durumunda ise sayfanın retry() fonksiyonunu çağırır.",
-          "consumers": "tüm örneklerin error.tsx dosyaları"
+          "consumers": "ListPageError"
         },
 
         "DemoState helpers": {
