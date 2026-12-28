@@ -49,6 +49,7 @@ const SKELETON_COLUMN_KEYS = [
   "col-e",
   "col-f",
   "col-g",
+  "col-h",
 ] as const;
 
 type ListSkeletonProps = {
