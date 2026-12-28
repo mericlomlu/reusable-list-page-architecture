@@ -72,3 +72,26 @@ test("downloads the selected issues as they appear on screen", async ({
   expect(issues[1].id).toBe("issue-200");
   expect(requests).toEqual([]);
 });
+
+test("the bulk endpoint accepts one page of ids and a known status", async ({
+  request,
+}) => {
+  const post = (data: object) => request.post("/api/issues/bulk", { data });
+  const page = Array.from({ length: 8 }, (_, index) => `issue-${index}`);
+
+  const accepted = await post({ ids: page, status: "closed" });
+  expect(accepted.status()).toBe(200);
+  expect(await accepted.json()).toEqual({ updatedIds: page });
+
+  for (const invalid of [
+    { ids: [...page, "issue-9"], status: "closed" },
+    { ids: [""], status: "closed" },
+    { ids: ["issue-1", 3], status: "closed" },
+    { ids: ["issue-1"], status: "unknown" },
+    {},
+  ]) {
+    const rejected = await post(invalid);
+    expect(rejected.status(), JSON.stringify(invalid)).toBe(400);
+    expect(await rejected.json()).toEqual({ code: "invalid_request" });
+  }
+});

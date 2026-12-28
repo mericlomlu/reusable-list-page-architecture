@@ -7,7 +7,7 @@ const DEMO_STATES: readonly DemoState[] = [
   "error",
 ];
 
-export function isDemoState(value: unknown): value is DemoState {
+function isDemoState(value: unknown): value is DemoState {
   return (
     typeof value === "string" &&
     (DEMO_STATES as readonly string[]).includes(value)

@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
-import { isIssueStatus } from "@/features/issues-example/config";
-import { isDemoState, simulateLatency } from "@/features/list-page/demo-state";
+import {
+  ISSUE_PAGE_SIZE,
+  isIssueStatus,
+} from "@/features/issues-example/config";
+import { simulateLatency } from "@/features/list-page/demo-state";
 
 const BULK_LATENCY_MS = 400;
 
@@ -8,6 +11,16 @@ interface BulkStatusRequestBody {
   readonly ids?: unknown;
   readonly status?: unknown;
   readonly demoState?: unknown;
+}
+
+/** Selection covers one page at most, so a longer list is not a real request. */
+function isIdList(value: unknown): value is string[] {
+  return (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    value.length <= ISSUE_PAGE_SIZE &&
+    value.every((id) => typeof id === "string" && id !== "")
+  );
 }
 
 /**
@@ -20,20 +33,15 @@ export async function POST(request: Request) {
     .json()
     .catch(() => null)) as BulkStatusRequestBody | null;
 
-  await simulateLatency(BULK_LATENCY_MS);
-
-  if (isDemoState(body?.demoState) && body.demoState === "error") {
-    return NextResponse.json({ code: "bulk_failed" }, { status: 500 });
-  }
-
-  const ids = Array.isArray(body?.ids)
-    ? body.ids.filter((id): id is string => typeof id === "string")
-    : [];
-  const status = typeof body?.status === "string" ? body.status : undefined;
-
-  if (ids.length === 0 || !status || !isIssueStatus(status)) {
+  if (!isIdList(body?.ids) || !isIssueStatus(body.status)) {
     return NextResponse.json({ code: "invalid_request" }, { status: 400 });
   }
 
-  return NextResponse.json({ updatedIds: ids });
+  await simulateLatency(BULK_LATENCY_MS);
+
+  if (body.demoState === "error") {
+    return NextResponse.json({ code: "bulk_failed" }, { status: 500 });
+  }
+
+  return NextResponse.json({ updatedIds: body.ids });
 }
