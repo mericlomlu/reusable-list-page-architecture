@@ -13,6 +13,9 @@ import {
 import { TemplateLayerCard } from "@/features/templates-reference/template-layer-card";
 import { buildRouteMetadata } from "@/lib/metadata";
 
+// An unknown locale, such as /unknown.html, gets a 404 without being rendered.
+export const dynamicParams = false;
+
 export async function generateMetadata(
   props: PageProps<"/[locale]/reference/templates">,
 ): Promise<Metadata> {

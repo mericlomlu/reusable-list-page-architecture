@@ -8,6 +8,9 @@ import { SampleQueryStrip } from "@/features/list-page/query-strip";
 import { ReferencePageHeader } from "@/features/reference-ui/reference-page-header";
 import { buildRouteMetadata } from "@/lib/metadata";
 
+// An unknown locale, such as /unknown.html, gets a 404 without being rendered.
+export const dynamicParams = false;
+
 export async function generateMetadata(
   props: PageProps<"/[locale]/reference/architecture">,
 ): Promise<Metadata> {
