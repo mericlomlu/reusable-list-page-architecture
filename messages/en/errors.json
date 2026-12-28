@@ -3,7 +3,13 @@
     "metaTitle": "Page not found",
     "eyebrow": "404 / Not found",
     "title": "This page doesn't exist",
-    "description": "The address may be mistyped, or the page may have moved. Check it, or start again from the overview.",
+    "matched": "The last part of the address doesn't match any page. This is the nearest one that does.",
+    "matchedElsewhere": "Part of the address doesn't match any page. This is the nearest one that does.",
+    "unmatched": "The address may be mistyped, or the page may have moved. These are all the pages there are.",
+    "note": "No page at this address",
+    "closest": "Closest match",
+    "all": "All pages",
+    "go": "Go to {page}",
     "home": "Go to overview"
   },
   "unexpected": {

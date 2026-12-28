@@ -33,7 +33,8 @@ export function StandaloneDocument({
               list/arch
             </span>
           </header>
-          <main>{children}</main>
+          {/* As wide as PageContainer, so its content starts at the wordmark. */}
+          <main className="max-w-[1264px]">{children}</main>
         </ThemeProvider>
       </body>
     </html>
