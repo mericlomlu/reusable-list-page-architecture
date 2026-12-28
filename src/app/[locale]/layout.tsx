@@ -12,6 +12,7 @@ import { AppSidebar } from "@/components/layout/app-sidebar";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { ThemeProvider } from "@/components/theme-provider";
 import { routing } from "@/i18n/routing";
+import { APP_ROOT_ID } from "@/lib/app-root";
 import { jetbrainsMono, spaceGrotesk } from "@/lib/fonts";
 import { AUTHOR_NAME, AUTHOR_URL, SITE_NAME } from "@/lib/site-config";
 import { absoluteUrl, SITE_URL } from "@/lib/site-url";
@@ -114,13 +115,16 @@ export default async function RootLayout({
       <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
-            <a
-              href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:border focus:border-border focus:bg-popover focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring"
+            <div
+              id={APP_ROOT_ID}
+              className="flex min-h-dvh flex-col lg:flex-row"
             >
-              {t("skipToContent")}
-            </a>
-            <div className="flex min-h-dvh flex-col lg:flex-row">
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:border focus:border-border focus:bg-popover focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring"
+              >
+                {t("skipToContent")}
+              </a>
               <AppSidebar />
               <div className="flex min-w-0 flex-1 flex-col">
                 <MobileNav />
