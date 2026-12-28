@@ -140,3 +140,8 @@ test("switching language keeps every value of a repeated filter", async ({
   await expect(page).toHaveURL(/\/tr\/examples\/components/);
   await expect.poll(param(page, "framework")).toEqual(["react", "vue"]);
 });
+
+test("ignores a NUL character in the search", async ({ page }) => {
+  await page.goto("/en/examples/components?search=tab%00le");
+  await expect(range(page, "Showing 1–1 of 1 components")).toBeVisible();
+});

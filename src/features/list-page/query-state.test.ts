@@ -51,6 +51,12 @@ describe("parseListQuery", () => {
     assert.equal(parse("search=%20%20button%20").search, "button");
   });
 
+  test("removes NUL characters from search", () => {
+    assert.equal(parse("search=but%00ton").search, "button");
+    assert.equal(parse("search=%00%20button%20%00").search, "button");
+    assert.equal(parse("search=%00").search, "");
+  });
+
   test("accepts known sort values and rejects unknown ones", () => {
     assert.equal(parse("sort=created").sort, "created");
     assert.equal(parse("sort=price").sort, "updated");
