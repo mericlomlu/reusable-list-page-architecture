@@ -20,6 +20,8 @@
           "schema" : {
             "type" : "string",
             "default" : "",
+            "maxLength" : 200,
+            "minLength" : 0,
             "pattern" : "[^\\x00]*"
           }
         }, {
@@ -123,6 +125,8 @@
           "schema" : {
             "type" : "string",
             "default" : "",
+            "maxLength" : 200,
+            "minLength" : 0,
             "pattern" : "[^\\x00]*"
           }
         }, {
@@ -170,6 +174,8 @@
             "default" : [ ],
             "items" : {
               "type" : "string",
+              "maxLength" : 200,
+              "minLength" : 0,
               "pattern" : "[^\\x00]*"
             }
           }
@@ -250,6 +256,8 @@
           "schema" : {
             "type" : "string",
             "default" : "",
+            "maxLength" : 200,
+            "minLength" : 0,
             "pattern" : "[^\\x00]*"
           }
         }, {
@@ -285,6 +293,8 @@
             "default" : [ ],
             "items" : {
               "type" : "string",
+              "maxLength" : 200,
+              "minLength" : 0,
               "pattern" : "[^\\x00]*"
             }
           }
@@ -373,6 +383,8 @@
           "schema" : {
             "type" : "string",
             "default" : "",
+            "maxLength" : 200,
+            "minLength" : 0,
             "pattern" : "[^\\x00]*"
           }
         }, {
