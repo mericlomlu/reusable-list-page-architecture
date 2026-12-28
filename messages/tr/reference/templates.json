@@ -42,7 +42,7 @@
   "composition": {
     "heading": "Bir sayfa bunları nasıl bir araya getirir?",
     "description": "Gerçek örneklerle aynı yapıyı kullanan kurgusal bir Widgets sayfası: Server Component URL'yi bir kez ayrıştırır ve ortak sayfa yapısını render eder. Küçük bir Client Component araç çubuğu ise etkileşimli kontrolleri yönetir ve değişiklikleri aynı URL durumuna yazar.",
-    "pageCaption": "Server Component — src/app/examples/widgets/page.tsx",
+    "pageCaption": "Server Component — src/app/[locale]/examples/widgets/page.tsx",
     "toolbarCaption": "Client Component — src/features/widgets-example/widgets-toolbar.tsx"
   }
 }

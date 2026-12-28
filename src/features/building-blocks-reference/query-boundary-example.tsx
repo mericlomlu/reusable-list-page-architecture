@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { CodeFigure } from "@/features/reference-ui/code-figure";
 
-const QUERY_BOUNDARY_EXAMPLE = `// src/app/examples/snapshots/page.tsx (Server Component)
+const QUERY_BOUNDARY_EXAMPLE = `// src/app/[locale]/examples/snapshots/page.tsx (Server Component)
 const searchParams = toSearchParams(await props.searchParams);
 const query = parseListQuery<SnapshotSortKey, SnapshotFilterKey>(
   searchParams,
@@ -9,7 +9,7 @@ const query = parseListQuery<SnapshotSortKey, SnapshotFilterKey>(
 );
 
 // src/app/api/snapshots/route.ts (Route Handler)
-const searchParams = new URL(request.url).searchParams;
+const searchParams = request.nextUrl.searchParams;
 const query = parseListQuery<SnapshotSortKey, SnapshotFilterKey>(
   searchParams,
   SNAPSHOT_LIST_QUERY_CONFIG,

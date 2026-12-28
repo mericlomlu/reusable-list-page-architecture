@@ -33,7 +33,7 @@
   "composition": {
     "heading": "How a page composes them",
     "description": "A fictional Widgets example, built the way every real example is: a Server Component page parses the URL once and renders the shared shell, while a narrow Client Component toolbar owns the interactive controls and writes back to that same URL.",
-    "pageCaption": "Server Component — src/app/examples/widgets/page.tsx",
+    "pageCaption": "Server Component — src/app/[locale]/examples/widgets/page.tsx",
     "toolbarCaption": "Client Component — src/features/widgets-example/widgets-toolbar.tsx"
   }
 }
