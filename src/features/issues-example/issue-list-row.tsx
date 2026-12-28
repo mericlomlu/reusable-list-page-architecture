@@ -25,6 +25,7 @@ const ISSUE_ROW_LAYOUT: ListRowLayout = {
 
 interface IssueListRowProps {
   record: IssueRecord;
+  now: Date;
   selected: boolean;
   onToggle: () => void;
   disabled?: boolean;
@@ -33,6 +34,7 @@ interface IssueListRowProps {
 /** The Issues table as a ListRow, for screens below 768px. */
 export function IssueListRow({
   record,
+  now,
   selected,
   onToggle,
   disabled = false,
@@ -73,7 +75,7 @@ export function IssueListRow({
           className="font-mono text-meta tabular-nums"
         >
           <span className="sr-only">{t("card.updatedSrOnly")} </span>
-          {formatRelativeTime(record.updatedAt, locale)}
+          {formatRelativeTime(record.updatedAt, locale, now)}
         </time>
       </div>
     </li>

@@ -99,7 +99,12 @@ export function IssuesResults({ records, query }: IssuesResultsProps) {
           }
         />
       ) : (
-        <IssueBoard key={resultSetKey} records={records} view={query.view} />
+        <IssueBoard
+          key={resultSetKey}
+          records={records}
+          view={query.view}
+          now={new Date()}
+        />
       )}
     </>
   );

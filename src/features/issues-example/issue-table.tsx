@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 interface IssueTableProps {
   records: readonly IssueRecord[];
+  now: Date;
   isSelected: (id: string) => boolean;
   onToggle: (id: string) => void;
   allSelected: boolean;
@@ -27,6 +28,7 @@ const HEADER_CELL_CLASS =
  */
 export function IssueTable({
   records,
+  now,
   isSelected,
   onToggle,
   allSelected,
@@ -89,6 +91,7 @@ export function IssueTable({
             <IssueRow
               key={record.id}
               record={record}
+              now={now}
               selected={isSelected(record.id)}
               onToggle={() => onToggle(record.id)}
               disabled={disabled}

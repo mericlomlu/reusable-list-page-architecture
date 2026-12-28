@@ -35,6 +35,8 @@ import { cn } from "@/lib/utils";
 interface IssueBoardProps {
   records: readonly IssueRecord[];
   view: ViewMode;
+  /** The server's time, so hydration renders the same relative dates. */
+  now: Date;
 }
 
 interface Feedback {
@@ -42,7 +44,7 @@ interface Feedback {
   readonly message: string;
 }
 
-export function IssueBoard({ records, view }: IssueBoardProps) {
+export function IssueBoard({ records, view, now }: IssueBoardProps) {
   const t = useTranslations("issuesExample");
   const selection = useSelection();
   const searchParams = useSearchParams();
@@ -214,6 +216,7 @@ export function IssueBoard({ records, view }: IssueBoardProps) {
             <IssueGridCard
               key={record.id}
               record={record}
+              now={now}
               selected={selection.isSelected(record.id)}
               onToggle={() => selection.toggle(record.id)}
               disabled={pending}
@@ -225,6 +228,7 @@ export function IssueBoard({ records, view }: IssueBoardProps) {
           <IssueTable
             className="hidden md:block"
             records={effectiveRecords}
+            now={now}
             isSelected={selection.isSelected}
             onToggle={selection.toggle}
             allSelected={allSelected}
@@ -250,6 +254,7 @@ export function IssueBoard({ records, view }: IssueBoardProps) {
                 <IssueListRow
                   key={record.id}
                   record={record}
+                  now={now}
                   selected={selection.isSelected(record.id)}
                   onToggle={() => selection.toggle(record.id)}
                   disabled={pending}
