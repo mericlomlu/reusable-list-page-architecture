@@ -24,6 +24,9 @@ import { ReferencePageHeader } from "@/features/reference-ui/reference-page-head
 import { ReferenceSummary } from "@/features/reference-ui/reference-summary";
 import { buildRouteMetadata } from "@/lib/metadata";
 
+// An unknown locale, such as /unknown.html, gets a 404 without being rendered.
+export const dynamicParams = false;
+
 export async function generateMetadata(
   props: PageProps<"/[locale]/reference/building-blocks">,
 ): Promise<Metadata> {

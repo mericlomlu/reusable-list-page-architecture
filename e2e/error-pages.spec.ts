@@ -4,6 +4,11 @@ const NOT_FOUND_PAGES = [
   { path: "/en/unknown", lang: "en", title: "This page doesn't exist" },
   { path: "/tr/unknown/deep", lang: "tr", title: "Böyle bir sayfa yok" },
   { path: "/unknown.html", lang: "en", title: "This page doesn't exist" },
+  {
+    path: "/unknown.html/reference/templates",
+    lang: "en",
+    title: "This page doesn't exist",
+  },
   { path: "/api/unknown", lang: "en", title: "This page doesn't exist" },
 ];
 
