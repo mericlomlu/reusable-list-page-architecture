@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { SearchIcon } from "@/components/icons/list-icons";
 import { CloseIcon } from "@/components/icons/nav-icons";
 import { Input } from "@/components/ui/input";
+import { MAX_SEARCH_LENGTH } from "@/features/list-page/query-state";
 import { cn } from "@/lib/utils";
 
 interface SearchFieldProps {
@@ -110,6 +111,7 @@ export function SearchField({
         type="search"
         aria-label={label}
         placeholder={placeholder}
+        maxLength={MAX_SEARCH_LENGTH}
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
         className="h-auto min-w-0 flex-1 rounded-none border-none bg-transparent p-0 text-body shadow-none outline-none hover:border-none focus-visible:outline-none focus-visible:ring-0 md:text-body [&::-webkit-search-cancel-button]:hidden"
