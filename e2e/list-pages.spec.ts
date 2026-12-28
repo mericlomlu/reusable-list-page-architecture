@@ -304,3 +304,16 @@ test("the query strip matches the URL after a repeated parameter", async ({
     page.getByText("/examples/components?framework=react&view=grid"),
   ).toBeVisible();
 });
+
+for (const view of ["list", "grid"]) {
+  test(`issue dates in the ${view} view survive a wrong browser clock`, async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.clock.setFixedTime(Date.now() + 60 * 24 * 60 * 60 * 1000);
+    await page.goto(`/en/examples/issues?view=${view}`);
+    await page.waitForLoadState("networkidle");
+    expect(errors).toEqual([]);
+  });
+}

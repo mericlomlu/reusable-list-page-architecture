@@ -9,7 +9,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 export function formatRelativeTime(
   isoDate: string,
   locale: string,
-  now = new Date(),
+  now: Date,
 ): string {
   const then = new Date(`${isoDate}T00:00:00Z`);
   const days = Math.floor((now.getTime() - then.getTime()) / DAY_MS);

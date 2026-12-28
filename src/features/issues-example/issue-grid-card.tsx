@@ -13,6 +13,7 @@ import { GridCard } from "@/features/list-page/grid-card";
 
 interface IssueGridCardProps {
   record: IssueRecord;
+  now: Date;
   selected: boolean;
   onToggle: () => void;
   disabled?: boolean;
@@ -20,6 +21,7 @@ interface IssueGridCardProps {
 
 export function IssueGridCard({
   record,
+  now,
   selected,
   onToggle,
   disabled = false,
@@ -55,7 +57,7 @@ export function IssueGridCard({
             className="font-mono text-meta whitespace-nowrap text-muted-foreground tabular-nums"
           >
             <span className="sr-only">{t("card.updatedSrOnly")} </span>
-            {formatRelativeTime(record.updatedAt, locale)}
+            {formatRelativeTime(record.updatedAt, locale, now)}
           </time>
         </>
       }

@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 
 interface IssueRowProps {
   record: IssueRecord;
+  now: Date;
   selected: boolean;
   onToggle: () => void;
   disabled?: boolean;
@@ -29,6 +30,7 @@ const CELL_CLASS =
  */
 export function IssueRow({
   record,
+  now,
   selected,
   onToggle,
   disabled = false,
@@ -104,7 +106,7 @@ export function IssueRow({
           title={formatFullDate(record.updatedAt, locale)}
         >
           <span className="sr-only">{t("card.updatedSrOnly")} </span>
-          {formatRelativeTime(record.updatedAt, locale)}
+          {formatRelativeTime(record.updatedAt, locale, now)}
         </time>
       </td>
     </tr>
