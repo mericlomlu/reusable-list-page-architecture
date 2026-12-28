@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   pull_request:
 
 permissions:
@@ -23,6 +23,10 @@ jobs:
       - run: yarn test
       - run: yarn next typegen
       - run: yarn tsc --noEmit
+      - name: Check that the API types match the contract
+        run: |
+          yarn api:types
+          git diff --exit-code src/lib/backend/schema.d.ts
       - run: yarn build
 
   secrets:
