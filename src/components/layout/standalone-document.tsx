@@ -1,6 +1,6 @@
-import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
 import { LogoMark } from "@/components/icons/nav-icons";
+import { ThemeProvider } from "@/components/theme-provider";
 import type { Locale } from "@/i18n/routing";
 import { jetbrainsMono, spaceGrotesk } from "@/lib/fonts";
 import { SITE_NAME } from "@/lib/site-config";
@@ -26,12 +26,7 @@ export function StandaloneDocument({
     >
       <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
         <title>{`${title} | ${SITE_NAME}`}</title>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <ThemeProvider>
           <header className="flex items-center gap-2 border-b border-border px-4 py-4 sm:px-6 lg:px-8">
             <LogoMark className="size-5 shrink-0 text-foreground" />
             <span className="font-mono text-wordmark text-foreground">
