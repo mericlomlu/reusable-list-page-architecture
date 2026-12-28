@@ -294,3 +294,13 @@ test("searching while a filter is loading keeps the way back", async ({
   await expect(page).toHaveURL(/\/en\/examples\/components$/);
   await expect(range(page, "Showing 1–8 of 30 components")).toBeVisible();
 });
+
+test("the query strip matches the URL after a repeated parameter", async ({
+  page,
+}) => {
+  await page.goto("/en/examples/components?framework=react&framework=react");
+  await page.getByRole("button", { name: "Grid view" }).click();
+  await expect(
+    page.getByText("/examples/components?framework=react&view=grid"),
+  ).toBeVisible();
+});
