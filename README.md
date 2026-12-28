@@ -204,6 +204,8 @@ CI runs all of these checks, including the Playwright tests against a locally st
 
 The app is deployed on [Vercel](https://vercel.com) at [list.mericlomlu.com](https://list.mericlomlu.com), which is also configured as the metadata fallback (`NEXT_PUBLIC_SITE_URL` remains an optional override). Every route ships the essential discovery and social metadata — a favicon, app and maskable icons, a per-locale generated Open Graph image, a web app manifest, a sitemap, robots rules, canonical URLs, and `SoftwareSourceCode` structured data on the Overview page.
 
+Set `BACKEND_API_URL` in the Vercel project to the base URL of the deployed backend. Without it, every example page shows its error state. Vercel applies a changed variable only to new deployments.
+
 ## Trade-offs
 
 These are explicit scope decisions, not gaps to apologize for:
@@ -219,3 +221,7 @@ These are explicit scope decisions, not gaps to apologize for:
 ## Author
 
 Built by [Meriç Lomlu](https://www.mericlomlu.com) ([GitHub](https://github.com/mericlomlu)).
+
+## License
+
+[MIT](LICENSE)
