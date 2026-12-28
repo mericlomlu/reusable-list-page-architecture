@@ -30,7 +30,8 @@ export function parseListQuery<
   searchParams: URLSearchParams,
   config: ListQueryConfig<TSortKey, TFilterKey>,
 ): ParsedListQuery<TSortKey, TFilterKey> {
-  const search = searchParams.get("search")?.trim() ?? "";
+  // PostgreSQL text can't hold NUL, so the API rejects a search containing it.
+  const search = (searchParams.get("search") ?? "").replaceAll("\0", "").trim();
 
   const sortParam = searchParams.get("sort");
   const sort = (config.sortValues as readonly string[]).includes(
