@@ -40,6 +40,12 @@ test("the Turkish 404 leads back to the Turkish overview", async ({ page }) => {
   await expect(page).toHaveURL(/\/tr$/);
 });
 
+test("a failed list request answers with JSON", async ({ request }) => {
+  const response = await request.get("/api/issues?demoState=error");
+  expect(response.status()).toBe(500);
+  expect(await response.json()).toEqual({ error: "Failed to load issues." });
+});
+
 test("a listed page advertises its languages only in the document", async ({
   page,
 }) => {

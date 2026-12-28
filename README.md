@@ -81,7 +81,7 @@ Each example also has a JSON Route Handler that calls the same query service as 
 curl "http://localhost:3000/api/components?search=button&sort=name"
 ```
 
-Endpoints: `/api/components`, `/api/issues`, `/api/deployments`, and `/api/packages`. Issues also has `POST /api/issues/bulk`, which accepts `{ "ids": [...], "status": "..." }` and returns a mock response without saving anything.
+Endpoints: `/api/components`, `/api/issues`, `/api/deployments`, and `/api/packages`. If the backend fails, they answer with 502, 503, or 504. Issues also has `POST /api/issues/bulk`, which accepts `{ "ids": [...], "status": "..." }` and returns a mock response without saving anything.
 
 ### Backend contract
 

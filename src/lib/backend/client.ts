@@ -28,8 +28,8 @@ const MAX_REQUESTED_PAGE = 1_000_000;
 /**
  * Loads one page of a list from the backend. Filter keys are sent under the
  * same names the URL uses, so the parsed query maps straight onto the API.
- * Any failure throws a generic message (the API routes echo it to clients);
- * the reason stays in `cause` for the server log. There is no fallback data.
+ * Any failure throws a generic message; the reason stays in `cause` for the
+ * server log. There is no fallback data.
  */
 export async function queryBackendList<
   TName extends ListName,
