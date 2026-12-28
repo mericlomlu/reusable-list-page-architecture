@@ -47,9 +47,12 @@ test("downloads the selected issues as they appear on screen", async ({
   await expect(bulkBar(page)).toBeHidden();
   await selectFirstTwo(page);
 
-  const requests: string[] = [];
+  // Next.js may still be prefetching links, so only API calls count.
+  const apiRequests: string[] = [];
   page.on("request", (request) => {
-    if (request.url().startsWith("http")) requests.push(request.url());
+    if (new URL(request.url()).pathname.startsWith("/api/")) {
+      apiRequests.push(request.url());
+    }
   });
   const downloadPromise = page.waitForEvent("download");
   await bulkBar(page).getByRole("button", { name: "Download JSON" }).click();
@@ -70,7 +73,7 @@ test("downloads the selected issues as they appear on screen", async ({
     updatedAt: "2026-08-31",
   });
   expect(issues[1].id).toBe("issue-200");
-  expect(requests).toEqual([]);
+  expect(apiRequests).toEqual([]);
 });
 
 test("the bulk endpoint accepts one page of ids and a known status", async ({
