@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { parseDemoState } from "@/features/list-page/demo-state";
 import { ListPageShell } from "@/features/list-page/list-page-shell";
@@ -17,6 +16,7 @@ import type {
   PackageFilterKey,
   PackageSortKey,
 } from "@/features/packages-example/types";
+import { redirect } from "@/i18n/navigation";
 import { buildRouteMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(
@@ -58,7 +58,7 @@ export default async function PackagesPage(
     );
 
   if (page !== query.page) {
-    redirect(buildHref(page));
+    redirect({ href: buildHref(page), locale });
   }
 
   return (

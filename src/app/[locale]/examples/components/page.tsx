@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ComponentsResults } from "@/features/components-example/components-results";
 import { ComponentsToolbar } from "@/features/components-example/components-toolbar";
@@ -17,6 +16,7 @@ import {
   parseListQuery,
   toSearchParams,
 } from "@/features/list-page/query-state";
+import { redirect } from "@/i18n/navigation";
 import { buildRouteMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(
@@ -58,7 +58,7 @@ export default async function ComponentsPage(
     );
 
   if (page !== query.page) {
-    redirect(buildHref(page));
+    redirect({ href: buildHref(page), locale });
   }
 
   return (
