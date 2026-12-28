@@ -4,6 +4,7 @@ import { DEPLOYMENT_LIST_QUERY_CONFIG } from "@/features/deployments-example/con
 import { queryDeployments } from "@/features/deployments-example/query-service";
 import { parseDemoState } from "@/features/list-page/demo-state";
 import { parseListQuery } from "@/features/list-page/query-state";
+import { listErrorResponse } from "@/lib/backend/error-response";
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
@@ -14,15 +15,6 @@ export async function GET(request: NextRequest) {
     const result = await queryDeployments(query, demoState);
     return NextResponse.json(result);
   } catch (error) {
-    console.error(error);
-    return NextResponse.json(
-      {
-        error:
-          error instanceof Error
-            ? error.message
-            : "Failed to load deployments.",
-      },
-      { status: 500 },
-    );
+    return listErrorResponse(error, "Failed to load deployments.");
   }
 }

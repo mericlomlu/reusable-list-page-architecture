@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, describe, test } from "node:test";
-import { fetchListPage } from "./fetch-list.ts";
+import { BackendError, fetchListPage } from "./fetch-list.ts";
 
 const PAGE = { records: [{ id: "a" }], total: 1, page: 1 };
 
@@ -29,7 +29,14 @@ async function startBackend(
   process.env.BACKEND_API_URL = `http://localhost:${port}`;
 }
 
-const FAILURE = { message: "Failed to load issues." };
+function failsWith(status: number) {
+  return (error: unknown) => {
+    assert.ok(error instanceof BackendError);
+    assert.equal(error.message, "Failed to load issues.");
+    assert.equal(error.status, status);
+    return true;
+  };
+}
 
 afterEach(() => {
   server?.closeAllConnections();
@@ -53,31 +60,38 @@ describe("fetchListPage", () => {
 
   test("gives up after a second 502", async () => {
     await startBackend({ status: 502 });
-    await assert.rejects(fetchListPage("issues", PARAMS), FAILURE);
+    await assert.rejects(fetchListPage("issues", PARAMS), failsWith(502));
     assert.equal(requests.length, 2);
   });
 
-  for (const status of [400, 500, 503]) {
-    test(`fails on ${status} without a retry`, async () => {
+  for (const [status, reported] of [
+    [400, 502],
+    [500, 502],
+    [503, 503],
+  ]) {
+    test(`reports ${status} as ${reported} without a retry`, async () => {
       await startBackend({ status });
-      await assert.rejects(fetchListPage("issues", PARAMS), FAILURE);
+      await assert.rejects(
+        fetchListPage("issues", PARAMS),
+        failsWith(reported),
+      );
       assert.equal(requests.length, 1);
     });
   }
 
-  test("fails when the body does not finish in time", async () => {
+  test("reports 504 when the body does not finish in time", async () => {
     await startBackend({ hang: true });
-    await assert.rejects(fetchListPage("issues", PARAMS, 100), FAILURE);
+    await assert.rejects(fetchListPage("issues", PARAMS, 100), failsWith(504));
   });
 
   test("fails when no backend is configured", async () => {
-    await assert.rejects(fetchListPage("issues", PARAMS), FAILURE);
+    await assert.rejects(fetchListPage("issues", PARAMS), failsWith(502));
   });
 
   for (const body of [null, [], {}, { records: [], total: 3 }]) {
     test(`rejects ${JSON.stringify(body)}`, async () => {
       await startBackend({ body });
-      await assert.rejects(fetchListPage("issues", PARAMS), FAILURE);
+      await assert.rejects(fetchListPage("issues", PARAMS), failsWith(502));
     });
   }
 });
