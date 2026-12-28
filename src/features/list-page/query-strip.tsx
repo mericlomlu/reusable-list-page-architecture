@@ -90,7 +90,7 @@ function QueryStripView({
             return (
               <span
                 // A new key per change restarts the highlight animation.
-                key={`${key}=${value}-${flashes ? version : 0}`}
+                key={`${index}-${key}=${value}-${flashes ? version : 0}`}
                 // Wrap between parameters, not inside them; overflow-wrap
                 // still breaks a single parameter longer than the strip.
                 className="inline-block max-w-full"
