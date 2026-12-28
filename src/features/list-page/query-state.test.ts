@@ -3,6 +3,7 @@ import { describe, test } from "node:test";
 import {
   buildListQueryString,
   emptyFilterValues,
+  MAX_SEARCH_LENGTH,
   parseListQuery,
   toSearchParams,
 } from "./query-state.ts";
@@ -57,6 +58,17 @@ describe("parseListQuery", () => {
     assert.equal(parse("search=%00").search, "");
   });
 
+  test("cuts search to the longest text the API accepts", () => {
+    const longest = "a".repeat(MAX_SEARCH_LENGTH);
+    assert.equal(parse(`search=${longest}`).search, longest);
+    assert.equal(parse(`search=${longest}b`).search, longest);
+    const spaced = `${"a".repeat(MAX_SEARCH_LENGTH - 1)} b`;
+    assert.equal(
+      parse(`search=${spaced}`).search,
+      "a".repeat(MAX_SEARCH_LENGTH - 1),
+    );
+  });
+
   test("accepts known sort values and rejects unknown ones", () => {
     assert.equal(parse("sort=created").sort, "created");
     assert.equal(parse("sort=price").sort, "updated");
@@ -76,7 +88,7 @@ describe("parseListQuery", () => {
   });
 
   test("normalizes invalid page numbers to 1", () => {
-    for (const value of ["", "0", "-3", "abc", "1"]) {
+    for (const value of ["", "0", "-3", "abc", "2abc", "2.5", "1"]) {
       assert.equal(parse(`page=${value}`).page, 1, `page=${value}`);
     }
     assert.equal(parse("page=4").page, 4);

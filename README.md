@@ -59,7 +59,7 @@ Features compose the shared core without modifying it.
 - Search is debounced client-side, then committed with history **replacement** so keystrokes don't flood browser history.
 - Filters, sort, view, and pagination are pushed as normal navigations and stay back/forward-navigable.
 - An out-of-range page number redirects to the last valid page for the current query.
-- The parser normalizes hand-edited or stale URLs: unknown sort and filter values are dropped, repeated filter values are de-duplicated, and single-value filters keep their first valid value.
+- The parser normalizes hand-edited or stale URLs: unknown sort and filter values and malformed page numbers are dropped, repeated filter values are de-duplicated, single-value filters keep their first valid value, and the search is cut to the 200 characters the API accepts.
 - Tabs are a presentation of one single-value filter (Issues uses `?status=open`), not a separate query key, so they share the same parsing, validation, and links as every other filter. Switching tabs keeps search, other filters, sort, and view.
 - Demo states are explicit, opt-in query parameters — normal URLs stay clean.
 - Selection is deliberately kept out of the URL: it's ephemeral, per-view interaction state, not shareable list state.

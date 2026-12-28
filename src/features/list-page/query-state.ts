@@ -5,6 +5,9 @@ import type {
   ViewMode,
 } from "@/features/list-page/types";
 
+/** Longest search the API accepts; longer text from a URL is cut to it. */
+export const MAX_SEARCH_LENGTH = 200;
+
 /** Builds a `{ [key]: value }` record from a list of keys and a mapper. */
 function mapFilterKeys<TFilterKey extends string, TValue>(
   filterKeys: readonly TFilterKey[],
@@ -31,7 +34,11 @@ export function parseListQuery<
   config: ListQueryConfig<TSortKey, TFilterKey>,
 ): ParsedListQuery<TSortKey, TFilterKey> {
   // PostgreSQL text can't hold NUL, so the API rejects a search containing it.
-  const search = (searchParams.get("search") ?? "").replaceAll("\0", "").trim();
+  const search = (searchParams.get("search") ?? "")
+    .replaceAll("\0", "")
+    .trim()
+    .slice(0, MAX_SEARCH_LENGTH)
+    .trimEnd();
 
   const sortParam = searchParams.get("sort");
   const sort = (config.sortValues as readonly string[]).includes(
@@ -48,8 +55,9 @@ export function parseListQuery<
       ? viewParam
       : config.defaultView;
 
-  const pageParam = Number.parseInt(searchParams.get("page") ?? "", 10);
-  const page = Number.isFinite(pageParam) && pageParam > 1 ? pageParam : 1;
+  const pageParam = searchParams.get("page") ?? "";
+  const pageNumber = /^\d+$/.test(pageParam) ? Number(pageParam) : 1;
+  const page = Number.isFinite(pageNumber) && pageNumber > 1 ? pageNumber : 1;
 
   const filters = mapFilterKeys(config.filterKeys, (key) => {
     const allowed = config.filterValues[key];
