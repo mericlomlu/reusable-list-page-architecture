@@ -35,7 +35,7 @@ URL search params → shared parser → page-owned query service → Java API �
 - Server Components parse the URL and query the matching feature's data.
 - Focused Client Components update URL state (toolbar controls) or manage temporary interaction state (selection).
 - Each example page and its matching Route Handler are separate entry points into the same page-owned query service, which calls the read-only backend — the page never fetches its own Route Handler.
-- The backend (Java, Spring Boot, PostgreSQL) filters, sorts, and paginates. Only the Next.js server calls it; the browser never does.
+- The [backend](https://github.com/mericlomlu/reusable-list-page-backend) (Java, Spring Boot, PostgreSQL) filters, sorts, and paginates. Only the Next.js server calls it; the browser never does.
 - There is no fallback data: if the backend is unreachable, the page shows its error state.
 
 See [`/reference/architecture`](https://list.mericlomlu.com/reference/architecture) for the full request-to-render walkthrough.
@@ -85,7 +85,7 @@ Endpoints: `/api/components`, `/api/issues`, `/api/deployments`, and `/api/packa
 
 ### Backend contract
 
-`src/lib/backend/openapi.json` is a copy of the backend's OpenAPI contract, and `schema.d.ts` is generated from it. After the contract changes, copy the new file and run `yarn api:types`.
+`src/lib/backend/openapi.json` is a copy of the backend's [OpenAPI contract](https://github.com/mericlomlu/reusable-list-page-backend/blob/main/openapi.json), and `schema.d.ts` is generated from it. After the contract changes, copy the new file and run `yarn api:types`.
 
 ## Adding a list page
 
@@ -174,13 +174,15 @@ src/
 
 Requires Node.js 22.18 or later (the test runner relies on Node's built-in TypeScript support) and Yarn 1.
 
+The example pages load their data from the [backend](https://github.com/mericlomlu/reusable-list-page-backend). Start it first by following [Run locally](https://github.com/mericlomlu/reusable-list-page-backend#run-locally) in its README, which needs JDK 25 and Docker. Then start the frontend:
+
 ```bash
 yarn install
 cp .env.example .env.local
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000), which redirects to a locale (`/en` by default). The example pages need the backend running at `BACKEND_API_URL` (`http://localhost:8080` by default); without it they show their error state. The backend repository is private; `src/lib/backend/openapi.json` describes the API these pages expect.
+Open [http://localhost:3000](http://localhost:3000), which redirects to a locale (`/en` by default). `.env.local` sets `BACKEND_API_URL` to `http://localhost:8080`, where the backend runs locally. Without the backend, the example pages show their error state and the rest of the site still works.
 
 Quality checks:
 
