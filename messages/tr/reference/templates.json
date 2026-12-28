@@ -33,7 +33,7 @@
 
     "systemStates": {
       "title": "Sistem Durumları",
-      "description": "Her örnekte ListSkeleton, ListErrorState ve useDemoErrorRecovery kullanan loading.tsx ve error.tsx dosyaları bulunur. Results bileşeni ise ListEmptyState ile hem boş sonucu hem de filtre sonrası boş sonucu ele alır. Route Handler'lar, bu durumların ek bir araca ihtiyaç olmadan görüntülenebilmesi için demoState query parametresini destekler.",
+      "description": "Her örnekte ListPageLoading ve ListPageError kullanan loading.tsx ve error.tsx dosyaları bulunur. Results bileşeni ise ListEmptyState ile hem boş sonucu hem de filtre sonrası boş sonucu ele alır. Route Handler'lar, bu durumların ek bir araca ihtiyaç olmadan görüntülenebilmesi için demoState query parametresini destekler.",
       "exampleLabel": "Dağıtımlar URL'sine ?demoState=error eklemeyi deneyin",
       "previewLabel": "Önizleme: farklı genişliklerde üç yüklenme iskeleti."
     }
