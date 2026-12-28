@@ -3,7 +3,13 @@
     "metaTitle": "Sayfa bulunamadı",
     "eyebrow": "404 / Bulunamadı",
     "title": "Böyle bir sayfa yok",
-    "description": "Adres yanlış yazılmış veya sayfa taşınmış olabilir. Adresi kontrol edin ya da genel bakıştan yeniden başlayın.",
+    "matched": "Adresin son bölümü hiçbir sayfayla eşleşmiyor. En yakın eşleşen sayfa bu.",
+    "matchedElsewhere": "Adresin bir bölümü hiçbir sayfayla eşleşmiyor. En yakın eşleşen sayfa bu.",
+    "unmatched": "Adres yanlış yazılmış veya sayfa taşınmış olabilir. Var olan bütün sayfalar aşağıda.",
+    "note": "Bu adreste sayfa yok",
+    "closest": "En yakın eşleşme",
+    "all": "Bütün sayfalar",
+    "go": "{page} sayfasına git",
     "home": "Genel bakışa git"
   },
   "unexpected": {
