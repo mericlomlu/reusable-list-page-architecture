@@ -48,7 +48,7 @@ export async function queryBackendList<
     throw new Error(`Failed to load ${name}.`);
   }
   if (demoState === "empty") {
-    return { records: [], total: 0, page: 1 };
+    return { records: [], total: 0, page: query.page };
   }
 
   const params = new URLSearchParams({
