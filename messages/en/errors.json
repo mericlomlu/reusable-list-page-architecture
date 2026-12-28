@@ -16,9 +16,21 @@
     "metaTitle": "Something went wrong",
     "eyebrow": "500 / Error",
     "title": "Something went wrong",
-    "description": "The page couldn't be shown because of an unexpected error. Try again; if it keeps happening, go back to the overview.",
+    "withQuery": "The page couldn't be shown because of an unexpected error. Your address is intact, so trying again keeps every filter.",
+    "withoutQuery": "The page couldn't be shown because of an unexpected error. Your address is intact, so you can try again from here.",
+    "address": "Address",
+    "intact": "Intact",
+    "queryNote": "Search, filters and sorting are still here.",
+    "pathNote": "The page you asked for.",
+    "render": "Render",
+    "failed": "Failed",
+    "reference": "Error reference",
+    "noReference": "This error has no reference.",
+    "page": "Page",
+    "notShown": "Not shown",
+    "pageNote": "Appears here after a successful retry.",
     "retry": "Try again",
-    "home": "Go to overview",
-    "reference": "Error reference: {digest}"
+    "retrying": "Trying again…",
+    "home": "Go to overview"
   }
 }

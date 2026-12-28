@@ -16,9 +16,21 @@
     "metaTitle": "Bir hata oluştu",
     "eyebrow": "500 / Hata",
     "title": "Bir hata oluştu",
-    "description": "Beklenmeyen bir hata nedeniyle sayfa gösterilemedi. Tekrar deneyin; sorun sürerse genel bakışa dönün.",
+    "withQuery": "Beklenmeyen bir hata nedeniyle sayfa gösterilemedi. Adresiniz duruyor; tekrar denediğinizde bütün filtreler korunur.",
+    "withoutQuery": "Beklenmeyen bir hata nedeniyle sayfa gösterilemedi. Adresiniz duruyor; buradan tekrar deneyebilirsiniz.",
+    "address": "Adres",
+    "intact": "Duruyor",
+    "queryNote": "Arama, filtreler ve sıralama hâlâ burada.",
+    "pathNote": "İstediğiniz sayfa.",
+    "render": "Oluşturma",
+    "failed": "Başarısız",
+    "reference": "Hata referansı",
+    "noReference": "Bu hatanın referansı yok.",
+    "page": "Sayfa",
+    "notShown": "Gösterilemedi",
+    "pageNote": "Yeniden deneme başarılı olunca burada görünür.",
     "retry": "Tekrar dene",
-    "home": "Genel bakışa git",
-    "reference": "Hata referansı: {digest}"
+    "retrying": "Tekrar deneniyor…",
+    "home": "Genel bakışa git"
   }
 }

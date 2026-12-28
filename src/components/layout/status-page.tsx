@@ -5,10 +5,7 @@ interface StatusPageProps {
   eyebrow: string;
   title: string;
   description: string;
-  /** Technical detail shown mono (e.g. an error reference). */
-  code?: string;
-  actions?: ReactNode;
-  children?: ReactNode;
+  children: ReactNode;
 }
 
 /** A whole page that replaces the requested one: not found or failed. */
@@ -16,8 +13,6 @@ export function StatusPage({
   eyebrow,
   title,
   description,
-  code,
-  actions,
   children,
 }: StatusPageProps) {
   return (
@@ -30,13 +25,7 @@ export function StatusPage({
           <h1 className="text-page-title text-foreground">{title}</h1>
           <p className="mt-2 text-body text-muted-foreground">{description}</p>
         </header>
-        {code ? (
-          <p className="font-mono text-meta text-muted-foreground [overflow-wrap:anywhere]">
-            {code}
-          </p>
-        ) : null}
         {children}
-        {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
       </div>
     </PageContainer>
   );
