@@ -34,3 +34,15 @@ test("the Turkish 404 leads back to the Turkish overview", async ({ page }) => {
   await page.getByRole("link", { name: "Genel bakışa git" }).click();
   await expect(page).toHaveURL(/\/tr$/);
 });
+
+test("a listed page advertises its languages only in the document", async ({
+  page,
+}) => {
+  const response = await page.goto("/en/reference/templates");
+  expect(response?.status()).toBe(200);
+  expect(response?.headers().link ?? "").not.toContain("hreflang");
+  await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute(
+    "href",
+    /\/en\/reference\/templates$/,
+  );
+});
