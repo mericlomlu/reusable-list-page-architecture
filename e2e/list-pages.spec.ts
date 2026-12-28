@@ -131,3 +131,12 @@ test("issue tabs filter by status and keep the search", async ({ page }) => {
   await expect.poll(param(page, "status")).toEqual(["closed"]);
   await expect.poll(param(page, "search")).toEqual(["the"]);
 });
+
+test("switching language keeps every value of a repeated filter", async ({
+  page,
+}) => {
+  await page.goto("/en/examples/components?framework=react&framework=vue");
+  await page.getByRole("button", { name: "tr", exact: true }).click();
+  await expect(page).toHaveURL(/\/tr\/examples\/components/);
+  await expect.poll(param(page, "framework")).toEqual(["react", "vue"]);
+});
