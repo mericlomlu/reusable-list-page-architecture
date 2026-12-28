@@ -39,11 +39,7 @@ export function IssueRow({
   const t = useTranslations("issuesExample");
 
   return (
-    <tr
-      aria-selected={selected}
-      data-selected={selected || undefined}
-      className="group/row"
-    >
+    <tr data-selected={selected || undefined} className="group/row">
       <td
         className={cn(
           CELL_CLASS,
