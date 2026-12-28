@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl";
-import { buttonVariants } from "@/components/ui/button";
 import {
-  ASSIGNEES,
+  ASSIGNEE_NAME_BY_ID,
   ISSUE_LIST_QUERY_CONFIG,
   ISSUE_TAB_FILTER_KEY,
   ISSUES_PATH,
@@ -14,15 +13,10 @@ import type {
   IssueSortKey,
 } from "@/features/issues-example/types";
 import { ActiveFilters } from "@/features/list-page/active-filters";
+import { ClearFiltersLink } from "@/features/list-page/clear-filters-link";
 import { buildFilterLinks } from "@/features/list-page/filter-links";
 import { ListEmptyState } from "@/features/list-page/list-states";
 import type { ParsedListQuery } from "@/features/list-page/types";
-import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
-
-const ASSIGNEE_NAME_BY_ID = new Map(
-  ASSIGNEES.map((assignee) => [assignee.id, assignee.name]),
-);
 
 interface IssuesResultsProps {
   records: readonly IssueRecord[];
@@ -89,12 +83,10 @@ export function IssuesResults({ records, query }: IssuesResultsProps) {
           description={emptyCopy.description}
           action={
             isFiltered ? (
-              <Link
+              <ClearFiltersLink
                 href={resetAllHref}
-                className={cn(buttonVariants({ variant: "outline" }))}
-              >
-                {t("results.clearAllFilters")}
-              </Link>
+                label={t("results.clearAllFilters")}
+              />
             ) : undefined
           }
         />

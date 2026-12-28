@@ -1,5 +1,4 @@
 import { useTranslations } from "next-intl";
-import { buttonVariants } from "@/components/ui/button";
 import { ComponentGridCard } from "@/features/components-example/component-grid-card";
 import { ComponentListRow } from "@/features/components-example/component-list-row";
 import { COMPONENT_LIST_QUERY_CONFIG } from "@/features/components-example/config";
@@ -9,12 +8,11 @@ import type {
   ComponentSortKey,
 } from "@/features/components-example/types";
 import { ActiveFilters } from "@/features/list-page/active-filters";
+import { ClearFiltersLink } from "@/features/list-page/clear-filters-link";
 import { buildFilterLinks } from "@/features/list-page/filter-links";
 import { ListEmptyState } from "@/features/list-page/list-states";
 import { ResultsView } from "@/features/list-page/results-view";
 import type { ParsedListQuery } from "@/features/list-page/types";
-import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
 
 const COMPONENTS_PATH = "/examples/components";
 
@@ -32,30 +30,21 @@ export function ComponentsResults({ records, query }: ComponentsResultsProps) {
       config: COMPONENT_LIST_QUERY_CONFIG,
       resolveLabel: (key, value) => t(`filters.${key}.${value}`),
     });
+  const emptyCopy = isFiltered ? "emptyFiltered" : "emptyDefault";
 
   return (
     <>
       <ActiveFilters pills={pills} clearHref={clearFiltersHref} />
       {records.length === 0 ? (
         <ListEmptyState
-          title={
-            isFiltered
-              ? t("results.emptyFiltered.title")
-              : t("results.emptyDefault.title")
-          }
-          description={
-            isFiltered
-              ? t("results.emptyFiltered.description")
-              : t("results.emptyDefault.description")
-          }
+          title={t(`results.${emptyCopy}.title`)}
+          description={t(`results.${emptyCopy}.description`)}
           action={
             isFiltered ? (
-              <Link
+              <ClearFiltersLink
                 href={resetAllHref}
-                className={cn(buttonVariants({ variant: "outline" }))}
-              >
-                {t("results.clearAllFilters")}
-              </Link>
+                label={t("results.clearAllFilters")}
+              />
             ) : undefined
           }
         />

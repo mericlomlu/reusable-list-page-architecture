@@ -7,9 +7,9 @@ import { AssigneeAvatar } from "@/features/issues-example/assignee-avatar";
 import { PriorityLabel } from "@/features/issues-example/priority-label";
 import { StatusBadge } from "@/features/issues-example/status-badge";
 import type { IssueRecord } from "@/features/issues-example/types";
-import { formatFullDate } from "@/features/list-page/format-date";
 import { formatRelativeTime } from "@/features/list-page/format-relative-time";
 import { GridCard } from "@/features/list-page/grid-card";
+import { RecordTime } from "@/features/list-page/record-time";
 
 interface IssueGridCardProps {
   record: IssueRecord;
@@ -51,14 +51,12 @@ export function IssueGridCard({
             <Tag>{record.label}</Tag>
             <AssigneeAvatar assignee={record.assignee} size="sm" />
           </span>
-          <time
+          <RecordTime
             dateTime={record.updatedAt}
-            title={formatFullDate(record.updatedAt, locale)}
-            className="font-mono text-meta whitespace-nowrap text-muted-foreground tabular-nums"
+            label={t("card.updatedSrOnly")}
           >
-            <span className="sr-only">{t("card.updatedSrOnly")} </span>
             {formatRelativeTime(record.updatedAt, locale, now)}
-          </time>
+          </RecordTime>
         </>
       }
     >

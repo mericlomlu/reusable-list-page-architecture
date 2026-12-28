@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
-import { buttonVariants } from "@/components/ui/button";
 import { ActiveFilters } from "@/features/list-page/active-filters";
+import { ClearFiltersLink } from "@/features/list-page/clear-filters-link";
 import { buildFilterLinks } from "@/features/list-page/filter-links";
 import { ListEmptyState } from "@/features/list-page/list-states";
 import { ResultsView } from "@/features/list-page/results-view";
@@ -13,8 +13,6 @@ import type {
   PackageRecord,
   PackageSortKey,
 } from "@/features/packages-example/types";
-import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
 
 const PACKAGES_PATH = "/examples/packages";
 
@@ -32,30 +30,21 @@ export function PackagesResults({ records, query }: PackagesResultsProps) {
       config: PACKAGE_LIST_QUERY_CONFIG,
       resolveLabel: (key, value) => t(`filters.${key}.${value}`),
     });
+  const emptyCopy = isFiltered ? "emptyFiltered" : "emptyDefault";
 
   return (
     <>
       <ActiveFilters pills={pills} clearHref={clearFiltersHref} />
       {records.length === 0 ? (
         <ListEmptyState
-          title={
-            isFiltered
-              ? t("results.emptyFiltered.title")
-              : t("results.emptyDefault.title")
-          }
-          description={
-            isFiltered
-              ? t("results.emptyFiltered.description")
-              : t("results.emptyDefault.description")
-          }
+          title={t(`results.${emptyCopy}.title`)}
+          description={t(`results.${emptyCopy}.description`)}
           action={
             isFiltered ? (
-              <Link
+              <ClearFiltersLink
                 href={resetAllHref}
-                className={cn(buttonVariants({ variant: "outline" }))}
-              >
-                {t("results.clearAllFilters")}
-              </Link>
+                label={t("results.clearAllFilters")}
+              />
             ) : undefined
           }
         />

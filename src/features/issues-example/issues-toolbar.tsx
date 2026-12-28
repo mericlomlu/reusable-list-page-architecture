@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import {
   ASSIGNEE_FILTER_VALUES,
-  ASSIGNEES,
+  ASSIGNEE_NAME_BY_ID,
   ISSUE_LIST_QUERY_CONFIG,
   ISSUE_TAB_FILTER_KEY,
   LABEL_VALUES,
@@ -21,10 +21,6 @@ import { SingleSelectFilter } from "@/features/list-page/single-select-filter";
 import { SortMenu } from "@/features/list-page/sort-menu";
 import { useListQueryState } from "@/features/list-page/use-list-query-state";
 import { ViewSwitcher } from "@/features/list-page/view-switcher";
-
-const ASSIGNEE_NAME_BY_ID = new Map(
-  ASSIGNEES.map((assignee) => [assignee.id, assignee.name]),
-);
 
 export function IssuesToolbar() {
   const t = useTranslations("issuesExample");

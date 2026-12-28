@@ -7,8 +7,8 @@ import { AssigneeAvatar } from "@/features/issues-example/assignee-avatar";
 import { PriorityLabel } from "@/features/issues-example/priority-label";
 import { StatusBadge } from "@/features/issues-example/status-badge";
 import type { IssueRecord } from "@/features/issues-example/types";
-import { formatFullDate } from "@/features/list-page/format-date";
 import { formatRelativeTime } from "@/features/list-page/format-relative-time";
+import { RecordTime } from "@/features/list-page/record-time";
 import { cn } from "@/lib/utils";
 
 interface IssueRowProps {
@@ -97,13 +97,9 @@ export function IssueRow({
           "font-mono text-meta text-muted-foreground tabular-nums group-last/row:rounded-br-[5px]",
         )}
       >
-        <time
-          dateTime={record.updatedAt}
-          title={formatFullDate(record.updatedAt, locale)}
-        >
-          <span className="sr-only">{t("card.updatedSrOnly")} </span>
+        <RecordTime dateTime={record.updatedAt} label={t("card.updatedSrOnly")}>
           {formatRelativeTime(record.updatedAt, locale, now)}
-        </time>
+        </RecordTime>
       </td>
     </tr>
   );
