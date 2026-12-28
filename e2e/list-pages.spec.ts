@@ -216,3 +216,78 @@ test("clearing all filters empties the search field", async ({ page }) => {
   await expect.poll(param(page, "search")).toEqual([]);
   await expect(field).toHaveValue("");
 });
+
+test("keeps every filter picked while the list is loading", async ({
+  page,
+}) => {
+  await page.goto("/en/examples/components");
+  await delayNavigations(page, 500);
+  await page.getByRole("button", { name: /^Framework/ }).click();
+  const firstChange = page.waitForRequest(/framework=react/);
+  await page.getByRole("checkbox", { name: "React" }).click();
+  await firstChange;
+  await page.getByRole("checkbox", { name: "Vue" }).click();
+  await expect.poll(param(page, "framework")).toEqual(["react", "vue"]);
+});
+
+test("keeps a loading search when the view changes", async ({ page }) => {
+  await page.goto("/en/examples/components");
+  await delayNavigations(page, 500);
+  const field = page.getByRole("searchbox", { name: "Search components" });
+  const search = page.waitForRequest(/search=tab/);
+  await field.fill("tab");
+  await search;
+  await page.getByRole("button", { name: "Grid view" }).click();
+  await expect.poll(param(page, "view")).toEqual(["grid"]);
+  expect(param(page, "search")()).toEqual(["tab"]);
+  await expect(field).toHaveValue("tab");
+});
+
+test("going back while a search is loading drops it", async ({ page }) => {
+  await page.goto("/en/examples/components");
+  await page.getByRole("button", { name: "Grid view" }).click();
+  await expect.poll(param(page, "view")).toEqual(["grid"]);
+  await delayNavigations(page, 500);
+  const field = page.getByRole("searchbox", { name: "Search components" });
+  const search = page.waitForRequest(/search=tab/);
+  await field.fill("tab");
+  await search;
+  await page.goBack();
+  await expect(field).toHaveValue("");
+  // Longer than the delay and the debounce, so a late search would show.
+  await page.waitForTimeout(1000);
+  expect(new URL(page.url()).search).toBe("");
+  await expect(field).toHaveValue("");
+});
+
+test("a link followed while a change is loading replaces it", async ({
+  page,
+}) => {
+  await page.goto("/en/examples/components");
+  await delayNavigations(page, 500);
+  const gridView = page.getByRole("button", { name: "Grid view" });
+  const change = page.waitForRequest(/view=grid/);
+  await gridView.click();
+  await change;
+  await page.getByRole("link", { name: "Next page" }).click();
+  await expect.poll(param(page, "page")).toEqual(["2"]);
+  expect(param(page, "view")()).toEqual([]);
+  await expect(gridView).toHaveAttribute("aria-pressed", "false");
+});
+
+test("searching while a filter is loading keeps the way back", async ({
+  page,
+}) => {
+  await page.goto("/en/examples/components");
+  await delayNavigations(page, 800);
+  const change = page.waitForRequest(/view=grid/);
+  await page.getByRole("button", { name: "Grid view" }).click();
+  await change;
+  await page.getByRole("searchbox", { name: "Search components" }).fill("tab");
+  await expect.poll(param(page, "search")).toEqual(["tab"]);
+  expect(param(page, "view")()).toEqual(["grid"]);
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/en\/examples\/components$/);
+  await expect(range(page, "Showing 1–8 of 30 components")).toBeVisible();
+});
