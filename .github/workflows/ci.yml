@@ -29,6 +29,57 @@ jobs:
           git diff --exit-code src/lib/backend/schema.d.ts
       - run: yarn build
 
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BACKEND_API_URL: http://localhost:8080
+      FLYWAY_URL: jdbc:postgresql://localhost:5433/list_page
+      FLYWAY_USER: list_page_owner
+      FLYWAY_PASSWORD: owner
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5433/list_page
+      SPRING_DATASOURCE_USERNAME: list_page_reader
+      SPRING_DATASOURCE_PASSWORD: reader
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: mericlomlu/reusable-list-page-backend
+          # A release is tested against the backend's main, other work against develop.
+          ref: ${{ (github.base_ref || github.ref_name) == 'develop' && 'develop' || 'main' }}
+          path: backend
+      - name: Check that the contract matches the backend
+        run: diff backend/openapi.json src/lib/backend/openapi.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: yarn
+      - name: Start the backend
+        working-directory: backend
+        run: |
+          docker compose up -d --wait
+          ./mvnw -B -q package flyway:migrate -DskipTests -Dspotless.check.skip
+          java -jar target/app.jar > api.log 2>&1 &
+          curl -sS --fail --retry 30 --retry-delay 1 --retry-connrefused http://localhost:8080/actuator/health
+      - run: yarn install --frozen-lockfile
+      - run: yarn build
+      - run: yarn playwright install --with-deps --only-shell chromium
+      - run: yarn test:e2e
+      - if: failure()
+        run: cat backend/api.log
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-traces
+          path: test-results
+          if-no-files-found: ignore
+
   secrets:
     runs-on: ubuntu-latest
     timeout-minutes: 10

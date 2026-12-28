@@ -198,6 +198,8 @@ yarn build
 
 `yarn test:e2e` runs the Playwright tests in `e2e/` against a production build. Run `yarn build` first and keep the backend running.
 
+CI runs all of these checks, including the Playwright tests against a locally started backend. It also fails if the generated API types or the contract copy are out of date, so a contract change has to reach the backend first.
+
 ## Deployment and metadata
 
 The app is deployed on [Vercel](https://vercel.com) at [list.mericlomlu.com](https://list.mericlomlu.com), which is also configured as the metadata fallback (`NEXT_PUBLIC_SITE_URL` remains an optional override). Every route ships the essential discovery and social metadata — a favicon, app and maskable icons, a per-locale generated Open Graph image, a web app manifest, a sitemap, robots rules, canonical URLs, and `SoftwareSourceCode` structured data on the Overview page.
