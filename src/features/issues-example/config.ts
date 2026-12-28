@@ -87,8 +87,8 @@ export const BULK_STATUS_VALUES: readonly IssueStatus[] = [
 
 const VALID_ISSUE_STATUSES: ReadonlySet<string> = new Set(BULK_STATUS_VALUES);
 
-export function isIssueStatus(value: string): value is IssueStatus {
-  return VALID_ISSUE_STATUSES.has(value);
+export function isIssueStatus(value: unknown): value is IssueStatus {
+  return typeof value === "string" && VALID_ISSUE_STATUSES.has(value);
 }
 
 // Approximates the real table's columns in issue-table.tsx: checkbox, #,
