@@ -1,0 +1,18 @@
+{
+  "notFound": {
+    "metaTitle": "Page not found",
+    "eyebrow": "404 / Not found",
+    "title": "This page doesn't exist",
+    "description": "The address may be mistyped, or the page may have moved. Check it, or start again from the overview.",
+    "home": "Go to overview"
+  },
+  "unexpected": {
+    "metaTitle": "Something went wrong",
+    "eyebrow": "500 / Error",
+    "title": "Something went wrong",
+    "description": "The page couldn't be shown because of an unexpected error. Try again; if it keeps happening, go back to the overview.",
+    "retry": "Try again",
+    "home": "Go to overview",
+    "reference": "Error reference: {digest}"
+  }
+}
