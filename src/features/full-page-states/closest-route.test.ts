@@ -32,6 +32,10 @@ describe("findClosestRoute", () => {
     assert.equal(findClosestRoute("/abx", routes)?.href, "/abxx");
   });
 
+  test("never suggests the path itself", () => {
+    assert.equal(closest("/examples/issues"), null);
+  });
+
   test("never suggests the overview for a short path", () => {
     assert.equal(closest("/ab"), null);
   });
@@ -76,5 +80,49 @@ describe("splitAtMismatch", () => {
         after: "",
       },
     );
+  });
+
+  test("marks a segment that was split in two", () => {
+    assert.deepEqual(splitAtMismatch("/examples/is/ues", "/examples/issues"), {
+      before: "/examples/",
+      mismatch: "is/ues",
+      after: "",
+    });
+    assert.deepEqual(splitAtMismatch("/exam/ples/issues", "/examples/issues"), {
+      before: "/",
+      mismatch: "exam/ples",
+      after: "/issues",
+    });
+  });
+
+  test("marks two segments that were joined", () => {
+    assert.deepEqual(splitAtMismatch("/examplesissues", "/examples/issues"), {
+      before: "/",
+      mismatch: "examplesissues",
+      after: "",
+    });
+  });
+
+  test("marks the slash when no text is left to mark", () => {
+    assert.deepEqual(splitAtMismatch("/examples//issues", "/examples/issues"), {
+      before: "/examples",
+      mismatch: "/",
+      after: "/issues",
+    });
+    assert.deepEqual(splitAtMismatch("/examples/issues/", "/examples/issues"), {
+      before: "/examples/issues",
+      mismatch: "/",
+      after: "",
+    });
+    assert.deepEqual(splitAtMismatch("/issues", "/a/issues"), {
+      before: "",
+      mismatch: "/",
+      after: "issues",
+    });
+    assert.deepEqual(splitAtMismatch("/"), {
+      before: "",
+      mismatch: "/",
+      after: "",
+    });
   });
 });

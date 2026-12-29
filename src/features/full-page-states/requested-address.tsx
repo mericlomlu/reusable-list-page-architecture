@@ -79,7 +79,12 @@ export function RequestedAddress({ parts, note }: RequestedAddressProps) {
         {hasBracket ? (
           <span className="w-[calc(var(--address-pad)+var(--mismatch-from)*1ch)] min-w-0" />
         ) : null}
-        <span className="flex shrink-0 items-center gap-1.5 font-sans text-label whitespace-nowrap text-destructive">
+        <span
+          className={cn(
+            "flex shrink-0 items-center gap-1.5 font-sans text-label whitespace-nowrap text-destructive",
+            parts === null && "invisible",
+          )}
+        >
           <CloseIcon className="size-3.5" />
           {note}
         </span>
