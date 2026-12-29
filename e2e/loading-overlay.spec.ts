@@ -84,11 +84,29 @@ test("focus returns to the link that opened the list", async ({ page }) => {
 test("a fast load never shows the overlay or leaves inert", async ({
   page,
 }) => {
+  await page.clock.install();
   const link = await openFromOverview(page);
   const seen = await watchForOverlay(page);
+  let finishLoading = () => {};
+  const loaded = new Promise<void>((resolve) => {
+    finishLoading = resolve;
+  });
+  await page.route("**/examples/**", async (route) => {
+    const headers = route.request().headers();
+    if (headers.rsc && !headers["next-router-prefetch"]) await loaded;
+    await route.continue();
+  });
+
+  // The page's clock stands still, so a slow machine can't reach the delay.
+  await page.clock.pauseAt(Date.now() + 60_000);
   await link.click();
+  await expect(page.locator("body > output")).toBeAttached();
+  await page.clock.runFor(150);
+  finishLoading();
+  // React keeps a loading page up for 300 ms, however fast the data is.
+  await page.clock.runFor(200);
   await expect(page.getByText("Showing 1–8 of 26 issues")).toBeVisible();
-  await page.waitForTimeout(400);
+  await page.clock.runFor(1000);
   expect(await seen()).toEqual({ overlay: false, inert: false });
 });
 
