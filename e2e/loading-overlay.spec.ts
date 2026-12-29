@@ -131,6 +131,36 @@ test("opening a list from the phone menu leaves nothing inert", async ({
   await expect(page.getByRole("dialog")).toBeVisible();
 });
 
+test("a menu opened before the overlay shows stays below it", async ({
+  page,
+}) => {
+  await openFromOverview(page);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await delayPageData(page, 3000);
+  // Both clicks have to land before the overlay's delay ends.
+  await page.evaluate(async () => {
+    const click = (selector: string) =>
+      document.querySelector<HTMLElement>(selector)?.click();
+    click('a[href="/en/examples/issues"]');
+    while (!document.querySelector("body > output")) {
+      await new Promise((resolve) => setTimeout(resolve, 5));
+    }
+    click('[data-slot="sheet-trigger"]');
+  });
+  await expect(overlay(page)).toBeVisible();
+  const menu = page.getByRole("dialog");
+  await expect(menu).toBeVisible();
+  const isCovered = await menu.evaluate((element) => {
+    const { left, top } = element.getBoundingClientRect();
+    return Boolean(
+      document
+        .elementFromPoint(left + 100, top + 100)
+        ?.closest("[data-loading-overlay]"),
+    );
+  });
+  expect(isCovered).toBe(true);
+});
+
 test("list changes never show the overlay", async ({ page }) => {
   await page.goto("/en/examples/issues");
   await page.waitForLoadState("networkidle");
