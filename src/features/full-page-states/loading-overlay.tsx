@@ -6,8 +6,11 @@ import { usePathname } from "@/i18n/navigation";
 import { APP_ROOT_ID } from "@/lib/app-root";
 import { useBrowserValue } from "@/lib/use-browser-value";
 
-/** Fast loads finish before this and never flash the overlay. */
-const SHOW_DELAY_MS = 200;
+/**
+ * Fast loads finish before this and never flash the overlay. React keeps a
+ * loading page up for at least 300 ms, so a shorter delay flashes every time.
+ */
+const SHOW_DELAY_MS = 400;
 
 /**
  * Covers the app while a page opens. It sits outside the app wrapper, which
