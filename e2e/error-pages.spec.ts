@@ -94,6 +94,16 @@ test("a mistyped address suggests the closest page", async ({ page }) => {
   await expect(page).toHaveURL(/\/en\/examples\/issues$/);
 });
 
+test("a split segment is marked as a whole", async ({ page }) => {
+  await page.goto("/en/examples/is/ues");
+  const mismatch = await page
+    .getByText("is/ues", { exact: true })
+    .boundingBox();
+  const bracket = await page.locator("[data-mismatch-bracket]").boundingBox();
+  expect(bracket?.x).toBeCloseTo(mismatch?.x ?? 0, 0);
+  expect(bracket?.width).toBeCloseTo(mismatch?.width ?? 0, 0);
+});
+
 for (const path of ["/en/changelog", "/changelog.html"]) {
   test(`${path} lists every page`, async ({ page }) => {
     const errors: string[] = [];
