@@ -17,8 +17,16 @@ import { cn } from "@/lib/utils";
 const readAddress = () =>
   stripLocale(window.location.pathname) + window.location.search;
 
+function readDigest(error: unknown): string | undefined {
+  if (typeof error !== "object" || error === null) return undefined;
+  if (!("digest" in error) || typeof error.digest !== "string")
+    return undefined;
+  return error.digest;
+}
+
 interface ErrorTraceProps {
-  error: Error & { digest?: string };
+  /** Typed as an Error by Next.js, but any thrown value ends up here. */
+  error: unknown;
   retry: () => void;
   /** Passed in because the global error page has no router to link with. */
   homeLink: ReactNode;
@@ -32,65 +40,65 @@ export function ErrorTrace({ error, retry, homeLink }: ErrorTraceProps) {
   const t = useTranslations("errors.unexpected");
   const [isRetrying, startRetry] = useTransition();
   const address = useBrowserValue(readAddress, null);
+  const digest = readDigest(error);
   const hasQuery = address?.includes("?") ?? false;
 
   return (
-    <div role="alert">
-      <StatusPage
-        eyebrow={t("eyebrow")}
-        title={t("title")}
-        description={t(hasQuery ? "withQuery" : "withoutQuery")}
-      >
-        <ol className="flex max-w-[1040px] list-none flex-col @min-[640px]:flex-row">
-          <TraceStep
-            index="01"
-            title={t("address")}
-            shape="done"
-            tone="success"
-            status={t("intact")}
-            value={address ?? "\u00a0"}
-            note={t(hasQuery ? "queryNote" : "pathNote")}
-            className="border-border bg-card"
+    <StatusPage
+      isAlert
+      eyebrow={t("eyebrow")}
+      title={t("title")}
+      description={t(hasQuery ? "withQuery" : "withoutQuery")}
+    >
+      <ol className="flex max-w-[1040px] list-none flex-col @min-[640px]:flex-row">
+        <TraceStep
+          index="01"
+          title={t("address")}
+          shape="done"
+          tone="success"
+          status={t("intact")}
+          value={address ?? "\u00a0"}
+          note={t(hasQuery ? "queryNote" : "pathNote")}
+          className="border-border bg-card"
+        />
+        <TraceLink />
+        <TraceStep
+          index="02"
+          title={t("render")}
+          shape="error"
+          tone="destructive"
+          status={t("failed")}
+          value={digest}
+          note={t(digest ? "reference" : "noReference")}
+          className="border-destructive bg-card"
+        />
+        <TraceLink />
+        <TraceStep
+          index="03"
+          title={t("page")}
+          shape="queued"
+          tone="muted"
+          status={t("notShown")}
+          note={t("pageNote")}
+          className="border-dashed border-input"
+        />
+      </ol>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          aria-busy={isRetrying}
+          onClick={() => {
+            if (!isRetrying) startRetry(() => retry());
+          }}
+        >
+          <RefreshIcon
+            aria-hidden="true"
+            className={cn(isRetrying && "motion-safe:animate-spin")}
           />
-          <TraceLink />
-          <TraceStep
-            index="02"
-            title={t("render")}
-            shape="error"
-            tone="destructive"
-            status={t("failed")}
-            value={error.digest}
-            note={t(error.digest ? "reference" : "noReference")}
-            className="border-destructive bg-card"
-          />
-          <TraceLink />
-          <TraceStep
-            index="03"
-            title={t("page")}
-            shape="queued"
-            tone="muted"
-            status={t("notShown")}
-            note={t("pageNote")}
-            className="border-dashed border-input"
-          />
-        </ol>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            aria-busy={isRetrying}
-            onClick={() => {
-              if (!isRetrying) startRetry(() => retry());
-            }}
-          >
-            <RefreshIcon
-              aria-hidden="true"
-              className={cn(isRetrying && "motion-safe:animate-spin")}
-            />
-            {t(isRetrying ? "retrying" : "retry")}
-          </Button>
-          {homeLink}
-        </div>
-      </StatusPage>
-    </div>
+          {t(isRetrying ? "retrying" : "retry")}
+        </Button>
+        {homeLink}
+      </div>
+    </StatusPage>
   );
 }
 
