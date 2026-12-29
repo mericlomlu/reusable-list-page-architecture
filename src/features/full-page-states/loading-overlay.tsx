@@ -55,9 +55,10 @@ function LoadingVeil({ label }: { label: string }) {
   }, []);
 
   return (
+    // Above the z-50 popups, which can still open before the veil shows.
     <span
       data-loading-overlay
-      className="loading-veil fixed inset-0 z-50 flex cursor-progress items-center justify-center p-4 text-foreground motion-safe:animate-loading-veil"
+      className="loading-veil fixed inset-0 z-60 flex cursor-progress items-center justify-center p-4 text-foreground motion-safe:animate-loading-veil"
     >
       <span className="flex max-w-[440px] flex-col items-center gap-8 text-center">
         <LoadingMark />
@@ -65,7 +66,10 @@ function LoadingVeil({ label }: { label: string }) {
           <span className="text-[24px] leading-[30px] font-semibold tracking-[-0.01em] sm:text-[26px] sm:leading-8">
             {label}
           </span>
-          <span className="font-mono text-[16px] leading-6 [overflow-wrap:anywhere]">
+          <span
+            aria-hidden="true"
+            className="font-mono text-[16px] leading-6 [overflow-wrap:anywhere]"
+          >
             {path}
           </span>
         </span>
