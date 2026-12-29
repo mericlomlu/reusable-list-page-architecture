@@ -121,7 +121,7 @@
       "previewLabel": "Preview: a loading skeleton bar, a no-results indicator, and a retry indicator stacked together.",
       "blocks": {
         "ListPageLoading": {
-          "summary": "The whole body of a loading.tsx: the page's own title and tabs, a toolbar placeholder, ListSkeleton shaped like the page's rows, and the overlay that covers the app if loading takes longer than 200ms.",
+          "summary": "The whole body of a loading.tsx: the page's own title and tabs, a toolbar placeholder, ListSkeleton shaped like the page's rows, and the overlay that covers the app if loading takes longer than 400ms.",
           "consumers": "every example's loading.tsx"
         },
         "ListPageError": {

@@ -149,7 +149,7 @@
 
       "blocks": {
         "ListPageLoading": {
-          "summary": "Bir loading.tsx dosyasının tüm içeriği: sayfanın kendi başlığı ve sekmeleri, araç çubuğu için bir placeholder, satırların düzenine uyan ListSkeleton ve yükleme 200 ms'yi geçerse uygulamayı kaplayan katman.",
+          "summary": "Bir loading.tsx dosyasının tüm içeriği: sayfanın kendi başlığı ve sekmeleri, araç çubuğu için bir placeholder, satırların düzenine uyan ListSkeleton ve yükleme 400 ms'yi geçerse uygulamayı kaplayan katman.",
           "consumers": "tüm örneklerin loading.tsx dosyaları"
         },
 
