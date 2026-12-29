@@ -117,6 +117,8 @@ export default async function TemplatesPage(
             title={t("layers.systemStates.title")}
             description={t("layers.systemStates.description")}
             buildingBlocks={[
+              "ListPageLoading",
+              "ListPageError",
               "ListSkeleton",
               "ListEmptyState",
               "ListErrorState",
